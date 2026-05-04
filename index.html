@@ -10,25 +10,30 @@
     <script src="https://cdn.jsdelivr.net/pyodide/v0.27.2/full/pyodide.js"></script>
     <style>
         :root {
-            --bg-1: #f4efe4;
-            --bg-2: #e6f1ec;
-            --ink: #182420;
-            --muted: #4e5d57;
-            --panel: rgba(255, 255, 255, 0.85); /* Slightly more opaque background */
-            --line: rgba(24, 36, 32, 0.12); /* Softer lines */
-            --accent: #e26d35;
-            --accent-soft: rgba(226, 109, 53, 0.16);
-            --good: #216f54;
-            --good-soft: rgba(33, 111, 84, 0.12);
+            --bg: #f6f7f4;
+            --surface: #ffffff;
+            --surface-soft: #f0f5f3;
+            --ink: #17211d;
+            --muted: #66746d;
+            --line: rgba(23, 33, 29, 0.13);
+            --accent: #c95028;
+            --accent-strong: #873416;
+            --accent-soft: rgba(201, 80, 40, 0.13);
+            --teal: #23705d;
+            --teal-soft: rgba(35, 112, 93, 0.13);
+            --violet: #544c8a;
+            --violet-soft: rgba(84, 76, 138, 0.12);
+            --good: #23705d;
+            --good-soft: rgba(35, 112, 93, 0.12);
             --warn: #8a5d07;
-            --warn-soft: rgba(138, 93, 7, 0.16);
+            --warn-soft: rgba(138, 93, 7, 0.15);
             --bad: #a32020;
-            --bad-soft: rgba(163, 32, 32, 0.16);
-            --radius: 16px;
+            --bad-soft: rgba(163, 32, 32, 0.14);
+            --radius: 8px;
             --mono: "IBM Plex Mono", Consolas, Menlo, Monaco, monospace;
             --sans: "Space Grotesk", "Inter", "Segoe UI", sans-serif;
-            --shadow-sm: 0 2px 8px rgba(17, 29, 24, 0.04);
-            --shadow-md: 0 8px 24px rgba(17, 29, 24, 0.08), 0 2px 6px rgba(17, 29, 24, 0.03);
+            --shadow-sm: 0 1px 2px rgba(17, 29, 24, 0.04);
+            --shadow-md: 0 12px 30px rgba(17, 29, 24, 0.08);
             --transition: 150ms cubic-bezier(0.4, 0, 0.2, 1);
         }
 
@@ -42,36 +47,37 @@
             font-family: var(--sans);
             color: var(--ink);
             background:
-                radial-gradient(circle at 0% 0%, rgba(226, 109, 53, 0.22), transparent 35%),
-                radial-gradient(circle at 100% 20%, rgba(40, 126, 95, 0.2), transparent 32%),
-                linear-gradient(135deg, var(--bg-1), var(--bg-2));
+                linear-gradient(rgba(23, 33, 29, 0.035) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(23, 33, 29, 0.035) 1px, transparent 1px),
+                linear-gradient(135deg, var(--bg), #eef4f2 52%, #f7f4f0);
+            background-size: 28px 28px, 28px 28px, auto;
             padding: 24px;
         }
 
         .shell {
-            max-width: 1200px;
+            max-width: 1360px;
             margin: 0 auto;
             display: grid;
-            gap: 18px;
+            gap: 16px;
         }
 
         .hero {
-            border: 1px solid rgba(255, 255, 255, 0.4);
+            border: 1px solid var(--line);
             border-radius: var(--radius);
-            background: var(--panel);
-            backdrop-filter: blur(12px);
-            padding: 20px 24px;
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 18px 20px;
             display: flex;
             align-items: center;
             justify-content: space-between;
             gap: 16px;
-            box-shadow: var(--shadow-sm);
+            box-shadow: var(--shadow-md);
         }
 
         .hero h1 {
             margin: 0;
-            font-size: clamp(1.4rem, 2.8vw, 2rem);
-            letter-spacing: 0.02em;
+            font-size: clamp(1.5rem, 2.4vw, 2.1rem);
+            letter-spacing: 0;
         }
 
         .hero p {
@@ -82,27 +88,30 @@
 
         .pill {
             border: 1px solid var(--line);
-            background: #fff;
+            background: var(--surface);
             border-radius: 999px;
             padding: 8px 12px;
             font-size: 0.82rem;
             color: var(--muted);
+            white-space: nowrap;
         }
 
         .workspace {
             display: grid;
-            gap: 18px;
-            grid-template-columns: 1.5fr 1fr;
+            gap: 16px;
+            grid-template-columns: minmax(0, 1.45fr) minmax(340px, 0.95fr);
+            align-items: start;
         }
 
         .card {
-            border: 1px solid rgba(255, 255, 255, 0.4);
-            background: var(--panel);
+            border: 1px solid var(--line);
+            background: rgba(255, 255, 255, 0.92);
             border-radius: var(--radius);
-            backdrop-filter: blur(12px);
+            backdrop-filter: blur(10px);
             box-shadow: var(--shadow-md);
             display: flex;
             flex-direction: column;
+            min-width: 0;
         }
 
         .card-header {
@@ -112,6 +121,7 @@
             justify-content: space-between;
             align-items: center;
             gap: 10px;
+            min-height: 58px;
         }
 
         .card-header h2,
@@ -128,16 +138,22 @@
 
         button {
             border: 1px solid rgba(24, 36, 32, 0.1);
-            background: #fff;
+            background: var(--surface);
             color: var(--ink);
-            border-radius: 10px;
+            border-radius: var(--radius);
             padding: 8px 12px;
             font-family: inherit;
             font-size: 0.86rem;
             font-weight: 500;
             cursor: pointer;
-            transition: all var(--transition);
+            transition: background-color var(--transition), border-color var(--transition), box-shadow var(--transition), transform var(--transition);
             box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+        }
+
+        button:focus-visible,
+        input:focus-visible {
+            outline: 3px solid var(--teal-soft);
+            outline-offset: 2px;
         }
 
         button:hover {
@@ -162,14 +178,14 @@
         }
 
         button.primary {
-            border-color: rgba(226, 109, 53, 0.35);
-            background: linear-gradient(180deg, #fff7f3, #feede4);
-            color: #7f2f0f;
+            border-color: rgba(201, 80, 40, 0.35);
+            background: #fff0e9;
+            color: var(--accent-strong);
         }
 
         button.primary:hover {
-            border-color: rgba(226, 109, 53, 0.5);
-            background: linear-gradient(180deg, #fff, #fef1e9);
+            border-color: rgba(201, 80, 40, 0.55);
+            background: #fff7f2;
         }
 
         .editor-wrap {
@@ -180,11 +196,11 @@
 
         textarea {
             width: 100%;
-            min-height: 360px;
+            min-height: 420px;
             resize: vertical;
-            border-radius: 12px;
+            border-radius: var(--radius);
             border: 1px solid rgba(24, 36, 32, 0.15);
-            background: #fff;
+            background: #fffefa;
             padding: 16px;
             font-family: var(--mono);
             font-size: 0.94rem;
@@ -201,10 +217,10 @@
         }
 
         .preview {
-            min-height: 220px;
+            min-height: 180px;
             border: 1px solid rgba(24, 36, 32, 0.1);
-            border-radius: 12px;
-            background: #fafaf9;
+            border-radius: var(--radius);
+            background: #f8faf8;
             padding: 14px 16px;
             overflow: auto;
             box-shadow: inset 0 1px 3px rgba(0,0,0,0.015);
@@ -222,11 +238,33 @@
 
         .playback-panel {
             border: 1px solid var(--line);
-            border-radius: 12px;
-            background: #fff;
-            padding: 10px;
+            border-radius: var(--radius);
+            background: linear-gradient(180deg, #ffffff, #f7fbf9);
+            padding: 12px;
             display: grid;
-            gap: 8px;
+            gap: 10px;
+        }
+
+        .playback-heading {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .playback-title strong {
+            font-size: 0.94rem;
+        }
+
+        .tempo-pill {
+            border: 1px solid var(--violet-soft);
+            background: #f4f2ff;
+            color: var(--violet);
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.76rem;
+            font-weight: 500;
+            white-space: nowrap;
         }
 
         .yt-controls {
@@ -235,24 +273,28 @@
             align-items: center;
             gap: 8px;
             border: 1px solid var(--line);
-            border-radius: 10px;
+            border-radius: var(--radius);
             padding: 8px;
-            background: #f7faf8;
+            background: var(--surface-soft);
         }
 
         .icon-btn {
-            width: 34px;
-            height: 34px;
-            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            border-radius: 999px;
             display: grid;
             place-items: center;
             padding: 0;
         }
 
         .icon-btn svg {
-            width: 17px;
-            height: 17px;
-            fill: currentColor;
+            width: 18px;
+            height: 18px;
+            fill: none;
+            stroke: currentColor;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            stroke-width: 2.2;
         }
 
         .icon-btn .icon-pause,
@@ -313,6 +355,7 @@
             gap: 8px;
             font-size: 0.82rem;
             color: var(--muted);
+            flex-wrap: wrap;
         }
 
         .playback-track {
@@ -320,9 +363,9 @@
             max-height: 220px;
             overflow: auto;
             border: 1px solid var(--line);
-            border-radius: 10px;
+            border-radius: var(--radius);
             padding: 10px;
-            background: #f8fbf9;
+            background: #fbfcfb;
             line-height: 1.9;
             font-family: var(--mono);
             font-size: 0.9rem;
@@ -337,9 +380,9 @@
         }
 
         .play-token.is-active {
-            background: #ffe3cf;
-            border-color: rgba(226, 109, 53, 0.55);
-            color: #6f2a10;
+            background: #fff0e9;
+            border-color: rgba(201, 80, 40, 0.55);
+            color: var(--accent-strong);
         }
 
         .play-token.is-missing {
@@ -370,8 +413,9 @@
 
         .status {
             padding: 10px 12px;
-            border: 1px dashed var(--line);
-            border-radius: 10px;
+            border: 1px solid var(--line);
+            border-left: 4px solid var(--teal);
+            border-radius: var(--radius);
             background: #fff;
             font-size: 0.88rem;
             color: var(--muted);
@@ -394,7 +438,7 @@
         .diag {
             border: 1px solid var(--line);
             background: #fff;
-            border-radius: 12px;
+            border-radius: var(--radius);
             padding: 10px;
             display: grid;
             gap: 8px;
@@ -458,8 +502,8 @@
         .snippet-tabs {
             display: flex;
             border-bottom: 1px solid var(--line);
-            padding: 0 16px;
-            gap: 16px;
+            padding: 0 12px;
+            gap: 10px;
             background: rgba(255, 255, 255, 0.4);
         }
 
@@ -536,7 +580,7 @@
 
         .empty {
             border: 1px dashed var(--line);
-            border-radius: 10px;
+            border-radius: var(--radius);
             padding: 12px;
             color: var(--muted);
             font-size: 0.9rem;
@@ -545,6 +589,17 @@
 
         .fade-in {
             animation: appear 240ms ease;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 1ms !important;
+                animation-iteration-count: 1 !important;
+                scroll-behavior: auto !important;
+                transition-duration: 1ms !important;
+            }
         }
 
         @keyframes appear {
@@ -576,6 +631,12 @@
                 grid-template-columns: auto auto 1fr auto;
             }
 
+            .playback-heading,
+            .playback-meta {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+
             .volume,
             #btnMute {
                 display: none;
@@ -604,27 +665,33 @@
                     </div>
                 </div>
                 <div class="editor-wrap">
-                    <textarea id="editor" spellcheck="false"></textarea>
+                    <textarea id="editor" spellcheck="false" aria-label="Tabla composition JSON"></textarea>
                     <div class="status" id="statusLine"></div>
                     <div class="preview">
                         <pre id="highlightView"></pre>
                     </div>
                     <div class="playback-panel">
+                        <div class="playback-heading">
+                            <div class="playback-title">
+                                <strong>Playback</strong>
+                            </div>
+                            <span class="tempo-pill" id="tempoPill">Tempo ready</span>
+                        </div>
                         <div class="yt-controls">
                             <button class="icon-btn" id="btnPlayPause" aria-label="Play or pause" title="Play or pause">
-                                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"></path></svg>
-                                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h5v14H6zM13 5h5v14h-5z"></path></svg>
+                                <svg class="icon-play" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6 3 20 12 6 21 6 3"></polygon></svg>
+                                <svg class="icon-pause" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>
                                 <span class="sr-only">Play or pause</span>
                             </button>
                             <button class="icon-btn" id="btnStop" aria-label="Stop" title="Stop">
-                                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6h12v12H6z"></path></svg>
+                                <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2"></rect></svg>
                                 <span class="sr-only">Stop</span>
                             </button>
                             <input class="scrubber" id="playbackProgress" type="range" min="0" max="1000" step="1" value="0" aria-label="Playback progress">
                             <span class="timecode" id="playbackTime">0:00 / 0:00</span>
                             <button class="icon-btn" id="btnMute" aria-label="Mute" title="Mute">
-                                <svg class="icon-volume-on" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9v6h4l5 5V4L7 9zM16.5 12c0-1.8-1-3.3-2.5-4.1v8.2c1.5-.8 2.5-2.3 2.5-4.1zM14 3.2v2.1c2.9 1 5 3.8 5 6.7s-2.1 5.7-5 6.7v2.1c4-1 7-4.6 7-8.8s-3-7.8-7-8.8z"></path></svg>
-                                <svg class="icon-volume-muted" viewBox="0 0 24 24" aria-hidden="true"><path d="M16.5 12c0-1.8-1-3.3-2.5-4.1v1.8L16.3 12l-2.3 2.3v1.8c1.5-.8 2.5-2.3 2.5-4.1zM19 12c0 .9-.2 1.8-.6 2.6l1.5 1.5c.7-1.2 1.1-2.7 1.1-4.1 0-4.2-3-7.8-7-8.8v2.1c2.9 1 5 3.8 5 6.7zM4.3 3L3 4.3 7.7 9H3v6h4l5 5v-6.7l4.7 4.7L20.7 22 22 20.7z"></path></svg>
+                                <svg class="icon-volume-on" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+                                <svg class="icon-volume-muted" viewBox="0 0 24 24" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M22 9 16 15"></path><path d="m16 9 6 6"></path></svg>
                                 <span class="sr-only">Mute</span>
                             </button>
                             <input class="volume" id="playbackVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
