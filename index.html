@@ -862,9 +862,22 @@ print(result)`
 
         const KNOWN_BOL_SET = new Set(KNOWN_BOLS);
         const REQUIRED_TOP_KEYS = ["type", "name", "components", "taal", "speed", "jati", "playingStyle", "display"];
-        const ALLOWED_TYPES = ["Kayda", "Rela", "Gat", "Tukda", "Paran", "Tihai", "Chakradar"];
-        const ALLOWED_JATIS = ["Chatusra", "Tisra", "Khanda", "Misra", "Mishra", "Sankeerna"];
+        const ALLOWED_TYPES = [
+            "Kayda", "Rela", "Peshkar", "GatKayda", "LadiKayda",
+            "Gat", "Tukda", "GatTukda", "Chakradar", "FarmaisiChakradar",
+            "KamaaliChakradar", "Paran", "Aamad", "Chalan", "GatParan",
+            "Kissm", "Laggi", "Mohra", "Mukhda", "Rou", "Tihai",
+            "Bedam Tihai", "Damdaar Tihai"
+        ];
+        const ALLOWED_JATIS = ["Chatusra", "Tisra", "Khanda", "Misra", "Mishra", "Sankeerna", "Infer"];
         const ALLOWED_DISPLAYS = ["Bhatkande", "Paluskar"];
+        const MIN_TEMPO_RATE = 0.25;
+        const MAX_TEMPO_RATE = 4;
+        const SPEED_CLASS_DEFAULTS = {
+            Vilambit: 45,
+            Madhya: 90,
+            Drut: 180
+        };
         const JATI_TO_COUNT = {
             Chatusra: 4,
             Tisra: 3,
@@ -903,7 +916,7 @@ print(result)`
             dhin: "Dhin.m4a",
             dhet: "Dhet.m4a",
             dhe: "Dhet.m4a",
-            dhere: "Dhere.m4a",
+            dhere: null,
             dhete: "Dhete.m4a",
             kre: "Kre.m4a",
             kran: "Kran.m4a",
@@ -914,6 +927,48 @@ print(result)`
             kitetaka: "Kitetaka.m4a",
             dheredhere: "Dheredhere.m4a",
             teretere: "Teretere.m4a"
+        };
+
+        const BOL_SYLLABLES = {
+            ge: 1,
+            ga: 1,
+            ghet: 1,
+            gat: 1,
+            ke: 1,
+            ki: 1,
+            ka: 1,
+            kat: 1,
+            ghen: 1,
+            na: 1,
+            ta: 1,
+            tin: 1,
+            thun: 1,
+            te: 1,
+            ti: 1,
+            tit: 1,
+            tet: 1,
+            ne: 1,
+            re: 1,
+            ra: 1,
+            di: 1,
+            tere: 2,
+            tete: 2,
+            s: 1,
+            dha: 1,
+            dhin: 1,
+            dhet: 1,
+            dhe: 1,
+            dhere: 2,
+            dhete: 2,
+            kre: 1,
+            kran: 1,
+            gran: 1,
+            terekite: 4,
+            gadigene: 4,
+            nagetete: 4,
+            kitetaka: 4,
+            dheredhere: 4,
+            teretere: 4
         };
 
         const BHARI_TO_KHALI_MAP = {
@@ -943,6 +998,7 @@ print(result)`
         const playbackTime = document.getElementById("playbackTime");
         const playbackVolume = document.getElementById("playbackVolume");
         const btnExportAudio = document.getElementById("btnExportAudio");
+        const tempoPill = document.getElementById("tempoPill");
 
         let latestDiagnostics = [];
         let analyzeTimer = null;
@@ -968,15 +1024,20 @@ print(result)`
         const playbackAudio = new Audio();
         playbackAudio.preload = "auto";
         playbackAudio.volume = Number(playbackVolume.value);
-        if ("preservesPitch" in playbackAudio) {
-            playbackAudio.preservesPitch = true;
+
+        function setMediaPitchPreservation(audio, shouldPreserve = true) {
+            if ("preservesPitch" in audio) {
+                audio.preservesPitch = shouldPreserve;
+            }
+            if ("mozPreservesPitch" in audio) {
+                audio.mozPreservesPitch = shouldPreserve;
+            }
+            if ("webkitPreservesPitch" in audio) {
+                audio.webkitPreservesPitch = shouldPreserve;
+            }
         }
-        if ("mozPreservesPitch" in playbackAudio) {
-            playbackAudio.mozPreservesPitch = true;
-        }
-        if ("webkitPreservesPitch" in playbackAudio) {
-            playbackAudio.webkitPreservesPitch = true;
-        }
+
+        setMediaPitchPreservation(playbackAudio, true);
 
         function escapeHtml(value) {
             return value
@@ -1041,7 +1102,7 @@ print(result)`
                         await copyTextToClipboard(snippetText);
                         button.textContent = "Copied";
                         statusLine.textContent = "Python snippet copied to clipboard.";
-                    } catch {
+                    } catch (error) {
                         button.textContent = "Failed";
                         statusLine.textContent = "Could not copy snippet. Select and copy manually.";
                     } finally {
@@ -1151,6 +1212,51 @@ print(result)`
             return 4;
         }
 
+        function getSpeedBpm(value) {
+            if (typeof value === "number" && Number.isFinite(value) && value > 0) {
+                return value;
+            }
+            if (typeof value === "string") {
+                if (SPEED_CLASS_DEFAULTS[value]) return SPEED_CLASS_DEFAULTS[value];
+                const numeric = Number(value);
+                if (Number.isFinite(numeric) && numeric > 0) return numeric;
+            }
+            return 60;
+        }
+
+        function isPositiveSpeedSpecifier(value) {
+            if (typeof value === "number") return Number.isFinite(value) && value > 0;
+            if (typeof value === "string") {
+                return !!SPEED_CLASS_DEFAULTS[value] || (Number.isFinite(Number(value)) && Number(value) > 0);
+            }
+            return false;
+        }
+
+        function isValidRangedSpecifier(value, validator) {
+            if (!value || typeof value !== "object" || Array.isArray(value)) return false;
+            return Object.entries(value).every(([range, entry]) => (
+                /^\s*\d+(?:\.\d+)?\s*-\s*\d+(?:\.\d+)?\s*$/.test(range) && validator(entry)
+            ));
+        }
+
+        function resolveRangedValue(specifier, beatNumber, normalizer, fallback) {
+            if (!specifier || typeof specifier !== "object" || Array.isArray(specifier)) {
+                return normalizer(specifier);
+            }
+
+            for (const [range, value] of Object.entries(specifier)) {
+                const match = range.match(/^\s*(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*$/);
+                if (!match) continue;
+                const begin = Number(match[1]);
+                const end = Number(match[2]);
+                if (beatNumber >= begin && beatNumber < end) {
+                    return normalizer(value);
+                }
+            }
+
+            return normalizer(fallback);
+        }
+
         function inferKhaliFromBhari(text) {
             if (typeof text !== "string") return "";
 
@@ -1201,20 +1307,60 @@ print(result)`
                 }
             }
 
-            pushPhraseIfPresent(components.tihai);
-
-            if (sections.length === 0 && typeof components.content === "string") {
+            if (!components.mainTheme || typeof components.mainTheme !== "object") {
                 pushPhraseIfPresent(components.content);
             }
+
+            pushPhraseIfPresent(components.tihai);
 
             return sections;
         }
 
         function tokenizeBeat(beatText) {
             if (typeof beatText !== "string") return [];
-            const matches = beatText.match(/[A-Za-z]+/g);
+            const matches = beatText.match(/[A-Za-z]+(?:-[A-Za-z]+)*/g);
             if (!matches) return [];
             return matches.filter((token) => token.trim().length > 0);
+        }
+
+        function parseBeatPhrases(beatText) {
+            if (typeof beatText !== "string") return [];
+
+            let normalizedSpacing = "";
+            let inGroup = false;
+            for (const char of beatText.trim()) {
+                if (char === "[") inGroup = true;
+                if (char === "]") inGroup = false;
+                normalizedSpacing += char === " " && inGroup ? "*" : char;
+            }
+
+            const phrases = [];
+            for (const rawPart of normalizedSpacing.split(/\s+/).filter(Boolean)) {
+                const groupItems = rawPart.startsWith("[")
+                    ? rawPart.replaceAll("[", "").replaceAll("]", "").split("*").filter(Boolean)
+                    : [rawPart];
+                const divisor = groupItems.length || 1;
+
+                for (const rawItem of groupItems) {
+                    const rawText = rawItem.replaceAll("~", "");
+                    const normalized = rawText.replaceAll("-", "").toLowerCase();
+                    if (!normalized || normalized === "infer") continue;
+
+                    const naturalSyllables = BOL_SYLLABLES[normalized] || 1;
+                    const explicitSyllables = rawText.includes("-")
+                        ? rawText.split("-").filter(Boolean).length
+                        : naturalSyllables;
+
+                    phrases.push({
+                        rawText,
+                        normalized,
+                        naturalSyllables,
+                        slotSyllables: explicitSyllables / divisor
+                    });
+                }
+            }
+
+            return phrases;
         }
 
         function buildPlaybackPlan(source) {
@@ -1226,25 +1372,43 @@ print(result)`
             const phraseSections = getPhraseSections(parsed.components);
             const timeline = [];
             let tokenCounter = 0;
+            let cursorSeconds = 0;
+            let beatNumber = 1;
+            const tempoRates = [];
 
             for (const section of phraseSections) {
                 const beats = section.split("|");
                 for (const beatText of beats) {
-                    const tokens = tokenizeBeat(beatText);
-                    for (const tokenText of tokens) {
-                        const normalized = tokenText.toLowerCase();
-                        if (normalized === "infer") continue;
+                    const phrases = parseBeatPhrases(beatText);
+                    const beatSpeed = resolveRangedValue(parsed.speed, beatNumber, getSpeedBpm, 60);
+                    const jatiCount = String(parsed.jati).trim().toLowerCase() === "infer"
+                        ? phrases.reduce((sum, phrase) => sum + phrase.slotSyllables, 0) || 4
+                        : resolveRangedValue(parsed.jati, beatNumber, getJatiSyllableCount, 4);
+                    const syllableDuration = 60 / (beatSpeed * jatiCount);
+                    tempoRates.push((beatSpeed * jatiCount) / 240);
 
+                    for (const phrase of phrases) {
+                        const slotDuration = phrase.slotSyllables * syllableDuration;
                         timeline.push({
                             kind: "token",
                             tokenIndex: tokenCounter,
-                            rawText: tokenText,
-                            normalized,
-                            fileName: BOL_AUDIO_MAP[normalized] || null
+                            rawText: phrase.rawText,
+                            normalized: phrase.normalized,
+                            fileName: BOL_AUDIO_MAP[phrase.normalized] || null,
+                            naturalSyllables: phrase.naturalSyllables,
+                            slotSyllables: phrase.slotSyllables,
+                            startSec: cursorSeconds,
+                            durationSec: slotDuration,
+                            endSec: cursorSeconds + slotDuration,
+                            beatNumber,
+                            beatSpeed,
+                            jatiCount
                         });
+                        cursorSeconds += slotDuration;
                         tokenCounter += 1;
                     }
                     timeline.push({ kind: "divider" });
+                    beatNumber += 1;
                 }
             }
 
@@ -1258,17 +1422,21 @@ print(result)`
             }
 
             const missingAudio = Array.from(new Set(tokens.filter((item) => !item.fileName).map((item) => item.normalized)));
-            const speed = typeof parsed.speed === "number" && Number.isFinite(parsed.speed) && parsed.speed > 0 ? parsed.speed : 60;
+            const speed = getSpeedBpm(parsed.speed);
             const jatiCount = getJatiSyllableCount(parsed.jati);
-            const rawRate = (speed * jatiCount) / 240;
-            const playbackRate = Math.max(0.5, Math.min(3, rawRate));
+            const rawRate = tempoRates.length > 0
+                ? tempoRates.reduce((sum, value) => sum + value, 0) / tempoRates.length
+                : (speed * jatiCount) / 240;
+            const tempoRate = Math.max(MIN_TEMPO_RATE, Math.min(MAX_TEMPO_RATE, rawRate));
 
             return {
                 name: typeof parsed.name === "string" ? parsed.name : "composition",
                 speed,
                 jatiCount,
                 rawRate,
-                playbackRate,
+                tempoRate,
+                playbackRate: tempoRate,
+                pitchPreserved: true,
                 timeline,
                 tokens,
                 missingAudio,
@@ -1342,9 +1510,14 @@ print(result)`
 
         function getPlaybackPlanKey(plan) {
             return JSON.stringify({
-                rate: plan.playbackRate,
-                tokens: plan.tokens.map((item) => `${item.tokenIndex}:${item.fileName || "?"}`)
+                rate: getPlanTempoRate(plan),
+                tokens: plan.tokens.map((item) => `${item.tokenIndex}:${item.fileName || "?"}:${item.startSec != null ? item.startSec : ""}:${item.durationSec != null ? item.durationSec : ""}`)
             });
+        }
+
+        function getPlanTempoRate(plan) {
+            const rate = Number(plan && plan.tempoRate != null ? plan.tempoRate : plan && plan.playbackRate);
+            return Number.isFinite(rate) && rate > 0 ? rate : 1;
         }
 
         function clearPreparedPlayback() {
@@ -1434,15 +1607,17 @@ print(result)`
             playbackPlan = plan;
             renderPlaybackTrack(playbackPlan, -1);
 
+            const tempoRate = getPlanTempoRate(playbackPlan);
             playbackMeta.textContent = `Tokens: ${playbackPlan.tokens.length} | Playable: ${playbackPlan.playableCount} | Speed: ${playbackPlan.speed} BPM | Jati: ${playbackPlan.jatiCount}`;
+            tempoPill.textContent = `${tempoRate.toFixed(2)}x tempo | pitch held`;
 
             let hintText = "";
             if (playbackPlan.missingAudio.length > 0) {
                 hintText = `Missing audio for: ${playbackPlan.missingAudio.join(", ")}`;
-            } else if (Math.abs(playbackPlan.rawRate - playbackPlan.playbackRate) > 1e-9) {
-                hintText = `Playback rate clamped to ${playbackPlan.playbackRate.toFixed(2)}x for browser stability.`;
+            } else if (Math.abs(playbackPlan.rawRate - tempoRate) > 1e-9) {
+                hintText = `Tempo clamped to ${tempoRate.toFixed(2)}x for browser stability.`;
             } else {
-                hintText = `Playback rate: ${playbackPlan.playbackRate.toFixed(2)}x`;
+                hintText = `Tempo: ${tempoRate.toFixed(2)}x`;
             }
 
             if (backendLabel) {
@@ -1538,11 +1713,12 @@ print(result)`
             try {
                 const localPlan = buildPlaybackPlan(source);
                 applyPlaybackPlanToUi(localPlan, previousKey, pyBackendReady ? "python-pyodide (syncing)" : "js-fallback");
-            } catch {
+            } catch (error) {
                 if (playbackState.isPlaying) playbackAudio.pause();
                 playbackPlan = null;
                 playbackMeta.textContent = "Playback sequence not ready.";
                 playbackHint.textContent = "";
+                tempoPill.textContent = "Tempo ready";
                 renderPlaybackTrack(null, -1);
                 clearPreparedPlayback();
             }
@@ -1632,18 +1808,28 @@ print(result)`
             }
 
             const renderedClips = [];
-            const tokenTiming = [];
-            let cursor = 0;
+            let scheduledEnd = 0;
 
             for (const item of tokensToRender) {
                 const buffer = await getCachedAudioBuffer(item.fileName);
-                const duration = buffer.duration;
-                renderedClips.push({ buffer, start: cursor });
-                tokenTiming.push({ tokenIndex: item.tokenIndex, start: cursor, end: cursor + duration });
-                cursor += duration;
+                const start = Number.isFinite(item.startSec) ? item.startSec : scheduledEnd;
+                const duration = Number.isFinite(item.durationSec) && item.durationSec > 0 ? item.durationSec : buffer.duration;
+                renderedClips.push({
+                    buffer,
+                    start,
+                    duration,
+                    tokenIndex: item.tokenIndex
+                });
+                scheduledEnd = Math.max(scheduledEnd, start + duration);
             }
 
-            const totalDuration = Math.max(0.01, cursor);
+            const audibleEnd = Math.max(...renderedClips.map((entry) => entry.start + entry.buffer.duration));
+            const totalDuration = Math.max(0.01, scheduledEnd, audibleEnd);
+            const tokenTiming = renderedClips.map((entry) => ({
+                tokenIndex: entry.tokenIndex,
+                start: entry.start,
+                end: entry.start + entry.duration
+            }));
             const channelCount = Math.max(1, ...renderedClips.map((entry) => entry.buffer.numberOfChannels));
             const sampleRate = 44100;
             const totalFrames = Math.max(1, Math.ceil(totalDuration * sampleRate));
@@ -1665,6 +1851,7 @@ print(result)`
             return {
                 key: getPlaybackPlanKey(plan),
                 name: plan.name,
+                tempoRate: getPlanTempoRate(plan),
                 duration: rendered.duration,
                 tokenTiming,
                 audioBlob: audioBufferToWavBlob(rendered)
@@ -1696,7 +1883,8 @@ print(result)`
                 prepared.audioUrl = URL.createObjectURL(prepared.audioBlob);
                 playbackState.prepared = prepared;
                 playbackAudio.src = prepared.audioUrl;
-                playbackAudio.playbackRate = playbackPlan.playbackRate;
+                playbackAudio.playbackRate = 1;
+                setMediaPitchPreservation(playbackAudio, true);
                 playbackAudio.currentTime = 0;
                 updatePlaybackTimeUi(0, prepared.duration);
                 setActivePlaybackToken(-1);
@@ -1862,11 +2050,28 @@ print(result)`
             validateEnum("jati", ALLOWED_JATIS, "jati");
 
             if ("speed" in parsed) {
-                if (typeof parsed.speed !== "number" || Number.isNaN(parsed.speed) || parsed.speed <= 0) {
+                const validSpeed = isPositiveSpeedSpecifier(parsed.speed)
+                    || isValidRangedSpecifier(parsed.speed, isPositiveSpeedSpecifier);
+                if (!validSpeed) {
                     diagnostics.push({
                         severity: "error",
-                        message: "Speed should be a positive number.",
+                        message: "Speed should be a positive number, speed class, or beat-range map.",
                         range: findNumericValueRangeForKey(source, "speed")
+                    });
+                }
+            }
+
+            if ("jati" in parsed && typeof parsed.jati !== "string" && typeof parsed.jati !== "number") {
+                const validJatiMap = isValidRangedSpecifier(parsed.jati, (value) => (
+                    typeof value === "number"
+                        ? Number.isFinite(value) && value > 0
+                        : typeof value === "string" && (ALLOWED_JATIS.includes(value) || (Number.isFinite(Number(value)) && Number(value) > 0))
+                ));
+                if (!validJatiMap) {
+                    diagnostics.push({
+                        severity: "error",
+                        message: "Jati should be a known jati, Infer, a positive number, or a beat-range map.",
+                        range: null
                     });
                 }
             }
@@ -1904,6 +2109,10 @@ print(result)`
                 }
             }
 
+            if (typeof components.content === "string") {
+                phraseFields.push({ label: "components.content", key: "content", text: components.content });
+            }
+
             if (typeof components.tihai === "string") {
                 phraseFields.push({ label: "components.tihai", key: "tihai", text: components.tihai });
             }
@@ -1920,11 +2129,11 @@ print(result)`
                     });
                 }
 
-                const wordRegex = /[A-Za-z]+/g;
+                const wordRegex = /[A-Za-z]+(?:-[A-Za-z]+)*/g;
                 let match;
                 while ((match = wordRegex.exec(field.text)) !== null) {
                     const token = match[0];
-                    const normalized = token.toLowerCase();
+                    const normalized = token.replaceAll("-", "").toLowerCase();
 
                     if (normalized === "infer") continue;
                     if (KNOWN_BOL_SET.has(normalized)) continue;
@@ -2091,7 +2300,7 @@ print(result)`
                 const pretty = JSON.stringify(JSON.parse(editor.value), null, 2);
                 editor.value = pretty;
                 runAnalysis();
-            } catch {
+            } catch (error) {
                 scheduleAnalysis();
             }
         });
