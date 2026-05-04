@@ -33,7 +33,7 @@ BOL_AUDIO_MAP = {
     "dhin": "Dhin.m4a",
     "dhet": "Dhet.m4a",
     "dhe": "Dhet.m4a",
-    "dhere": "Dhere.m4a",
+    "dhere": None,
     "dhete": "Dhete.m4a",
     "kre": "Kre.m4a",
     "kran": "Kran.m4a",
@@ -44,6 +44,48 @@ BOL_AUDIO_MAP = {
     "kitetaka": "Kitetaka.m4a",
     "dheredhere": "Dheredhere.m4a",
     "teretere": "Teretere.m4a",
+}
+
+BOL_SYLLABLES = {
+    "ge": 1,
+    "ga": 1,
+    "ghet": 1,
+    "gat": 1,
+    "ke": 1,
+    "ki": 1,
+    "ka": 1,
+    "kat": 1,
+    "ghen": 1,
+    "na": 1,
+    "ta": 1,
+    "tin": 1,
+    "thun": 1,
+    "te": 1,
+    "ti": 1,
+    "tit": 1,
+    "tet": 1,
+    "ne": 1,
+    "re": 1,
+    "ra": 1,
+    "di": 1,
+    "tere": 2,
+    "tete": 2,
+    "s": 1,
+    "dha": 1,
+    "dhin": 1,
+    "dhet": 1,
+    "dhe": 1,
+    "dhere": 2,
+    "dhete": 2,
+    "kre": 1,
+    "kran": 1,
+    "gran": 1,
+    "terekite": 4,
+    "gadigene": 4,
+    "nagetete": 4,
+    "kitetaka": 4,
+    "dheredhere": 4,
+    "teretere": 4,
 }
 
 BHARI_TO_KHALI_MAP = {
@@ -67,7 +109,16 @@ JATI_TO_COUNT = {
     "sankeerna": 9,
 }
 
+MIN_TEMPO_RATE = 0.25
+MAX_TEMPO_RATE = 4.0
+SPEED_CLASS_DEFAULTS = {
+    "vilambit": 45,
+    "madhya": 90,
+    "drut": 180,
+}
+
 _TOKEN_RE = re.compile(r"[A-Za-z]+(?:-[A-Za-z]+)*")
+_BEAT_RANGE_RE = re.compile(r"^\s*(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*$")
 
 
 def _normalize_jati_count(value: Any) -> int:
@@ -86,6 +137,42 @@ def _normalize_jati_count(value: Any) -> int:
             pass
 
     return 4
+
+
+def _normalize_speed(value: Any) -> float:
+    if isinstance(value, (int, float)) and value > 0:
+        return float(value)
+
+    if isinstance(value, str):
+        key = value.strip().lower()
+        if key in SPEED_CLASS_DEFAULTS:
+            return float(SPEED_CLASS_DEFAULTS[key])
+        try:
+            number = float(key)
+            if number > 0:
+                return number
+        except ValueError:
+            pass
+
+    return 60.0
+
+
+def _resolve_ranged_value(specifier: Any, beat_number: int, normalizer, default: Any) -> Any:
+    if not isinstance(specifier, dict):
+        return normalizer(specifier)
+
+    for key, value in specifier.items():
+        if not isinstance(key, str):
+            continue
+        match = _BEAT_RANGE_RE.match(key)
+        if not match:
+            continue
+        begin = float(match.group(1))
+        end = float(match.group(2))
+        if begin <= beat_number < end:
+            return normalizer(value)
+
+    return normalizer(default)
 
 
 def infer_khali_from_bhari(text: Any) -> str:
@@ -142,10 +229,10 @@ def get_phrase_sections(components: Any) -> list[str]:
             else:
                 _push_phrase_if_present(sections, khali)
 
-    _push_phrase_if_present(sections, components.get("tihai"))
-
-    if not sections:
+    if not isinstance(main_theme, dict):
         _push_phrase_if_present(sections, components.get("content"))
+
+    _push_phrase_if_present(sections, components.get("tihai"))
 
     return sections
 
@@ -163,6 +250,52 @@ def tokenize_beat(beat_text: Any) -> list[tuple[str, str]]:
     return tokens
 
 
+def parse_beat_phrases(beat_text: Any) -> list[dict[str, Any]]:
+    if not isinstance(beat_text, str):
+        return []
+
+    normalized_spacing = []
+    in_group = False
+    for char in beat_text.strip():
+        if char == "[":
+            in_group = True
+        elif char == "]":
+            in_group = False
+
+        normalized_spacing.append("*" if char == " " and in_group else char)
+
+    phrases: list[dict[str, Any]] = []
+    for raw_part in "".join(normalized_spacing).split():
+        if raw_part.startswith("["):
+            group_items = [
+                item for item in raw_part.replace("[", "").replace("]", "").split("*") if item
+            ]
+            divisor = len(group_items) or 1
+        else:
+            group_items = [raw_part]
+            divisor = 1
+
+        for raw_item in group_items:
+            raw_text = raw_item.replace("~", "")
+            normalized = raw_text.replace("-", "").lower()
+            if not normalized or normalized == "infer":
+                continue
+
+            natural_syllables = BOL_SYLLABLES.get(normalized, 1)
+            explicit_syllables = raw_text.count("-") + 1 if "-" in raw_text else natural_syllables
+            slot_syllables = explicit_syllables / divisor
+            phrases.append(
+                {
+                    "rawText": raw_text,
+                    "normalized": normalized,
+                    "naturalSyllables": natural_syllables,
+                    "slotSyllables": slot_syllables,
+                }
+            )
+
+    return phrases
+
+
 def build_playback_plan(source_json_payload: Any) -> dict[str, Any]:
     parsed = json.loads(source_json_payload) if isinstance(source_json_payload, str) else source_json_payload
     if not isinstance(parsed, dict):
@@ -175,22 +308,45 @@ def build_playback_plan(source_json_payload: Any) -> dict[str, Any]:
     phrase_sections = get_phrase_sections(components)
     timeline: list[dict[str, Any]] = []
     token_counter = 0
+    cursor_seconds = 0.0
+    tempo_rates: list[float] = []
 
     for section in phrase_sections:
         for beat_text in section.split("|"):
-            for raw_text, normalized in tokenize_beat(beat_text):
-                if normalized == "infer":
-                    continue
+            beat_number = sum(1 for item in timeline if item.get("kind") == "divider") + 1
+            phrases = parse_beat_phrases(beat_text)
+            beat_speed = _resolve_ranged_value(parsed.get("speed"), beat_number, _normalize_speed, 60)
+            jati_count = (
+                sum(item["slotSyllables"] for item in phrases)
+                if str(parsed.get("jati")).strip().lower() == "infer"
+                else _resolve_ranged_value(parsed.get("jati"), beat_number, _normalize_jati_count, 4)
+            )
+            if not isinstance(jati_count, (int, float)) or jati_count <= 0:
+                jati_count = 4
 
+            syllable_duration = 60.0 / (float(beat_speed) * float(jati_count))
+            tempo_rates.append((float(beat_speed) * float(jati_count)) / 240.0)
+
+            for phrase in phrases:
+                slot_duration = phrase["slotSyllables"] * syllable_duration
                 timeline.append(
                     {
                         "kind": "token",
                         "tokenIndex": token_counter,
-                        "rawText": raw_text,
-                        "normalized": normalized,
-                        "fileName": BOL_AUDIO_MAP.get(normalized),
+                        "rawText": phrase["rawText"],
+                        "normalized": phrase["normalized"],
+                        "fileName": BOL_AUDIO_MAP.get(phrase["normalized"]),
+                        "naturalSyllables": phrase["naturalSyllables"],
+                        "slotSyllables": phrase["slotSyllables"],
+                        "startSec": cursor_seconds,
+                        "durationSec": slot_duration,
+                        "endSec": cursor_seconds + slot_duration,
+                        "beatNumber": beat_number,
+                        "beatSpeed": beat_speed,
+                        "jatiCount": jati_count,
                     }
                 )
+                cursor_seconds += slot_duration
                 token_counter += 1
 
             timeline.append({"kind": "divider"})
@@ -207,13 +363,10 @@ def build_playback_plan(source_json_payload: Any) -> dict[str, Any]:
         if not item.get("fileName") and item["normalized"] not in missing_audio:
             missing_audio.append(item["normalized"])
 
-    speed = parsed.get("speed")
-    if not isinstance(speed, (int, float)) or speed <= 0:
-        speed = 60
-
+    speed = _normalize_speed(parsed.get("speed"))
     jati_count = _normalize_jati_count(parsed.get("jati"))
-    raw_rate = (float(speed) * jati_count) / 240.0
-    playback_rate = max(0.5, min(3.0, raw_rate))
+    raw_rate = sum(tempo_rates) / len(tempo_rates) if tempo_rates else (float(speed) * jati_count) / 240.0
+    tempo_rate = max(MIN_TEMPO_RATE, min(MAX_TEMPO_RATE, raw_rate))
 
     name = parsed.get("name") if isinstance(parsed.get("name"), str) else "composition"
 
@@ -222,7 +375,9 @@ def build_playback_plan(source_json_payload: Any) -> dict[str, Any]:
         "speed": speed,
         "jatiCount": jati_count,
         "rawRate": raw_rate,
-        "playbackRate": playback_rate,
+        "tempoRate": tempo_rate,
+        "playbackRate": tempo_rate,
+        "pitchPreserved": True,
         "timeline": timeline,
         "tokens": tokens,
         "missingAudio": missing_audio,
