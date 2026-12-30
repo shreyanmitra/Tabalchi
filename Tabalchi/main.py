@@ -268,45 +268,55 @@ class Notation(ABC):
         with open(fileName, "w", encoding="utf-8") as outFile:
             outFile.write(cls.toString(bol))
 
+def _taal_lines(bol, paluskar):
+    lines = []
+    clap_count = 0
+    position = 0
+    for beat in bol.beats:
+        if beat.saam:
+            clap_count = position = 0
+        position += 1
+        position = getattr(beat, "cyclePosition", position)
+        if beat.clap == 1:
+            clap_count += 1
+        if paluskar:
+            mark = "1" if beat.saam else "+" if beat.clap == -1 else str(position) if beat.clap == 1 else " "
+        else:
+            mark = "0" if beat.clap == -1 else "×" if beat.saam else str(clap_count) if beat.clap == 1 else " "
+        total = sum(n for _, n in beat.phrases)
+        words = []
+        signs = []
+        for i, (phrase, n) in enumerate(beat.phrases):
+            word = phrase.ids[0] + beat.expressions[i]
+            if paluskar:
+                value = n / total
+                sign = {1: "─", 0.5: "○", 0.25: "⌣", 0.125: "⌣⌣"}.get(value, f"({value:.6g} matra)")
+                width = max(len(word), len(sign))
+                signs.append((" " * ((width - len(sign)) // 2) + sign).ljust(width))
+                word = (" " * ((width - len(word)) // 2) + word).ljust(width)
+            elif n != phrase.syllables:
+                word += f"({n:g})"
+            words.append(word)
+        group = " ".join(words)
+        if not paluskar and len(words) > 1:
+            group = "(" + group + ")"
+        prefix = f"{beat.number:>4} {mark:>2}  "
+        lines.append(prefix + group.rstrip())
+        if paluskar:
+            lines.append(" " * len(prefix) + " ".join(signs).rstrip())
+    return "\n".join(lines)
+
+
 class Bhatkande(Notation):
     @classmethod
     def toString(cls, bol:Bol) -> str:
-        lines = []
-        for beat in bol.beats:
-            marker = " "
-            if beat.saam:
-                marker = "S"
-            elif beat.clap == 1:
-                marker = "T"
-            elif beat.clap == -1:
-                marker = "K"
+        return _taal_lines(bol, False)
 
-            phraseText = " ".join([
-                phrase.ids[0] if abs(syllables - phrase.syllables) < 1e-9 else f"{phrase.ids[0]}({syllables:g})"
-                for phrase, syllables in beat.phrases
-            ])
-            lines.append(f"{beat.number:>4} [{marker}] | {phraseText}")
-        return "\n".join(lines)
 
 class Paluskar(Notation):
     @classmethod
     def toString(cls, bol:Bol) -> str:
-        lines = []
-        for beat in bol.beats:
-            marker = "-"
-            if beat.saam:
-                marker = "+"
-            elif beat.clap == 1:
-                marker = "x"
-            elif beat.clap == -1:
-                marker = "0"
-
-            phraseText = " ".join([
-                phrase.ids[0] if abs(syllables - phrase.syllables) < 1e-9 else f"{phrase.ids[0]}[{syllables:g}]"
-                for phrase, syllables in beat.phrases
-            ])
-            lines.append(f"{marker} {beat.number:>3}: {phraseText}")
-        return "\n".join(lines)
+        return _taal_lines(bol, True)
 
 class Bol():
     '''
@@ -344,6 +354,7 @@ class Beat():
         self.number = number
         assert len(markers) == len(phrases), "Invalid length for marker array. At beat number " + str(number) + ". \nMarkers: " + str(markers) + "\nPhrases: " + str(phrases)
         self.markers = markers
+        self.expressions = [""] * len(phrases)
         self.clap = taaliKhaliOrNone
         self.saam = saam
         self.speed = speed
@@ -366,13 +377,27 @@ class Beat():
         for index in range(len(self.soundFiles)):
             if canUsePydubBackend:
                 s = AudioSegment.from_file(self.soundFiles[index])
-                if self.multipliers[index] >= 1:
+                suffix = self.expressions[index]
+                variant = suffix.rstrip("+")
+                if variant:
+                    bol = self.phrases[index][0].ids[0].lower()
+                    root = Path(self.soundFiles[index]).parent / "lockett"
+                    treble = "tin" if bol == "tin" else "na" if bol == "dha" else "tin 2"
+                    s = AudioSegment.from_file(root / "tabla comp mus hi samples" / (treble + ".wav"))
+                    if bol != "tin":
+                        bass = ["ge soft open hi","ge soft open","ge stacatto","gu bend up","Hi Vhoop"][int(variant)-1]
+                        low = AudioSegment.from_file(root / "tabla comp mus lo samples" / (bass + ".wav"))
+                        s = AudioSegment.silent(duration=max(len(s),len(low)), frame_rate=s.frame_rate).overlay(s-3).overlay(low-3)
+                s += min(6, suffix.count("+"))
+                if self.multipliers[index] > 1:
                     s = s.speedup(self.multipliers[index])
-                else:
+                elif self.multipliers[index] < 1:
                     s = ae.speed_down(s, self.multipliers[index])
                 pydubplay(s)
             else:
                 # Fallback for environments without ffmpeg/ffprobe: only exact-speed playback is safe.
+                if self.expressions[index]:
+                    raise RuntimeError("Expressive playback requires ffmpeg/ffprobe.")
                 if abs(self.multipliers[index] - 1.0) > 1e-9:
                     raise RuntimeError("ffmpeg/ffprobe are required for tempo-adjusted playback. Install ffmpeg and ensure it is on PATH.")
                 playsound(self.soundFiles[index])
@@ -979,6 +1004,10 @@ class BolParser():
     ('tere', 2, 'daiyan', "Swipe your thumb and other fingers alternately on the kinar above the shyahi (with your palm on the shyahi) for a swishing sound", None, Sound("tere", "Tere.m4a"), True),
     ('tete', 2, 'daiyan', "Use the middle and ring fingers to slap the shyahi and then use the index finger to slap the shyahi as well. Do not lift the hand, creating a closed sound.", None, Sound("tete", "Tete.m4a"), True),
     ('s', 1, 'both', "Silence", None, Sound("S", "S.m4a"), True)]
+    from .web_backend import BOL_AUDIO_MAP as _web_audio
+    for _id, _file in _web_audio.items():
+        if _file and _file.startswith("lockett/"):
+            vocabInitializer.append((_id, 1, "baiyan" if " lo samples/" in _file else "daiyan", "Pete Lockett kit stroke", [], Sound(_id, _file), True))
     for element in vocabInitializer:
         Phrase(*element)
 
@@ -1057,10 +1086,10 @@ class BolParser():
     {'beats':12, 'name':'Khemta', 'taali':[1, 4, 10], 'khali':[7], 'theka':"dha|te|dhin|na|tin|na|ta|te|dhin|na|dhin|na"},
     {'beats':13, 'name':'Jai', 'taali':[1,3,7,11,12], 'khali':[5,9]},
     {'beats':13, 'name':'Arnima', 'taali':[1,3,10,12], 'khali':[8]},
-    {'beats':13, 'name':'Lilawati', 'taali':[1, 5, 9, 12], 'khali':[], 'theka':"dhin|dhin|dha|terekite|dhin|S|tin|tin|ta|terekite|dhin|dhin"},
+    {'beats':13, 'name':'Lilawati', 'taali':[1, 5, 9, 12], 'khali':[], 'theka':"dhin|dhin|dha|terekite|dhin|S|tin|tin|ta|terekite|dhin|dhin|S"},
     {'beats':14, 'name':'Dhamar', 'taali':[1,6,11], 'khali':[8], 'theka':"ka|dhe|te|dhe|te|dha|S|ga|te|te|te|te|ta|S"},
     {'beats':14, 'name':'At', 'taali':[1,6,11,13], 'khali':[4,9]},
-    {'beats':14, 'name':'Deepchandi', 'taali':[1,4,11], 'khali':[8], 'theka':"dha|dhin|S|dha|dha|tin|S|ta|tin|dha|dha|dhin|S"},
+    {'beats':14, 'name':'Deepchandi', 'taali':[1,4,11], 'khali':[8], 'theka':"dha|dhin|S|dha|dha|tin|S|ta|tin|S|dha|dha|dhin|S"},
     {'beats':14, 'name':'Jhoomra', 'taali':[1,4,11], 'khali':[8], 'theka':"dhin|S dha|terekite|dhin|dhin|dha ge|terekite|tin|S ta|terekite|dhin|dhin|dha ge|terekite"},
     {'beats':14, 'name':'Ada Chautaal', 'taali':[1,3,7,11], 'khali':[5,9,13], 'theka':"dhin|terekite|dhin|na|thun|na|kat|ta|terekite|dhin|na|dhin|dhin|na"},
     {'beats':14, 'name':'Brahma1', 'taali':[1, 3, 4, 6, 7, 8, 10, 11, 12, 13], 'khali':[2, 5, 9,14], 'theka':"dha|tet|dhet|dhin na|na ke|dhet|dhet|dhin na| na ke|dha ge|tete|ka ta|ga di|ge ne"},
@@ -1110,7 +1139,7 @@ class BolParser():
     {'beats':24, 'name':'At4', 'taali':[1,3,5,9,11,15], 'khali':[]},
     {'beats':24, 'name':'Kandarpa', 'taali':[1,3,5,9,17], 'khali':[13, 21]},
     {'beats':27, 'name':'Ardhya', 'taali':[1,5,7,9,14,17,22,23,24,25,26,27], 'khali':[]},
-    {'beats':28, 'name':'Brahma2', 'taali':[1,5,7,11,13,15,19,21,23,25], 'khali':[3,9,17,27], 'theka':"dha|S|ta|S|dha|S|dhi|na|ta|ki|ta|dha|S|dhin|S|ta|S|dha|S|te|te|ka|ta|ga|di|ga|na"}]
+    {'beats':28, 'name':'Brahma2', 'taali':[1,5,7,11,13,15,19,21,23,25], 'khali':[3,9,17,27], 'theka':"dha|S|ta|S|dha|S|dhi|na|ta|ki|ta|dha|S|dhin|S|ta|S|dha|S|te|te|ka|ta|ga|di|ga|na|S"}]
 
     for element in taalInitializer:
         Taal(**element)
@@ -1170,7 +1199,7 @@ class BolParser():
                 return result.upper()
             return result
 
-        return pattern.sub(replaceToken, bolString)
+        return pattern.sub(replaceToken, re.sub(r"\b(dha|dhin)[1-5]\b", r"\1", bolString, flags=re.I))
 
 
     @classmethod
@@ -1300,6 +1329,7 @@ class BolParser():
             intermediate = newStr.split()
             markers = []
             rawPhrases = []
+            expressions = []
             syllableCount = []
 
             for elem in intermediate:
@@ -1309,6 +1339,9 @@ class BolParser():
                     else:
                         markers.append(0)
                     tokenId = elem.replace(BolParser.PHRASE_SPLITTER, "").replace(BolParser.MARKER, "").lower()
+                    tokenId = {"ghe": "ge", "kra": "kre", "dhi": "di"}.get(tokenId, tokenId)
+                    expressions.append(re.search(r"\d*\+*$", tokenId)[0])
+                    tokenId = re.sub(r"^(dha|dhin)[1-5]$|^(tin)2$", lambda m: m[1] or m[2], tokenId.rstrip("+"))
                     assert tokenId in Phrase.registeredPhrases, "Unknown phrase token: " + str(tokenId)
                     correspondingPhrase = Phrase.registeredPhrases[tokenId]
                     rawPhrases.append(correspondingPhrase)
@@ -1324,6 +1357,9 @@ class BolParser():
                         else:
                             markers.append(0)
                         tokenId = subElem.replace(BolParser.PHRASE_SPLITTER, "").replace(BolParser.MARKER, "").lower()
+                        tokenId = {"ghe": "ge", "kra": "kre", "dhi": "di"}.get(tokenId, tokenId)
+                        expressions.append(re.search(r"\d*\+*$", tokenId)[0])
+                        tokenId = re.sub(r"^(dha|dhin)[1-5]$|^(tin)2$", lambda m: m[1] or m[2], tokenId.rstrip("+"))
                         assert tokenId in Phrase.registeredPhrases, "Unknown phrase token: " + str(tokenId)
                         correspondingPhrase = Phrase.registeredPhrases[tokenId]
                         rawPhrases.append(correspondingPhrase)
@@ -1346,6 +1382,8 @@ class BolParser():
             phraseSyllableMapping = list(zip(rawPhrases, syllableCount))
             try:
                 finalizedBeats.append(Beat(i + 1, taaliKhaliOrNone, saam, phraseSyllableMapping, beatSpeed, markers))
+                finalizedBeats[-1].cyclePosition = beatWithinCycle
+                finalizedBeats[-1].expressions = expressions
             except Exception as e:
                 raise AssertionError("Beat could not be initialized.\nDebug Info\n__________\n\nBeat Number: " + str(i + 1) + "\nBeat Speed: " + str(beatSpeed) + "\nMarkers: " + str(markers) + "\nPhrase-Syllable Mapping: " + str(phraseSyllableMapping) + "\nIntermediateString: " + str(intermediate))
         parsedResult = Bol(finalizedBeats, notationClass = display)

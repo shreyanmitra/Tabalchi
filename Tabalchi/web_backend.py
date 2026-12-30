@@ -5,6 +5,31 @@ import re
 from typing import Any
 
 BOL_AUDIO_MAP = {
+    "hiflick": "lockett/tabla comp mus hi samples/flick.wav",
+    "hike": "lockett/tabla comp mus hi samples/ke 3.wav",
+    "naaccent": "lockett/tabla comp mus hi samples/na accent.wav",
+    "naclosed": "lockett/tabla comp mus hi samples/na closed.wav",
+    "naopen": "lockett/tabla comp mus hi samples/na open.wav",
+    "hina": "lockett/tabla comp mus hi samples/na.wav",
+    "hine": "lockett/tabla comp mus hi samples/ne.wav",
+    "tealternate": "lockett/tabla comp mus hi samples/te 3.wav",
+    "hite": "lockett/tabla comp mus hi samples/te.wav",
+    "hithun": "lockett/tabla comp mus hi samples/thun.wav",
+    "tialternate": "lockett/tabla comp mus hi samples/ti 2.wav",
+    "hiti": "lockett/tabla comp mus hi samples/ti.wav",
+    "tinalternate": "lockett/tabla comp mus hi samples/tin 2.wav",
+    "hitin": "lockett/tabla comp mus hi samples/tin.wav",
+    "vhoop": "lockett/tabla comp mus lo samples/Hi Vhoop.wav",
+    "byhaopen": "lockett/tabla comp mus lo samples/byha open.wav",
+    "loflick": "lockett/tabla comp mus lo samples/flick.wav",
+    "geattack": "lockett/tabla comp mus lo samples/ge open attack.wav",
+    "geopen": "lockett/tabla comp mus lo samples/ge open.wav",
+    "gequick": "lockett/tabla comp mus lo samples/ge quick.wav",
+    "gesofthigh": "lockett/tabla comp mus lo samples/ge soft open hi.wav",
+    "gesoft": "lockett/tabla comp mus lo samples/ge soft open.wav",
+    "gestaccato": "lockett/tabla comp mus lo samples/ge stacatto.wav",
+    "gubend": "lockett/tabla comp mus lo samples/gu bend up.wav",
+    "loke": "lockett/tabla comp mus lo samples/ke 3.wav",
     "ge": "Ge.m4a",
     "ga": "Ge.m4a",
     "ghet": "Ge.m4a",
@@ -12,7 +37,7 @@ BOL_AUDIO_MAP = {
     "ke": "Ke.m4a",
     "ki": "Ke.m4a",
     "ka": "Ke.m4a",
-    "kat": "Di.m4a",
+    "kat": "Kat.m4a",
     "ghen": "Ghen.m4a",
     "na": "Na.m4a",
     "ta": "Ta.m4a",
@@ -33,7 +58,7 @@ BOL_AUDIO_MAP = {
     "dhin": "Dhin.m4a",
     "dhet": "Dhet.m4a",
     "dhe": "Dhet.m4a",
-    "dhere": None,
+    "dhere": "Dheredhere.m4a",
     "dhete": "Dhete.m4a",
     "kre": "Kre.m4a",
     "kran": "Kran.m4a",
@@ -191,7 +216,7 @@ def infer_khali_from_bhari(text: Any) -> str:
             return merged[0].upper() + merged[1:]
         return merged
 
-    return _TOKEN_RE.sub(_replace_token, text)
+    return _TOKEN_RE.sub(_replace_token, re.sub(r"\b(dha|dhin)[1-5]\b", r"\1", text, flags=re.I))
 
 
 def _push_phrase_if_present(sections: list[str], value: Any) -> None:
@@ -245,6 +270,7 @@ def tokenize_beat(beat_text: Any) -> list[tuple[str, str]]:
     for match in _TOKEN_RE.finditer(beat_text):
         raw = match.group(0)
         normalized = raw.replace("-", "").lower()
+        normalized = {"ghe": "ge", "kra": "kre", "dhi": "di"}.get(normalized, normalized)
         if normalized:
             tokens.append((raw, normalized))
     return tokens
@@ -277,7 +303,8 @@ def parse_beat_phrases(beat_text: Any) -> list[dict[str, Any]]:
 
         for raw_item in group_items:
             raw_text = raw_item.replace("~", "")
-            normalized = raw_text.replace("-", "").lower()
+            normalized = re.sub(r"^(dha|dhin)[1-5]$|^(tin)2$", lambda m: m[1] or m[2], raw_text.replace("-", "").lower().rstrip("+"))
+            normalized = {"ghe": "ge", "kra": "kre", "dhi": "di"}.get(normalized, normalized)
             if not normalized or normalized == "infer":
                 continue
 

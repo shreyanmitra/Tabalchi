@@ -504,7 +504,8 @@
             border-bottom: 1px solid var(--line);
             padding: 0 12px;
             gap: 10px;
-            background: rgba(255, 255, 255, 0.4);
+            background: var(--surface);
+            flex-wrap:wrap;
         }
 
         .snippet-tab {
@@ -642,20 +643,136 @@
                 display: none;
             }
         }
+        #notationPreview {
+            max-height: 18rem;
+            overflow: auto;
+            margin: 0;
+            padding: 1rem;
+            font: 0.9rem/1.75 var(--mono);
+            white-space: pre-wrap;
+            overflow-wrap: anywhere;
+        }
+        .converter-body { display:grid; gap:.8rem; padding:1rem; }
+        .converter-body label { display:grid; gap:.35rem; font-size:.85rem; font-weight:600; color:var(--muted); }
+        select, .converter-body input { box-sizing:border-box; padding:.65rem; border:1px solid var(--line); border-radius:4px; background:white; color:var(--ink); }
+        select { font:inherit; min-width:0; max-width:100%; cursor:pointer; }
+        select:hover:not(:disabled) { border-color:var(--teal); }
+        select:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+        select:disabled { cursor:default; opacity:.65; }
+        .converter-body select, .converter-body input { width:100%; }
+        .converter-body input[type=file] { border-style:dashed; background:#f4f8f6; }
+        .converter-body button { justify-self:start; }
+        #bolResult:not(:empty) { padding:.7rem; border-left:3px solid var(--teal); background:#f4f8f6; font:.83rem/1.7 var(--mono); }
+        .converter-body :is(input, select) { max-width:100%; min-width:0; }
+        #bolResult { max-height:18rem; overflow:auto; white-space:pre-wrap; margin:0; }
+        .stroke-list { display:flex; flex-wrap:wrap; gap:.3rem; margin:.4rem 0 1rem; }
+        .stroke-list button { font: .85rem var(--mono); padding:.3rem .5rem; }
+        #scoreFields .field-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,13rem),1fr)); gap:.7rem; }
+        #scoreFields label { display:grid; gap:.25rem; margin:.4rem 0; font-weight:600; }
+        #scoreFields input:not([type=checkbox]), #scoreFields select { min-width:0; width:100%; }
+        #scoreFields input:not([type=checkbox]) { padding:.5rem; }
+        #scoreFields textarea { min-height:4rem; padding:.55rem; }
+        #scoreFields fieldset { min-width:0; border:0; border-top:1px solid var(--line); margin:.9rem 0; padding:.6rem 0; }
+        #scoreFields legend { font-weight:600; }
+        .syntax-guide dt { margin-top:.65rem; font-family:var(--mono); }
+        .syntax-guide dd { margin:.2rem 0; }
+        #bolSuggestions { position:absolute; z-index:8; left:0; top:100%; min-width:10rem; max-height:12rem; overflow:auto; background:white; color:#202622; border:1px solid var(--line); box-shadow:0 4px 12px #0002; }
+        #bolSuggestions [role=option] { padding:.25rem .65rem; cursor:pointer; font-family:var(--mono); }
+        #bolSuggestions [aria-selected=true], #bolSuggestions [role=option]:hover { background:#deeee6; }
+        .stroke-family { position:relative; }
+        .stroke-choices { display:none; position:absolute; top:100%; left:0; z-index:4; width:max-content; max-width:12rem; flex-wrap:wrap; gap:.2rem; padding:.35rem; background:white; border:1px solid var(--line); }
+        .stroke-family:hover .stroke-choices, .stroke-family:focus-within .stroke-choices, .stroke-family.is-open .stroke-choices { display:flex; }
+        .stroke-choices.track-choices { position:fixed; inset:auto; margin:0; max-width:min(26rem, calc(100vw - 8px)); }
+        .stroke-choices.track-choices:not(:popover-open) { display:none; }
+        .stroke-choices.track-choices:popover-open { display:flex; }
+        .card-header { border-bottom:1px solid var(--line); }
+        .card-header h2, .card-header h3 { letter-spacing:0; }
+        .playback-track { scrollbar-gutter:stable; }
+        audio[aria-label="Imported MIDI preview"] { display:block; width:100%; max-width:24rem; margin:.5rem 0; }
+        body { background:var(--bg); }
+        .shell { max-width:1480px; }
+        .hero { background:var(--surface); box-shadow:none; flex-wrap:wrap; }
+        .hero h1 { font-size:1.35rem; }
+        .studio-nav { display:flex; flex-wrap:wrap; gap:.35rem; }
+        .studio-nav a { color:var(--ink); padding:.45rem .65rem; border-radius:4px; text-decoration:none; }
+        .studio-nav a:is(:hover,:focus-visible) { background:var(--surface-soft); }
+        .card { background:var(--surface); box-shadow:none; backdrop-filter:none; }
+        .card-header { flex-wrap:wrap; }
+        .midi-panel { margin-block-start:1rem; border-top:1px solid var(--line); padding-block-start:.85rem; }
+        .midi-panel h3 { font-size:1rem; margin:0 0 .65rem; }
+        .midi-panel .controls + .controls { margin-block-start:.5rem; }
+        :root {
+            color-scheme:dark;
+            --bg:#151615; --surface:#1d1e1c; --surface-soft:#262822;
+            --line:#3c3f36; --ink:#f6f3e9; --muted:#b6b8ab;
+            --accent:#efd080; --accent-strong:#ffe3a0; --accent-soft:#383022;
+            --teal:#b6d3a4; --teal-soft:#273427; --good:#b6d3a4; --good-soft:#273427;
+            --warn:#efd080; --bad:#ffaaa2; --violet:#d2c6f5;
+        }
+        .studio-brand { display:flex; align-items:center; gap:.65rem; }
+        .studio-mark { width:38px; height:38px; padding:6px; border:1px solid #6c5b37; border-radius:8px; color:var(--accent); background:#322b1d; }
+        .studio-brand img { width:40px; height:40px; object-fit:contain; }
+        .studio-brand span { color:var(--accent); }
+        select, button:not(.primary), input:not([type=range]), textarea, #editor,
+        .converter-body input[type=file], #bolResult:not(:empty), #bolSuggestions,
+        .stroke-choices { background:var(--surface-soft); color:var(--ink); }
+        button.primary { background:var(--accent); color:#201a10; }
+        button.primary:hover { background:#ffe3a0; }
+        .playback-panel, .playback-track, .status, .diag, .empty, .preview, .snippet-code,
+        .tempo-pill { background:var(--surface-soft); color:var(--ink); }
+        .preview pre { color:var(--ink); }
+        .play-token.is-active { background:var(--accent); color:#201a10; border-color:var(--accent); }
+        .studio-brand img { width:56px; height:56px; }
+        a { color:var(--teal); }
+        .editor-inputs { align-items:center; }
+        .editor-inputs label:not([hidden]) { display:inline-flex; align-items:center; gap:.45rem; }
+        .editor-inputs :is(select,input) { height:2.75rem; font:inherit; }
+        #bolTempo { appearance:none; border:1px solid var(--line); border-radius:4px; box-shadow:none; }
+        #bolTempo:focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
+        .snippet-tabs button.snippet-tab { background:transparent; color:var(--muted); }
+        .snippet-tabs button.snippet-tab:is(.active,:hover) { color:var(--accent); }
+        #reference { display:flex; align-items:center; gap:.6rem; }
+        #reference svg { color:var(--accent); }
+        .reference-row + .reference-row { border-top:1px solid var(--line); }
+        .reference-row > summary, .midi-panel summary { display:flex; align-items:center; justify-content:space-between; min-height:48px; padding:0 16px; font-weight:600; cursor:pointer; }
+        .reference-row > summary::after, .midi-panel summary::after { content:"›"; color:var(--accent); font-size:1.35rem; }
+        .reference-row[open] > summary::after, .midi-panel details[open] summary::after { transform:rotate(90deg); }
+        .syntax-guide summary { cursor:pointer; padding:.55rem 0; color:var(--ink); }
+        .syntax-guide summary::marker { color:var(--accent); }
+        .syntax-guide dt { color:var(--accent); }
+        .midi-panel .controls { align-items:center; }
+        .midi-panel details { margin-top:.75rem; border-top:1px solid var(--line); }
+        .midi-panel summary { padding:0; }
+        #midiDescription, #midiStatus { display:block; margin:.5rem 0; color:var(--muted); font-size:.88rem; }
+        .midi-panel [hidden] { display:none; }
+        .status:empty { display:none; }
+        .side > details.card:not([open]) > summary { border-bottom:0; }
+        .side > details.card > summary { cursor:pointer; list-style:none; }
+        .side > details.card > summary::after { content:"›"; color:var(--accent); }
+        .side > details.card[open] > summary::after { transform:rotate(90deg); }
+        #bolSuggestions [aria-selected=true], #bolSuggestions [role=option]:hover { background:#394d35; }
+        @media (min-width:1050px) {
+            .workspace { grid-template-columns:minmax(0,1.83fr) minmax(340px,1fr); }
+        }
     </style>
 </head>
 <body>
     <main class="shell">
         <header class="hero fade-in">
-            <div>
-                <h1>Tabalchi Studio</h1>
-                <p>Live .tabla linting with inline highlights and Grammarly-style quick suggestions.</p>
+            <div class="studio-brand">
+                <img src="https://github.com/user-attachments/assets/0d47f705-74d9-43e4-91b0-a6c8806965ba" alt="Tabalchi artwork">
+                <h1>Tabalchi <span>Studio</span></h1>
             </div>
-            <div class="pill" id="summaryPill">Analyzing...</div>
+            <nav class="studio-nav" aria-label="Studio navigation">
+                <a href="#composition">Workspace</a>
+                <a href="#midi">MIDI</a>
+                <a href="#converterHeading">Transcription</a>
+                <a href="#reference">Reference</a>
+            </nav>
         </header>
 
         <section class="workspace fade-in">
-            <article class="card">
+            <article class="card" id="composition">
                 <div class="card-header">
                     <h2>Composition Editor</h2>
                     <div class="controls">
@@ -665,17 +782,23 @@
                     </div>
                 </div>
                 <div class="editor-wrap">
-                    <textarea id="editor" spellcheck="false" aria-label="Tabla composition JSON"></textarea>
-                    <div class="status" id="statusLine"></div>
-                    <div class="preview">
-                        <pre id="highlightView"></pre>
+                    <div class="controls editor-inputs"><label>Input <select id="entryMode"><option value="score">Composition JSON</option><option value="fields">Composition fields</option><option value="bols">Bols</option></select></label>
+                        <label id="bolTempoLabel" hidden>BPM <input id="bolTempo" type="number" list="tempoChoices" value="60" min="1" max="400" style="width:6em;padding:.5rem"></label>
+                        <label id="thekaLabel">Load theka <select id="thekaSelect"><option value="">Choose taal</option></select></label>
+                        <datalist id="tempoChoices"><option value="48"><option value="60"><option value="64"><option value="72"><option value="90"><option value="108"><option value="120"><option value="144"></datalist>
                     </div>
+                    <div style="position:relative"><textarea id="editor" spellcheck="false" aria-label="Tabla composition JSON"></textarea>
+                        <div id="bolSuggestions" role="listbox" aria-label="Matching bols" hidden></div>
+                    </div>
+                    <div id="scoreFields" hidden></div>
+                    <span class="sr-only" role="status" id="statusLine"></span>
                     <div class="playback-panel">
                         <div class="playback-heading">
                             <div class="playback-title">
                                 <strong>Playback</strong>
                             </div>
                             <span class="tempo-pill" id="tempoPill">Tempo ready</span>
+                            <label>Tabla kit <select id="tablaKit"><option value="lockett">Pete Lockett · Hi + Lo</option><option value="studio">Tabalchi Studio</option></select></label>
                         </div>
                         <div class="yt-controls">
                             <button class="icon-btn" id="btnPlayPause" aria-label="Play or pause" title="Play or pause">
@@ -697,6 +820,7 @@
                             <input class="volume" id="playbackVolume" type="range" min="0" max="1" step="0.01" value="1" aria-label="Volume">
                         </div>
                         <div class="playback-meta">
+                            <label><input id="loopPlayback" type="checkbox"> Loop</label>
                             <span id="playbackMeta">Playback sequence not ready.</span>
                             <span id="playbackHint"></span>
                         </div>
@@ -711,34 +835,82 @@
             </article>
 
             <aside class="side">
-                <section class="card">
-                    <div class="card-header">
-                        <h3>Suggestions</h3>
-                        <div class="controls">
-                            <button id="btnFixAll">Apply all safe fixes</button>
-                        </div>
+                <details class="card" open>
+                    <summary class="card-header"><h3>Suggestions</h3></summary>
+                    <div class="controls" style="padding:10px 10px 0">
+                        <button id="btnFixAll">Apply all safe fixes</button>
                     </div>
                     <div class="diagnostics" id="diagnosticList"></div>
-                </section>
+                </details>
+                <details class="card" id="midi">
+                    <summary class="card-header"><h3>MIDI export</h3></summary>
+                    <div class="editor-wrap">
+                        <div class="controls">
+                            <label>Play exported MIDI with <select id="midiMap">
+                                <option value="studio">Tabalchi Studio</option>
+                                <option value="pete">Pete Hi + Lo</option>
+                            </select></label>
+                            <button id="btnExportMidi" class="primary" type="button">Export score as MIDI</button>
+                            <button id="samplerDownload" type="button">Download Studio SoundFont</button>
+                        </div>
+                        <output id="midiDescription"></output>
+                        <output id="midiStatus" role="status"></output>
+                    </div>
+                </details>
+                <details class="card" aria-labelledby="notationHeading">
+                    <summary class="card-header">
+                        <h3 id="notationHeading">Notation preview</h3>
+                        <span class="tempo-pill" id="notationStyle"></span>
+                    </summary>
+                    <pre id="notationPreview" tabindex="0" aria-label="Composition notation"></pre>
+                </details>
+                <details class="card">
+                    <summary class="card-header">
+                        <h3 id="converterHeading">Audio to Bol Converter</h3>
+                    </summary>
+                    <form id="bolConverter" class="converter-body" aria-labelledby="converterHeading">
+                        <label>Mode<select id="bolMode"><option value="score">Follow my Score</option><option value="solo">Transcribe an unknown solo</option></select></label>
+                        <label>Tabla recording<input type="file" id="bolFile" accept="audio/*,.m4a,.wav" required></label>
+                        <button class="primary" type="submit">Analyze recording</button>
+                        <output id="bolStatus" role="status"></output>
+                        <pre id="bolResult" tabindex="0" aria-label="Transcription results"></pre>
+                    </form>
+                </details>
 
                 <section class="card">
                     <div class="card-header">
-                        <h3>Quick Rules</h3>
+                        <h3 id="reference"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round" aria-hidden="true"><path d="M12 6v14M3 5c4-1 6 0 9 2 3-2 5-3 9-2v13c-4-1-6 0-9 2-3-2-5-3-9-2Z"/></svg>Reference</h3>
                     </div>
+                    <details class="reference-row"><summary>Quick Rules</summary>
                     <div class="cheatsheet">
-                        <ul>
-                            <li>Top-level keys: type, name, components, taal, speed, jati, playingStyle, display.</li>
-                            <li>Use | to separate beats and keep each beat non-empty.</li>
-                            <li>Unknown bols get nearest-token suggestions when possible.</li>
-                            <li>Khali may be Infer or an explicit phrase string.</li>
-                        </ul>
+                        <div class="syntax-guide">
+                            <details><summary>Beats and subdivision</summary>
+                            <dl>
+                                <dt>dha ti | ge na</dt><dd>Separate bols with spaces and beats with <code>|</code>. Keep each beat non-empty. In Bols mode each group between bars gets one beat at the chosen BPM.</dd>
+                                <dt>[ta ka] na</dt><dd>Square brackets divide each enclosed bol's usual slot count by the number of bols in the group. Here <code>ta</code> and <code>ka</code> take half a slot each; <code>na</code> takes one.</dd>
+                                <dt>tere-kite</dt><dd>Hyphens set the slot count for a known compound: two parts here mean two slots. <code>te-re-ki-te</code> gives the same compound four slots. Neither spelling requests separate samples for the hyphenated parts.</dd>
+                                <dt>s</dt><dd>A silent rest that still takes a slot.</dd>
+                            </dl>
+                            </details><details><summary>Accents and recordings</summary>
+                            <dl>
+                                <dt>ge+ · geopen++</dt><dd>Put <code>+</code> after a bol to accent it. Each plus adds 1 dB, capped at 6 dB, without changing timing. <code>+</code> does not combine strokes.</dd>
+                                <dt>dha4++ · dhin2 · tin2</dt><dd>Put the variation number before any accent. With Pete Lockett selected, <code>dha1</code> through <code>dha5</code> and <code>dhin1</code> through <code>dhin5</code> select different bass recordings; <code>tin2</code> selects alternate tin. Studio uses its usual stroke instead.</dd>
+                                <dt>ge · geopen</dt><dd>A standard bol follows the selected kit. A named stroke like <code>geopen</code> requests that specific recording. Unmapped standard bols in Pete's kit fall back to Studio.</dd>
+                                <dt>~dha</dt><dd>A leading <code>~</code> marks a stroke for composition checks, not for playback emphasis.</dd>
+                            </dl>
+                            </details><details><summary>Composition fields</summary>
+                            <p><code>type</code>, <code>name</code>, <code>components</code>, <code>taal</code>, <code>speed</code>, <code>jati</code>, <code>playingStyle</code>, <code>display</code>. Use the same bol syntax in component phrases. Set <code>khali</code> to <code>Infer</code> or write the phrase explicitly.</p>
+                            </details>
+                        </div>
                     </div>
-                </section>
-
-                <section class="card">
-                    <div class="card-header">
-                        <h3>Python Snippets</h3>
-                    </div>
+                    </details>
+                    <details class="reference-row"><summary>Available bols and kit strokes</summary>
+                        <dl class="cheatsheet">
+                            <dt>Standard bols and aliases</dt><dd id="bolNames"></dd>
+                            <dt>Hi and Lo kit stroke names</dt><dd id="kitNames"></dd>
+                        </dl>
+                    </details>
+                    <details class="reference-row"><summary>Python Snippets</summary>
                     <div class="api-snippets">
                         <div class="snippet-tabs">
                             <button class="snippet-tab active" data-target="parsePlay">Notation</button>
@@ -773,11 +945,19 @@
                             <p class="snippet-note">Use Ollama or any compatible local endpoint.</p>
                         </article>
                     </div>
+                    </details>
                 </section>
             </aside>
         </section>
+        <footer style="color:var(--muted);font-size:.88rem;padding:0 4px">Pete Lockett's Hi and Lo tabla samples are used with permission. Thank you, Pete.</footer>
     </main>
 
+    <script src="notation-taals.js"></script>
+    <script src="strike-marks.js"></script>
+    <script src="battery-settings.js"></script>
+    <script src="lockett-kit.js"></script>
+    <script src="stored-thekas.js"></script>
+    <script src="midi.js"></script>
     <script>
         const DEFAULT_TEMPLATE = `{
   "type": "Kayda",
@@ -796,6 +976,8 @@
     "tihai": "dha ti ge ne | dha ti dha ge | dhin na ge na | dha s s s | dhin na ge na | dha s s s | dhin na ge na | dha s s s"
   },
   "taal": "Ektaal",
+  "thekaBefore": 2,
+  "thekaAfter": 2,
   "speed": 60,
   "jati": "Chatusra",
   "playingStyle": "Lucknow",
@@ -853,6 +1035,7 @@ print(result)`
         };
 
         const KNOWN_BOLS = [
+            ...Object.keys(KIT_STROKES),
             "dha", "dhin", "dhet", "dhere", "dhete", "kre", "kran",
             "ge", "ga", "ghet", "gat", "ke", "ki", "ka", "kat", "ghen",
             "na", "ta", "tin", "thun", "te", "ti", "tit", "tet", "ne", "re", "ra", "di",
@@ -888,6 +1071,7 @@ print(result)`
         };
 
         const BOL_AUDIO_MAP = {
+            ...KIT_STROKES,
             ge: "Ge.m4a",
             ga: "Ge.m4a",
             ghet: "Ge.m4a",
@@ -895,7 +1079,7 @@ print(result)`
             ke: "Ke.m4a",
             ki: "Ke.m4a",
             ka: "Ke.m4a",
-            kat: "Di.m4a",
+            kat: "Kat.m4a",
             ghen: "Ghen.m4a",
             na: "Na.m4a",
             ta: "Ta.m4a",
@@ -916,7 +1100,7 @@ print(result)`
             dhin: "Dhin.m4a",
             dhet: "Dhet.m4a",
             dhe: "Dhet.m4a",
-            dhere: null,
+            dhere: "Dheredhere.m4a",
             dhete: "Dhete.m4a",
             kre: "Kre.m4a",
             kran: "Kran.m4a",
@@ -930,6 +1114,7 @@ print(result)`
         };
 
         const BOL_SYLLABLES = {
+            ...Object.fromEntries(Object.keys(KIT_STROKES).map(name => [name, 1])),
             ge: 1,
             ga: 1,
             ghet: 1,
@@ -984,10 +1169,44 @@ print(result)`
         };
 
         const editor = document.getElementById("editor");
-        const highlightView = document.getElementById("highlightView");
+        const entryMode = document.getElementById("entryMode"), bolTempo = document.getElementById("bolTempo");
+        const drafts = {score: DEFAULT_TEMPLATE, bols: "dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha dhin na na ta tin na na | dha dhin na na ta tin na na | dha tere-kite [ta ka] ta tere-kite [ta ka] | dha tere-kite [ta ka] ta tere-kite [ta ka] | dha s [ge ge] [na na] | ta s [ke ke ] [na na] | dha s [ge ge] [na na] | ta s [ke ke ] [na na] | tete ka ta ga thun ge ne | tete ka ta ga thun ge ne | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha dhin na na ta tin na na | dha s s s dha dhin na na | ta tin na na dha s s s | dha dhin na na ta tin na na | dha"};
+        let previousMode = "score";
+        const thekaSelect=document.getElementById("thekaSelect");
+        for(const taal of Object.keys(STORED_THEKAS))thekaSelect.add(new Option(taal,taal));
+        thekaSelect.onchange=()=>{
+            if(!thekaSelect.value)return;
+            editor.value=STORED_THEKAS[thekaSelect.value];
+            editor.dispatchEvent(new Event("input"));
+            runAnalysis();
+        };
+        function scoreSource() {
+            if (entryMode.value !== "bols") return editor.value;
+            return JSON.stringify({type:"Gat",name:"Bol sketch",taal:thekaSelect.value||"Ektaal",jati:"Infer",
+                speed:bolTempo.valueAsNumber,playingStyle:"Lucknow",display:"Bhatkande",
+                components:{content:editor.value.trim().replace(/^\|\s*|\s*\|$/g,"")}});
+        }
+        entryMode.addEventListener("change", () => {
+            const plain = entryMode.value === "bols";
+            drafts[previousMode === "bols" ? "bols" : "score"] = editor.value;
+            if (entryMode.value === "fields") {
+                try { openScoreFields(JSON.parse(drafts.score)); }
+                catch { entryMode.value = previousMode; statusLine.textContent = "Fix the composition JSON before opening fields."; return; }
+            }
+            stopBolPlayback();
+            editor.value = drafts[plain ? "bols" : "score"];
+            previousMode = entryMode.value;
+            editor.hidden = previousMode === "fields";
+            document.getElementById("scoreFields").hidden = !editor.hidden;
+            editor.setAttribute("aria-label", plain ? "Bol sequence" : "Tabla composition JSON");
+            document.getElementById("bolTempoLabel").hidden = !plain;
+            document.getElementById("thekaLabel").hidden = !plain;
+            for (const id of ["btnFormat","btnTemplate"]) document.getElementById(id).hidden = previousMode !== "score";
+            runAnalysis();
+        });
+        bolTempo.addEventListener("input", scheduleAnalysis);
         const diagnosticList = document.getElementById("diagnosticList");
         const statusLine = document.getElementById("statusLine");
-        const summaryPill = document.getElementById("summaryPill");
         const playbackTrack = document.getElementById("playbackTrack");
         const playbackMeta = document.getElementById("playbackMeta");
         const playbackHint = document.getElementById("playbackHint");
@@ -999,6 +1218,13 @@ print(result)`
         const playbackVolume = document.getElementById("playbackVolume");
         const btnExportAudio = document.getElementById("btnExportAudio");
         const tempoPill = document.getElementById("tempoPill");
+        const tablaKit = document.getElementById("tablaKit");
+        tablaKit.addEventListener("change", () => {
+            stopBolPlayback();
+            clearPreparedPlayback();
+            renderPlaybackTrack(playbackPlan);
+            setPlaybackControls();
+        });
 
         let latestDiagnostics = [];
         let analyzeTimer = null;
@@ -1022,6 +1248,7 @@ print(result)`
         const audioBufferCache = new Map();
         let decodeAudioContext = null;
         const playbackAudio = new Audio();
+        document.getElementById("loopPlayback").onchange=e=>{playbackAudio.loop=e.target.checked;};
         playbackAudio.preload = "auto";
         playbackAudio.volume = Number(playbackVolume.value);
 
@@ -1260,7 +1487,7 @@ print(result)`
         function inferKhaliFromBhari(text) {
             if (typeof text !== "string") return "";
 
-            return text.replace(/[A-Za-z]+(?:-[A-Za-z]+)*/g, (token) => {
+            return text.replace(/\b(dha|dhin)[1-5]\b/gi, "$1").replace(/[A-Za-z]+(?:-[A-Za-z]+)*/g, (token) => {
                 const parts = token.split("-");
                 const replaced = parts.map((part) => {
                     const lowered = part.toLowerCase();
@@ -1343,7 +1570,7 @@ print(result)`
 
                 for (const rawItem of groupItems) {
                     const rawText = rawItem.replaceAll("~", "");
-                    const normalized = rawText.replaceAll("-", "").toLowerCase();
+                    const normalized = baseBol(rawText);
                     if (!normalized || normalized === "infer") continue;
 
                     const naturalSyllables = BOL_SYLLABLES[normalized] || 1;
@@ -1369,21 +1596,26 @@ print(result)`
                 throw new Error("Cannot build playback plan: components is missing.");
             }
 
-            const phraseSections = getPhraseSections(parsed.components);
+            const theka=STORED_THEKAS[parsed.taal];
+            const cycles=n=>typeof theka==="string" && Number.isInteger(n) && n>0 && n<=32?
+                Array.from({length:n},()=>({text:theka,frame:true})):[];
+            const phraseSections = [...cycles(parsed.thekaBefore),...getPhraseSections(parsed.components).map(text=>({text,frame:false})),...cycles(parsed.thekaAfter)];
             const timeline = [];
             let tokenCounter = 0;
             let cursorSeconds = 0;
             let beatNumber = 1;
             const tempoRates = [];
 
-            for (const section of phraseSections) {
-                const beats = section.split("|");
+            let compositionBeat=1;
+            for (const {text,frame} of phraseSections) {
+                const beats = text.split("|");
                 for (const beatText of beats) {
                     const phrases = parseBeatPhrases(beatText);
-                    const beatSpeed = resolveRangedValue(parsed.speed, beatNumber, getSpeedBpm, 60);
-                    const jatiCount = String(parsed.jati).trim().toLowerCase() === "infer"
+                    const beatSpeed = resolveRangedValue(parsed.speed, frame&&compositionBeat>1?compositionBeat-1:compositionBeat, getSpeedBpm, 60);
+                    const jatiCount = frame || String(parsed.jati).trim().toLowerCase() === "infer"
                         ? phrases.reduce((sum, phrase) => sum + phrase.slotSyllables, 0) || 4
-                        : resolveRangedValue(parsed.jati, beatNumber, getJatiSyllableCount, 4);
+                        : resolveRangedValue(parsed.jati, compositionBeat, getJatiSyllableCount, 4);
+                    if(!frame)compositionBeat++;
                     const syllableDuration = 60 / (beatSpeed * jatiCount);
                     tempoRates.push((beatSpeed * jatiCount) / 240);
 
@@ -1444,6 +1676,16 @@ print(result)`
             };
         }
 
+        const strokeOverrides = new Map();
+        let overrideSource;
+        function occurrenceOverrides() {
+            const source = scoreSource();
+            if (source !== overrideSource) {
+                strokeOverrides.clear();
+                overrideSource = source;
+            }
+            return strokeOverrides;
+        }
         function renderPlaybackTrack(plan, activeTokenIndex = -1) {
             playbackTrack.innerHTML = "";
 
@@ -1467,8 +1709,70 @@ print(result)`
                 tokenNode.dataset.tokenIndex = String(item.tokenIndex);
                 if (!item.fileName) tokenNode.classList.add("is-missing");
                 if (item.tokenIndex === activeTokenIndex) tokenNode.classList.add("is-active");
-                tokenNode.textContent = item.rawText;
-                fragment.append(tokenNode);
+                const overrides = occurrenceOverrides();
+                const variant = tablaKit.value === "lockett" ? overrides.get(item.tokenIndex) : undefined;
+                tokenNode.textContent = typeof variant === "string" ? variant + (item.rawText.match(/\++$/)?.[0] || "") : variant == null ? item.rawText :
+                    item.rawText.replace(/\d?(\+*)$/,(match,accent)=>(variant || "")+accent);
+                const bol = item.normalized;
+                const named = {na:["naaccent","naclosed","naopen","hina"],ge:["geopen","geattack","gequick","gesofthigh","gesoft","gestaccato"],
+                    ke:["hike","loke"],ti:["hiti","tialternate"],te:["hite","tealternate"]};
+                const choices = bol === "dha" || bol === "dhin" ? [0,1,2,3,4,5] : bol === "tin" ? [0,2] : named[bol] || [];
+                if (bol === "s" || !item.fileName) {
+                    fragment.append(tokenNode);
+                    continue;
+                }
+                const group = document.createElement("span");
+                group.className = "stroke-family";
+                tokenNode.tabIndex = 0;
+                const picker = document.createElement("span");
+                picker.className = "stroke-choices track-choices";
+                picker.setAttribute("popover","manual");
+                let hideTimer;
+                function closePicker() {
+                    clearTimeout(hideTimer);
+                    if (picker.matches(":popover-open")) picker.hidePopover();
+                }
+                function positionPicker() {
+                    clearTimeout(hideTimer);
+                    for (const other of playbackTrack.querySelectorAll(".track-choices:popover-open")) {
+                        if (other !== picker) other.hidePopover();
+                    }
+                    if (!picker.matches(":popover-open")) picker.showPopover();
+                    const rect = group.getBoundingClientRect();
+                    picker.style.left = Math.max(4,Math.min(rect.left,innerWidth-picker.offsetWidth-4))+"px";
+                    picker.style.top = (rect.bottom+picker.offsetHeight > innerHeight ? rect.top-picker.offsetHeight : rect.bottom)+"px";
+                }
+                group.addEventListener("mouseenter",positionPicker);
+                group.addEventListener("focusin",positionPicker);
+                group.addEventListener("mouseleave",()=>{
+                    hideTimer=setTimeout(()=>{
+                        if (!picker.matches(":hover") && !group.contains(document.activeElement)) closePicker();
+                    },140);
+                });
+                picker.addEventListener("mouseenter",()=>clearTimeout(hideTimer));
+                group.addEventListener("keydown",e=>{ if (e.key === "Escape") closePicker(); });
+                const select = document.createElement("select");
+                select.setAttribute("aria-label",bol+" variation, stroke "+(item.tokenIndex+1));
+                const pete = tablaKit.value === "lockett";
+                const layers = pete && (parts[bol] || [bol]).flatMap(b=>lockettLayers(b)).join(" + ");
+                const recording = layers || ((pete && !KIT_STROKES[bol] ? "Studio fallback: " : "")+item.fileName.split("/").pop());
+                select.add(new Option("As written · "+recording,""));
+                for (const n of pete ? choices : []) {
+                    select.add(new Option(typeof n === "string" ? n+" · "+KIT_STROKES[n].split("/").pop() :
+                        bol+(n || "")+" · "+lockettLayers(bol,n).join(" + "),String(n)));
+                }
+                select.value = variant ?? "";
+                select.onchange = () => {
+                    if (select.value === "") overrides.delete(item.tokenIndex);
+                    else overrides.set(item.tokenIndex,/^\d+$/.test(select.value) ? Number(select.value) : select.value);
+                    clearPreparedPlayback();
+                    renderPlaybackTrack(plan);
+                };
+                tokenNode.onclick = positionPicker;
+                group.onfocusout = e => { if (!group.contains(e.relatedTarget) && !group.matches(":hover")) closePicker(); };
+                picker.append(select);
+                group.append(tokenNode,picker);
+                fragment.append(group);
             }
 
             playbackTrack.append(fragment);
@@ -1511,6 +1815,8 @@ print(result)`
         function getPlaybackPlanKey(plan) {
             return JSON.stringify({
                 rate: getPlanTempoRate(plan),
+                kit: tablaKit.value,
+                expressions: plan.tokens.map(item => item.rawText),
                 tokens: plan.tokens.map((item) => `${item.tokenIndex}:${item.fileName || "?"}:${item.startSec != null ? item.startSec : ""}:${item.durationSec != null ? item.durationSec : ""}`)
             });
         }
@@ -1521,6 +1827,7 @@ print(result)`
         }
 
         function clearPreparedPlayback() {
+            resetLive();
             if (playbackState.prepared && playbackState.prepared.audioUrl) {
                 URL.revokeObjectURL(playbackState.prepared.audioUrl);
             }
@@ -1533,6 +1840,7 @@ print(result)`
         }
 
         function getPreparedDuration() {
+            if(live.duration)return live.duration;
             if (playbackState.prepared && Number.isFinite(playbackState.prepared.duration)) {
                 return playbackState.prepared.duration;
             }
@@ -1550,9 +1858,10 @@ print(result)`
         }
 
         function setPlaybackControls() {
+            tablaKit.disabled = !!preparePlaybackPromise;
             const hasError = latestDiagnostics.some((diag) => diag.severity === "error");
             const canUsePlayback = !!playbackPlan && playbackPlan.playableCount > 0 && !hasError;
-            const hasPosition = playbackAudio.currentTime > 0.01;
+            const hasPosition = live.position > 0.01;
 
             btnPlayPause.disabled = !canUsePlayback || !!preparePlaybackPromise;
             btnStop.disabled = !canUsePlayback || (!playbackState.isPlaying && !hasPosition);
@@ -1588,6 +1897,8 @@ print(result)`
         }
 
         async function buildPlaybackPlanFromPyBackend(source) {
+            const score=JSON.parse(source);
+            if(score.thekaBefore || score.thekaAfter)return buildPlaybackPlan(source);
             if (!pyBackendReady || !pyodideInstance) {
                 throw new Error("Python backend is not ready.");
             }
@@ -1692,7 +2003,7 @@ print(result)`
 
                 pyBackendReady = true;
                 pyBackendError = null;
-                await refreshPlaybackPlanFromBackend(editor.value);
+                await refreshPlaybackPlanFromBackend(scoreSource());
             } catch (error) {
                 pyBackendReady = false;
                 pyBackendError = error;
@@ -1707,15 +2018,59 @@ print(result)`
             }
         }
 
+        function renderNotation(plan, composition = {}) {
+            const preview = document.getElementById("notationPreview");
+            const style = composition.display;
+            const cycle = NOTATION_TAALS.get(composition.taal);
+            document.getElementById("notationStyle").textContent = ALLOWED_DISPLAYS.includes(style) ? style : "";
+            if (!plan || !cycle || !ALLOWED_DISPLAYS.includes(style)) {
+                preview.textContent = !plan ? "Waiting for a valid composition." :
+                    !cycle ? "Unrecognized taal." : "Choose Bhatkande or Paluskar in display.";
+                return;
+            }
+            const [length, claps, waves] = cycle;
+            const beats = new Map();
+            for (const token of plan.tokens) {
+                if (!beats.has(token.beatNumber)) beats.set(token.beatNumber, []);
+                beats.get(token.beatNumber).push(token);
+            }
+            preview.style.whiteSpace = style === "Paluskar" ? "pre" : "pre-wrap";
+            preview.textContent = Array.from(beats, ([number, bols]) => {
+                const pos = (number - 1) % length + 1;
+                const pal = style === "Paluskar";
+                const mark = pal && pos === 1 ? "1" : waves.includes(pos) ? (pal ? "+" : "0") :
+                    pos === 1 ? "×" : claps.includes(pos) ? String(pal ? pos : claps.indexOf(pos) + 1) : " ";
+                const total = bols.reduce((sum, b) => sum + b.slotSyllables, 0);
+                const signs = [];
+                let group = bols.map(b => {
+                    const label = b.rawText.replaceAll("-", "");
+                    const v = b.slotSyllables / total;
+                    if (pal) {
+                        const sign = ({1:"─", 0.5:"○", 0.25:"⌣", 0.125:"⌣⌣"})[v] ?? `(${Number(v.toPrecision(6))} matra)`;
+                        const width = Math.max(sign.length, label.length);
+                        const center = s => (" ".repeat(Math.floor((width - s.length) / 2)) + s).padEnd(width);
+                        signs.push(center(sign));
+                        return center(label);
+                    }
+                    return label + (b.slotSyllables === b.naturalSyllables ? "" : `(${Number(b.slotSyllables.toPrecision(6))})`);
+                }).join(" ");
+                if (!pal && bols.length > 1) group = "(" + group + ")";
+                const prefix = `${String(number).padStart(4)} ${mark.padStart(2)}  `;
+                return prefix + group.trimEnd() + (pal ? "\n" + " ".repeat(prefix.length) + signs.join(" ").trimEnd() : "");
+            }).join("\n");
+        }
+
         function updatePlaybackPreview(source) {
             const previousKey = playbackPlan ? getPlaybackPlanKey(playbackPlan) : null;
 
             try {
                 const localPlan = buildPlaybackPlan(source);
+                renderNotation(localPlan, JSON.parse(source));
                 applyPlaybackPlanToUi(localPlan, previousKey, pyBackendReady ? "python-pyodide (syncing)" : "js-fallback");
             } catch (error) {
                 if (playbackState.isPlaying) playbackAudio.pause();
                 playbackPlan = null;
+                renderNotation(null);
                 playbackMeta.textContent = "Playback sequence not ready.";
                 playbackHint.textContent = "";
                 tempoPill.textContent = "Tempo ready";
@@ -1801,7 +2156,7 @@ print(result)`
             return new Blob([buffer], { type: "audio/wav" });
         }
 
-        async function renderPlaybackMix(plan) {
+        async function prepareStrokeHits(plan, overrides, kit) {
             const tokensToRender = plan.tokens.filter((item) => !!item.fileName);
             if (tokensToRender.length === 0) {
                 throw new Error("No audio-mapped bols available to play.");
@@ -1811,11 +2166,18 @@ print(result)`
             let scheduledEnd = 0;
 
             for (const item of tokensToRender) {
-                const buffer = await getCachedAudioBuffer(item.fileName);
+                const override = overrides.get(item.tokenIndex);
+                const explicit = kit === "lockett" && typeof override === "string" ? override : null;
+                const file = explicit ? KIT_STROKES[explicit] : item.fileName;
+                const buffer = await getCachedAudioBuffer(resonanceSample(file, item.durationSec));
                 const start = Number.isFinite(item.startSec) ? item.startSec : scheduledEnd;
                 const duration = Number.isFinite(item.durationSec) && item.durationSec > 0 ? item.durationSec : buffer.duration;
                 renderedClips.push({
                     buffer,
+                    file,
+                    bol: explicit || item.normalized,
+                    variant: typeof override === "number" ? override : Number(item.rawText.match(/(\d)\+*$/)?.[1] || 0),
+                    accent: (item.rawText.match(/\++$/)?.[0] || "").length,
                     start,
                     duration,
                     tokenIndex: item.tokenIndex
@@ -1823,14 +2185,20 @@ print(result)`
                 scheduledEnd = Math.max(scheduledEnd, start + duration);
             }
 
-            const audibleEnd = Math.max(...renderedClips.map((entry) => entry.start + entry.buffer.duration));
+            const hits = kit === "lockett" ? await scheduleLockettKit(renderedClips, getCachedAudioBuffer) : scheduleBolStrikes(renderedClips);
+            return {hits,renderedClips,scheduledEnd};
+        }
+
+        async function renderPlaybackMix(plan, overrides = new Map()) {
+            const {hits,renderedClips,scheduledEnd}=await prepareStrokeHits(plan,overrides,tablaKit.value);
+            const audibleEnd = hits.reduce((end, h) => Math.max(end, h.start + h.length), 0);
             const totalDuration = Math.max(0.01, scheduledEnd, audibleEnd);
             const tokenTiming = renderedClips.map((entry) => ({
                 tokenIndex: entry.tokenIndex,
                 start: entry.start,
                 end: entry.start + entry.duration
             }));
-            const channelCount = Math.max(1, ...renderedClips.map((entry) => entry.buffer.numberOfChannels));
+            const channelCount = Math.max(1, ...hits.map((entry) => entry.buffer.numberOfChannels));
             const sampleRate = 44100;
             const totalFrames = Math.max(1, Math.ceil(totalDuration * sampleRate));
             const OfflineAudioContextClass = window.OfflineAudioContext || window.webkitOfflineAudioContext;
@@ -1839,13 +2207,7 @@ print(result)`
             }
 
             const offlineContext = new OfflineAudioContextClass(channelCount, totalFrames, sampleRate);
-            for (const entry of renderedClips) {
-                const source = offlineContext.createBufferSource();
-                source.buffer = entry.buffer;
-                source.playbackRate.value = 1;
-                source.connect(offlineContext.destination);
-                source.start(entry.start);
-            }
+            for (const entry of hits) scheduleStroke(offlineContext,entry,offlineContext.destination);
 
             const rendered = await offlineContext.startRendering();
             return {
@@ -1856,6 +2218,44 @@ print(result)`
                 tokenTiming,
                 audioBlob: audioBufferToWavBlob(rendered)
             };
+        }
+
+        function scheduleStroke(offlineContext,entry,destination) {
+                const source = offlineContext.createBufferSource();
+                source.buffer = entry.buffer;
+                source.playbackRate.value = 1;
+                const gain = offlineContext.createGain();
+                const end = entry.start + entry.length;
+                const battery=entry.battery;
+                const level=entry.level ?? 1;
+                const attack=Math.min(entry.length/4,(battery?.attack ?? 1)/1000);
+                gain.gain.setValueAtTime(0, entry.start);
+                gain.gain.linearRampToValueAtTime(level, entry.start + attack);
+                const fade = end - Math.min(0.035, entry.length / 3);
+                if (entry.releaseDb) {
+                    const knee = Math.min(fade, entry.start + entry.slot * 0.36);
+                    gain.gain.setValueAtTime(1, knee);
+                    gain.gain.exponentialRampToValueAtTime(10 ** (-entry.releaseDb / 20),
+                        Math.min(fade, entry.start + entry.slot * 0.82));
+                } else if(battery?.attack != null) {
+                    const hold=Math.min(fade,entry.start+attack+battery.hold/1000);
+                    const decay=Math.min(fade,hold+battery.decay/1000);
+                    gain.gain.setValueAtTime(level,hold);
+                    gain.gain.linearRampToValueAtTime(level*battery.sustain/100,decay);
+                    gain.gain.setValueAtTime(level*battery.sustain/100,fade);
+                } else gain.gain.setValueAtTime(level, fade);
+                if (entry.releaseDb) gain.gain.setValueAtTime(10 ** (-entry.releaseDb / 20), fade);
+                gain.gain.linearRampToValueAtTime(0, end);
+                const accent = offlineContext.createGain();
+                accent.gain.value = 10 ** (Math.min(entry.accent || 0, 6) / 20);
+                source.connect(gain).connect(accent);
+                if(battery?.pan && offlineContext.createStereoPanner){
+                    const pan=offlineContext.createStereoPanner();
+                    pan.pan.value=battery.pan;
+                    accent.connect(pan).connect(destination);
+                }else accent.connect(destination);
+                source.start(entry.start, entry.offset, entry.length);
+                return source;
         }
 
         async function ensurePreparedPlayback() {
@@ -1874,7 +2274,7 @@ print(result)`
 
             statusLine.textContent = "Preparing playback timeline...";
             preparePlaybackPromise = (async () => {
-                const prepared = await renderPlaybackMix(playbackPlan);
+                const prepared = await renderPlaybackMix(playbackPlan,new Map(occurrenceOverrides()));
 
                 if (playbackState.prepared && playbackState.prepared.audioUrl) {
                     URL.revokeObjectURL(playbackState.prepared.audioUrl);
@@ -1892,6 +2292,7 @@ print(result)`
             })();
 
             try {
+                setPlaybackControls();
                 return await preparePlaybackPromise;
             } finally {
                 preparePlaybackPromise = null;
@@ -1899,48 +2300,56 @@ print(result)`
             }
         }
 
-        async function togglePlayPause() {
-            if (latestDiagnostics.some((diag) => diag.severity === "error")) {
-                statusLine.textContent = "Fix JSON errors before playback.";
-                return;
-            }
-
-            updatePlaybackPreview(editor.value);
-            if (pyBackendReady) {
-                await refreshPlaybackPlanFromBackend(editor.value);
-            }
-
-            if (!playbackPlan || playbackPlan.playableCount === 0) {
-                statusLine.textContent = "No playable bols available in the current composition.";
-                return;
-            }
-
-            if (playbackState.isPlaying) {
-                playbackAudio.pause();
-                statusLine.textContent = "Playback paused.";
-                return;
-            }
-
-            try {
-                const prepared = await ensurePreparedPlayback();
-                if (playbackAudio.currentTime >= prepared.duration - 0.02) {
-                    playbackAudio.currentTime = 0;
-                }
-                await playbackAudio.play();
-                statusLine.textContent = "Playing composition...";
-            } catch (error) {
-                statusLine.textContent = `Playback failed: ${error.message}`;
-            }
+        const live={generation:0,position:0,duration:0,sources:new Set(),timer:null,bus:null};
+        function resetLive(keep=false){
+            live.generation++;
+            clearInterval(live.timer);
+            for(const source of live.sources)source.stop();
+            live.sources.clear();
+            live.bus?.disconnect(); live.bus=null;
+            playbackState.isPlaying=false;
+            if(!keep){live.position=0;live.duration=0;}
         }
-
-        function stopBolPlayback() {
-            playbackAudio.pause();
-            playbackAudio.currentTime = 0;
-            playbackState.isPlaying = false;
-            updatePlaybackTimeUi(0, getPreparedDuration());
-            setActivePlaybackToken(-1);
-            statusLine.textContent = "Playback stopped.";
-            setPlaybackControls();
+        async function togglePlayPause(){
+            if(playbackState.isPlaying){resetLive(true);setPlaybackControls();return;}
+            if(!playbackPlan?.playableCount)return;
+            const id=++live.generation,ctx=getDecodeContext();
+            playbackState.isPlaying=true;setPlaybackControls();
+            try{
+                await ctx.resume();
+                const plan=playbackPlan;
+                const {hits,scheduledEnd}=await prepareStrokeHits(plan,new Map(occurrenceOverrides()),tablaKit.value);
+                if(id!==live.generation)return;
+                live.duration=scheduledEnd;
+                const bus=live.bus=ctx.createGain();bus.connect(ctx.destination);
+                const origin=ctx.currentTime+.035-live.position;
+                let cycle=0,i=hits.findIndex(h=>h.start>=live.position-.001);
+                if(i<0)i=hits.length;
+                const loop=document.getElementById("loopPlayback");
+                function tick(){
+                    const now=ctx.currentTime, elapsed=Math.max(0,now-origin);
+                    bus.gain.value=playbackAudio.muted?0:playbackAudio.volume;
+                    while(hits.length && scheduledEnd>0){
+                        if(i===hits.length){
+                            if(!loop.checked || origin+(cycle+1)*scheduledEnd>now+.12)break;
+                            cycle++;i=0;
+                        }
+                        const hit=hits[i],start=origin+cycle*scheduledEnd+hit.start;
+                        if(start>now+.12)break;
+                        const source=scheduleStroke(ctx,{...hit,start:Math.max(now,start)},bus);
+                        live.sources.add(source);source.onended=()=>live.sources.delete(source);i++;
+                    }
+                    live.position=loop.checked?elapsed%scheduledEnd:Math.min(elapsed,scheduledEnd);
+                    updatePlaybackTimeUi(live.position,scheduledEnd);
+                    const token=plan.tokens.find(t=>t.endSec>live.position);
+                    setActivePlaybackToken(token?.tokenIndex??-1);
+                    if(!loop.checked && elapsed>=(cycle+1)*scheduledEnd && !live.sources.size)stopBolPlayback();
+                }
+                tick();live.timer=setInterval(tick,25);
+            }catch(error){if(id===live.generation){stopBolPlayback();statusLine.textContent=error.message;}}
+        }
+        function stopBolPlayback(){
+            resetLive();updatePlaybackTimeUi(0,0);setActivePlaybackToken(-1);setPlaybackControls();
         }
 
         async function exportPlaybackAudio() {
@@ -1954,9 +2363,9 @@ print(result)`
                 return;
             }
 
-            updatePlaybackPreview(editor.value);
+            updatePlaybackPreview(scoreSource());
             if (pyBackendReady) {
-                await refreshPlaybackPlanFromBackend(editor.value);
+                await refreshPlaybackPlanFromBackend(scoreSource());
             }
 
             if (!playbackPlan || playbackPlan.playableCount === 0) {
@@ -2009,7 +2418,11 @@ print(result)`
             }
 
             for (const key of topLevelKeys) {
-                if (!REQUIRED_TOP_KEYS.includes(key)) {
+                if (key==="thekaBefore" || key==="thekaAfter") {
+                    const count=parsed[key];
+                    if(!Number.isInteger(count)||count<0||count>32)diagnostics.push({severity:"error",message:key+" must be a whole number from 0 to 32."});
+                    else if(count && !Object.hasOwn(STORED_THEKAS,parsed.taal))diagnostics.push({severity:"error",message:"No stored theka for "+parsed.taal+"."});
+                } else if (!REQUIRED_TOP_KEYS.includes(key)) {
                     diagnostics.push({
                         severity: "warning",
                         message: `Unknown top-level key: ${key}`,
@@ -2129,11 +2542,11 @@ print(result)`
                     });
                 }
 
-                const wordRegex = /[A-Za-z]+(?:-[A-Za-z]+)*/g;
+                const wordRegex = /[A-Za-z]+(?:-[A-Za-z]+)*\d*\+*/g;
                 let match;
                 while ((match = wordRegex.exec(field.text)) !== null) {
                     const token = match[0];
-                    const normalized = token.replaceAll("-", "").toLowerCase();
+                    const normalized = baseBol(token);
 
                     if (normalized === "infer") continue;
                     if (KNOWN_BOL_SET.has(normalized)) continue;
@@ -2163,31 +2576,9 @@ print(result)`
             return diagnostics;
         }
 
-        function renderHighlightedSource(source, diagnostics) {
-            const markers = diagnostics
-                .filter((diag) => diag.range && Number.isFinite(diag.range.start) && Number.isFinite(diag.range.end))
-                .map((diag) => ({
-                    start: Math.max(0, Math.min(diag.range.start, source.length)),
-                    end: Math.max(0, Math.min(diag.range.end, source.length)),
-                    severity: diag.severity,
-                    message: diag.message
-                }))
-                .filter((marker) => marker.end > marker.start)
-                .sort((a, b) => (a.start - b.start) || (b.end - a.end));
-
-            let html = "";
-            let cursor = 0;
-
-            for (const marker of markers) {
-                if (marker.start < cursor) continue;
-                html += escapeHtml(source.slice(cursor, marker.start));
-                const chunk = escapeHtml(source.slice(marker.start, marker.end));
-                html += `<span class="hl hl-${marker.severity}" title="${escapeHtml(marker.message)}">${chunk}</span>`;
-                cursor = marker.end;
-            }
-
-            html += escapeHtml(source.slice(cursor));
-            highlightView.innerHTML = html;
+        function baseBol(raw) {
+            const bol=raw.toLowerCase().replaceAll("-", "").replace(/\++$/, "").replace(/^(dha|dhin)[1-5]$|^(tin)2$/, (_,a,b)=>a||b);
+            return ({ghe:"ge",kra:"kre",dhi:"di"})[bol] ?? bol;
         }
 
         function applyFix(fix) {
@@ -2267,22 +2658,16 @@ print(result)`
         }
 
         function runAnalysis() {
-            const source = editor.value;
+            const source = scoreSource();
             latestDiagnostics = analyzeText(source);
-            renderHighlightedSource(source, latestDiagnostics);
+            if (entryMode.value === "fields") latestDiagnostics.forEach(d => {delete d.fix;});
+            if (entryMode.value === "bols") {
+                latestDiagnostics.forEach(d => {delete d.fix; d.range = null;});
+                if (!bolTempo.validity.valid || !bolTempo.value) latestDiagnostics.push({severity:"error",message:"Enter a BPM from 1 to 400."});
+            }
             renderDiagnostics(source, latestDiagnostics);
             updatePlaybackPreview(source);
 
-            const errors = latestDiagnostics.filter((diag) => diag.severity === "error").length;
-            const warnings = latestDiagnostics.filter((diag) => diag.severity === "warning").length;
-            const fixable = latestDiagnostics.filter((diag) => diag.fix).length;
-
-            statusLine.textContent = `${errors} errors, ${warnings} warnings, ${fixable} quick fixes available.`;
-            summaryPill.textContent = errors > 0
-                ? `${errors} errors to fix`
-                : warnings > 0
-                    ? `${warnings} suggestions available`
-                    : "Composition looks healthy";
         }
 
         function scheduleAnalysis() {
@@ -2339,7 +2724,9 @@ print(result)`
             const previewTime = (Number(playbackProgress.value) / 1000) * duration;
             updatePlaybackTimeUi(previewTime, duration);
             updateActiveTokenForTime(previewTime);
-            playbackAudio.currentTime = previewTime;
+            const resume=playbackState.isPlaying;
+            resetLive(true);live.position=previewTime;
+            if(resume)togglePlayPause();
         });
 
         playbackProgress.addEventListener("change", () => {
@@ -2377,7 +2764,8 @@ print(result)`
         });
 
         document.getElementById("btnExport").addEventListener("click", () => {
-            const blob = new Blob([editor.value], { type: "application/json" });
+            if(entryMode.value==="bols" && (!bolTempo.value || !bolTempo.reportValidity())){bolTempo.focus();return;}
+            const blob = new Blob([scoreSource()], { type: "application/json" });
             const url = URL.createObjectURL(blob);
             const anchor = document.createElement("a");
             anchor.href = url;
@@ -2395,7 +2783,11 @@ print(result)`
 
         initializePythonSnippets();
         editor.value = DEFAULT_TEMPLATE;
-        runAnalysis();
+        entryMode.value="bols";
+        entryMode.dispatchEvent(new Event("change"));
     </script>
+    <script src="bol-converter.js"></script>
+    <script src="score-editor.js"></script>
+    <script src="midi-ui.js"></script>
 </body>
 </html>
