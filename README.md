@@ -8,6 +8,7 @@
 
 ## Documentation
 
+- [GarageBand for Mac: set up a tabla track](docs/garageband.md)
 - [Studio guide](docs/studio.md) — theka cycles, MIDI, and SoundFonts
 - [Python guide](docs/python.md) — installation, parsing, notation, and the Python API
 
