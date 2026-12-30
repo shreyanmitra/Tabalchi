@@ -140,8 +140,9 @@
                 }).sort((a,b)=>b.similarity-a.similarity);
                 return {t,scores,guess:ranked[0].r.labels.join("/"), uncertain:ranked[0].similarity-ranked[1].similarity<.08};
             });
-            result.textContent=expected.length?follow(events,expected):events.map(e=>e.t.toFixed(3)+" s  "+e.guess+(e.uncertain?"  (?)":"")).join("\n");
-            status.textContent=events.length+" detected attacks · "+(expected.length?"Score alignment":"Estimated stroke labels");
+            result.textContent=expected.length?follow(events,expected):events.map(e=>e.guess.split("/")[0]).join(" ");
+            status.textContent=events.length+" detected attacks · "+(expected.length?"Score alignment":
+                "Copy into Bols · "+events.filter(e=>e.uncertain || e.guess.includes("/")).length+" uncertain · beat divisions not inferred");
         } catch(error) {status.textContent=error.message || "Could not analyze this recording.";}
         finally {mode.disabled=file.disabled=button.disabled=false;}
     };

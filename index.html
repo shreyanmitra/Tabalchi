@@ -866,6 +866,8 @@
                         <span class="tempo-pill" id="notationStyle"></span>
                     </summary>
                     <pre id="notationPreview" tabindex="0" aria-label="Composition notation"></pre>
+                    <button id="notationPdf" type="button" disabled>Download PDF</button>
+                    <output id="notationPdfStatus" role="status"></output>
                 </details>
                 <details class="card">
                     <summary class="card-header">
@@ -894,8 +896,8 @@
                                 <dt>tere-kite</dt><dd>Hyphens set the slot count for a known compound: two parts here mean two slots. <code>te-re-ki-te</code> gives the same compound four slots. Neither spelling requests separate samples for the hyphenated parts.</dd>
                                 <dt>s</dt><dd>A silent rest that still takes a slot.</dd>
                                 <dt>@0.5 na</dt><dd>A half-matra group. The next beat starts after half a matra, with no added rest.</dd>
-                                <dt><code>ge | =</code></dt><dd><code>=</code> continues the previous stroke without another attack. It occupies a slot but does not change the drum's natural ringing or damping. Use <code>s</code> for an untied rest.</dd>
-                                <dt><code>tere- | -kite</code></dt><dd>Split a recognized compound across a vibhag. Each hyphen-separated part takes one slot, and the remaining strokes play after the bar. You can split a recognized compound across multiple bars, as in <code>te- | -re-ki- | -te</code>. Use spaces between independent bols.</dd>
+                                <dt>ge | =</dt><dd><code>=</code> continues the previous stroke without another attack. It occupies a slot but does not change the drum's natural ringing or damping. Use <code>s</code> for an untied rest.</dd>
+                                <dt>tere- | -kite</dt><dd>Split a recognized compound across a vibhag. Each hyphen-separated part takes one slot, and the remaining strokes play after the bar. You can split a recognized compound across multiple bars, as in <code>te- | -re-ki- | -te</code>. Use spaces between independent bols.</dd>
                             </dl>
                             </details><details><summary>Accents and recordings</summary>
                             <dl>
@@ -2085,6 +2087,7 @@ print(result)`
             const preview = document.getElementById("notationPreview");
             const style = composition.display;
             const cycle = NOTATION_TAALS.get(composition.taal);
+            document.getElementById("notationPdf").disabled = !plan || !cycle || !ALLOWED_DISPLAYS.includes(style);
             document.getElementById("notationStyle").textContent = ALLOWED_DISPLAYS.includes(style) ? style : "";
             if (!plan || !cycle || !ALLOWED_DISPLAYS.includes(style)) {
                 preview.textContent = !plan ? "Waiting for a valid composition." :
@@ -2123,6 +2126,68 @@ print(result)`
                 return prefix + group.trimEnd() + (pal ? "\n" + " ".repeat(prefix.length) + signs.join(" ").trimEnd() : "");
             }).join("\n");
         }
+
+        document.getElementById("notationPdf").onclick = async function () {
+            const status = document.getElementById("notationPdfStatus");
+            this.disabled = true;
+            try {
+                status.textContent = "Preparing notation...";
+                const composition = JSON.parse(scoreSource());
+                const plan = buildPlaybackPlan(scoreSource());
+                const [length, claps, waves] = NOTATION_TAALS.get(composition.taal);
+                const beats = new Map();
+                for (const token of plan.tokens) {
+                    const number = token.beatNumber, pos = (number - 1) % length + 1;
+                    if (!beats.has(number)) beats.set(number, {number, cyclePosition:pos, saam:pos===1,
+                        clap:waves.includes(pos)?-1:claps.includes(pos)?1:0, tokens:[]});
+                    beats.get(number).tokens.push({label:token.expression ? token.rawText : token.rawText.replaceAll("-", ""),
+                        natural:token.expression ? token.slotSyllables : token.naturalSyllables, slots:token.slotSyllables});
+                }
+                renderNotation(plan, composition);
+                let notation = document.getElementById("notationPreview").textContent;
+                if (pyBackendReady && pyodideInstance) {
+                const response = await fetch("Tabalchi/notation.py");
+                if (!response.ok) throw Error("Could not load the Python notation exporter.");
+                pyodideInstance.FS.writeFile("/notation.py", await response.text());
+                const payload = JSON.stringify({style:composition.display, beats:[...beats.values()]});
+                notation = await pyodideInstance.runPythonAsync(
+                    "import sys\nif '/' not in sys.path: sys.path.insert(0, '/')\nfrom notation import format_web_notation\nformat_web_notation(" + JSON.stringify(payload) + ")");
+                }
+                const frame = document.createElement("iframe");
+                frame.title = "Printable notation";
+                frame.style.cssText = "position:fixed;width:0;height:0;border:0";
+                document.body.append(frame);
+                const doc = frame.contentDocument;
+                doc.title = composition.name || "Tabalchi notation";
+                const css = doc.createElement("style");
+                css.textContent = "@page{margin:16mm} body{color:black} pre{margin:0;white-space:pre;font:10pt/1.4 'DejaVu Sans Mono',Consolas,monospace;break-inside:avoid} pre span{display:inline-block;width:1ch;text-align:center}";
+                doc.head.append(css);
+                const title = doc.createElement("h1");
+                title.textContent = doc.title + " · " + composition.display;
+                doc.body.append(title);
+                const lines = notation.split("\n");
+                const stride = composition.display === "Paluskar" ? 2 : 1;
+                for (let i=0;i<lines.length;i+=stride) {
+                    const row = doc.createElement("pre");
+                    for (const char of lines.slice(i,i+stride).join("\n")) {
+                        if (char === "\n") row.append("\n");
+                        else {
+                            const cell = doc.createElement("span");
+                            cell.textContent = char;
+                            row.append(cell);
+                        }
+                    }
+                    doc.body.append(row);
+                }
+                frame.contentWindow.addEventListener("afterprint", () => frame.remove(), {once:true});
+                frame.contentWindow.print();
+                status.textContent = "Choose Save as PDF in the print dialog.";
+            } catch (error) {
+                status.textContent = error.message;
+            } finally {
+                this.disabled = false;
+            }
+        };
 
         function updatePlaybackPreview(source) {
             const previousKey = playbackPlan ? getPlaybackPlanKey(playbackPlan) : null;
