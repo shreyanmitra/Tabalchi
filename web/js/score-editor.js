@@ -169,17 +169,17 @@ function openScoreFields(score) {
                 const group = document.createElement("span"), choices = document.createElement("span");
                 group.className = "stroke-family";
                 choices.className = "stroke-choices";
-                const pete = tablaKit.value === "lockett";
-                const recording = (parts[name] || [name]).map(n=>lockettLayers(n).join(" + ")).join(" then ");
+                const hiLo = tablaKit.value === "hilo";
+                const recording = (parts[name] || [name]).map(n=>hiloLayers(n).join(" + ")).join(" then ");
                 const label = document.createElement("strong");
                 label.style.flexBasis="100%";
-                label.textContent = name==="s" ? "Rest (silent)" : pete && recording ?
-                    "Pete default: "+recording : (pete?"Tabalchi Studio fallback: ":"Studio default: ")+BOL_AUDIO_MAP[name];
+                label.textContent = name==="s" ? "Rest (silent)" : hiLo && recording ?
+                    "Hi + Lo default: "+recording : (hiLo?"Tabalchi Studio fallback: ":"Studio default: ")+BOL_AUDIO_MAP[name];
                 choices.append(label);
                 b.setAttribute("aria-label",name+": "+label.textContent);
-                if (pete) for (const v of variations[name] || []) {
+                if (hiLo) for (const v of variations[name] || []) {
                     const option = strokeButton(v);
-                    option.textContent = v+" · "+(KIT_STROKES[v]?.split("/").pop() || lockettLayers(name,Number(v.slice(-1))).join(" + "));
+                    option.textContent = v+" · "+(KIT_STROKES[v]?.split("/").pop() || hiloLayers(name,Number(v.slice(-1))).join(" + "));
                     choices.append(option);
                 }
                 const toggle = document.createElement("button");
@@ -240,7 +240,7 @@ function openScoreFields(score) {
         const t = token();
         if (!t || document.activeElement !== editor) return;
         const names = [...new Set([...groups.bolNames,...groups.kitNames,
-            ...(tablaKit.value==="lockett"?Object.values(variations).flat():[])])];
+            ...(tablaKit.value==="hilo"?Object.values(variations).flat():[])])];
         const matches = names.filter(n=>n.startsWith(t.prefix)).sort();
         if (!matches.length || (matches.length===1 && matches[0]===t.prefix)) return;
         menu.replaceChildren(...matches.map((name,i)=>{

@@ -1,5 +1,9 @@
 # Studio guide
 
+In **Document view**, the sidebar becomes five toolbar buttons: Suggestions, MIDI export, Notation preview, Audio to Bol Converter, and Reference. Click a button to open its panel above the score. Click it again or use the close button to return to writing.
+
+In **Document view**, edit on the left and follow the live bol preview on the right (below the editor on narrow screens). Choose **Play** for one pass or **Play with loop** to repeat. The active button becomes **Stop**. In Bols, select text and click **[ ]** to group it, or place the cursor inside a compound and click **- | -** to split it across a bar. Document view opens by default. Choose **Debug view** (bug icon) in the header for the full player and sidebar, or **Document view** to switch back without changing your score.
+
 ## Timing notation
 
 - Put a hyphen on both sides of a vibhag boundary to split a recognized compound. Each written part counts as one slot: `ga-di- | -gene` uses two slots then one. The compound retains its strokes, even across several bars (`te- | -re-ki- | -te`). Use spaces between independent bols. Unlike `=`, a split compound includes new attacks.

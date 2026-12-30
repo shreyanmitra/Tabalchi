@@ -1,6 +1,6 @@
 # Play Tabalchi in GarageBand for Mac
 
-You’ll save two instruments in GarageBand’s **Library → User Patches**: **Tabla – Tabalchi Studio** and **Tabla – Pete Hi + Lo**. A patch remembers the instrument and its settings. Loading a patch changes only the selected track. **Leave your piano track as it is** and give each tabla kit its own track. GarageBand’s factory piano stays available.
+You’ll save two instruments in GarageBand’s **Library → User Patches**: **Tabla – Tabalchi Studio** and **Tabla – Hi + Lo**. A patch remembers the instrument and its settings. Loading a patch changes only the selected track. **Leave your piano track as it is** and give each tabla kit its own track. GarageBand’s factory piano stays available.
 
 **Want to edit the bols?** Start with **Reusable kit**. You need two files the first time: the `.mid` tells GarageBand **when and which keys to play**; the `.sf2` SoundFont supplies **the tabla recordings for those keys**. Put the MIDI on the timeline and load the SoundFont into the instrument on that same track.
 
@@ -18,14 +18,14 @@ These instructions are for **macOS**, not GarageBand on iPhone or iPad. Already 
 
 2. Select **Tabalchi Studio** under **Tabla kit**. Play once with looping off. Listen for three single strokes, then four quick strokes in the fourth beat. The four beats take about 2.67 seconds, plus any ringing.
 3. Expand **MIDI export**. Check **Play exported MIDI with** matches **Tabla kit**. Changing playback kits updates this choice, but you can override it. Set **Instrument** to **Reusable kit**.
-4. Click **Export score as MIDI** and **Download Studio SoundFont**. Check Finder's Downloads folder for both files. For Pete, use the Pete SoundFont button instead.
+4. Click **Export score as MIDI** and **Download Studio SoundFont**. Check Finder's Downloads folder for both files. For Hi + Lo, use the Hi + Lo SoundFont button instead.
 
 | Kit | Drag onto the timeline | Load into the instrument |
 | --- | --- | --- |
 | Tabalchi Studio | `tabalchi-studio.mid` | `tabalchi-studio.sf2` |
-| Pete Hi + Lo | `pete-hi-lo.mid` | `pete-hi-lo.sf2` |
+| Hi + Lo | `hi-lo.mid` | `hi-lo.sf2` |
 
-Keep the SoundFont in a permanent folder such as **Music → Tabalchi** before loading it. Do not mix rows. Pete's file includes both drums and the Studio fallback sounds. If you downloaded a kit before individual compound strokes were added, download the updated SoundFont once; the old one has the same filename but lacks the new keys.
+Keep the SoundFont in a permanent folder such as **Music → Tabalchi** before loading it. Do not mix rows. Hi + Lo's file includes both drums and the Studio fallback sounds. If you downloaded a kit before individual compound strokes were added, download the updated SoundFont once; the old one has the same filename but lacks the new keys.
 
 ## 2. Create a separate tabla track
 
@@ -42,8 +42,8 @@ Apple: [Import MIDI from Finder](https://support.apple.com/guide/garageband/impo
 2. With the MIDI track selected, press **B** to show **Smart Controls**. Choose **Track**, not Master, if offered. Expand **Plug-ins** on the left. Make the bottom panel taller if necessary.
 3. Find the **Instrument** slot showing the current instrument. Click its **right edge** to change instruments. Do not choose an empty effects slot below it.
 4. Choose **AU Instruments → Apple → AUSampler → Stereo**. If the sampler window does not appear, click the **center** of the instrument slot.
-5. In AUSampler, look for the **gear/action menu** near Output. On versions with **Import Instrument from DLS File**, choose it, even though the file you are opening ends in `.sf2`. Select the matching SoundFont. If asked for a preset, choose the Tabalchi or Pete instrument (bank **0**, program **0**). **Add Samples** is for individual recordings, not the whole bank. If the import command is missing or the file is greyed out, use the alternative below.
-6. Return to bar 1 and press Space. You should now hear tabla on the same four beats. Double-click the green region to open the Piano Roll. The Studio test has **seven notes**; the four closely spaced notes at the end are intentional. Pete may have stacked notes for bass and treble.
+5. In AUSampler, look for the **gear/action menu** near Output. On versions with **Import Instrument from DLS File**, choose it, even though the file you are opening ends in `.sf2`. Select the matching SoundFont. If asked for a preset, choose the Tabalchi or Hi + Lo instrument (bank **0**, program **0**). **Add Samples** is for individual recordings, not the whole bank. If the import command is missing or the file is greyed out, use the alternative below.
+6. Return to bar 1 and press Space. You should now hear tabla on the same four beats. Double-click the green region to open the Piano Roll. The Studio test has **seven notes**; the four closely spaced notes at the end are intentional. Hi + Lo may have stacked notes for bass and treble.
 
 Apple documents the [instrument slot and Audio Units settings](https://support.apple.com/guide/garageband/use-audio-units-plug-ins-gbnde06a4e4d/mac). The [SoundFont menu walkthrough with screenshots](https://apple.stackexchange.com/questions/296101/how-to-use-soundfonts-in-garageband-10-2/297249) is community guidance for older GarageBand versions; menu labels can differ.
 
@@ -53,16 +53,16 @@ Use this **instead of** AUSampler if your Mac offers it. Don't add a second inst
 
 1. Save the project and quit GarageBand. In Finder press **Shift-Command-G**, enter `~/Library/Audio/Sounds/Banks/`, and press Return. If Banks is missing, go to `~/Library/Audio/Sounds/` and create a folder named `Banks`.
 2. Copy the reusable `.sf2` into **Banks**. Reopen the project and select the MIDI track.
-3. In the same Instrument slot, choose **AU Instruments → Apple → DLSMusicDevice → Stereo**. Click the center of the slot and change **Sound Bank** from the default bank to the matching Tabalchi or Pete bank. Play from bar 1.
+3. In the same Instrument slot, choose **AU Instruments → Apple → DLSMusicDevice → Stereo**. Click the center of the slot and change **Sound Bank** from the default bank to the matching Tabalchi or Hi + Lo bank. Play from bar 1.
 4. If neither Apple instrument is available, use a SoundFont player that supports **Audio Units instruments and SF2**, or use the WAV route above.
 
 ## 4. Save both Tabla instruments
 
 1. Select the track playing the Studio test. Open the **Library** with **Y** if it’s hidden. Click **Save** at the bottom right of the Library. This saves an instrument patch, not the MIDI notes.
 2. Enter **Tabla – Tabalchi Studio** and click **Save**. Look under **User Patches** for the new name.
-3. Back in Tabalchi, keep the same test bols and BPM. Change **Tabla kit** to **Pete Hi + Lo**. In **MIDI export**, confirm **Pete Hi + Lo** and **Reusable kit**, then download `pete-hi-lo.mid` and `pete-hi-lo.sf2`. Put the SoundFont in its permanent folder.
-4. In GarageBand, mute the Studio track so you hear only Pete’s kit. Click **+** and create another **Software Instrument** track. Drag `pete-hi-lo.mid` onto it and select the track with the new green region.
-5. Repeat step 3’s sampler setup on this new track, choosing **`pete-hi-lo.sf2`**. Play it, then click **Save** in the Library and enter **Tabla – Pete Hi + Lo**. If asked to replace the Studio patch, cancel and check the name.
+3. Back in Tabalchi, keep the same test bols and BPM. Change **Tabla kit** to **Hi + Lo**. In **MIDI export**, confirm **Hi + Lo** and **Reusable kit**, then download `hi-lo.mid` and `hi-lo.sf2`. Put the SoundFont in its permanent folder.
+4. In GarageBand, mute the Studio track so you hear only Hi + Lo. Click **+** and create another **Software Instrument** track. Drag `hi-lo.mid` onto it and select the track with the new green region.
+5. Repeat step 3’s sampler setup on this new track, choosing **`hi-lo.sf2`**. Play it, then click **Save** in the Library and enter **Tabla – Hi + Lo**. If asked to replace the Studio patch, cancel and check the name.
 6. Save the project. Keep both SoundFonts where you loaded them. You can now choose either Tabla patch in other projects without setting up the sampler again.
 
 [Apple: Save a custom patch](https://support.apple.com/guide/garageband/save-custom-patches-gbnd9092951f/mac)
@@ -76,7 +76,7 @@ Use this **instead of** AUSampler if your Mac offers it. Don't add a second inst
    | MIDI filename | Saved instrument |
    | --- | --- |
    | `tabalchi-studio.mid` | **Tabla – Tabalchi Studio** |
-   | `pete-hi-lo.mid` | **Tabla – Pete Hi + Lo** |
+   | `hi-lo.mid` | **Tabla – Hi + Lo** |
 
 4. Press Space to play. If the sampler forgot the bank, reopen it on that track and select the matching SoundFont from its permanent folder. If earlier notes on the same track need a different instrument, move the imported region to its own track before changing patches.
 

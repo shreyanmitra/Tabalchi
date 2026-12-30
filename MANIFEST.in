@@ -5,6 +5,6 @@ include template.tabla
 include index.html
 recursive-include web/js *.js
 recursive-include sampler *.sf2
-recursive-include recordings/lockett *.wav
+recursive-include recordings/hilo *.wav
 recursive-include recordings *-resonant.wav
 recursive-include recordings *.m4a

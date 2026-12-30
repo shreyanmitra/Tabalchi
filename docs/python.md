@@ -6,7 +6,7 @@ In a phrase such as `dha dha4++ dhin3 tin2+`, digits select an articulation and
 trailing plus signs add emphasis (+1 dB each, up to +6 dB). Timing is unchanged.
 For both `dha` and `dhin`, suffixes 1 through 5 select soft open high, soft
 open, staccato, upward bend, and high vhoop bass respectively. `tin2` selects
-the alternate tin. Use the Pete Lockett kit for these sample variants in the
+the alternate tin. Use the Hi + Lo kit for these sample variants in the
 browser; the Studio kit retains its base samples. Accents work in either kit.
 In inferred khali, bass variants are dropped and accents retained.
 

@@ -12,7 +12,7 @@ function decode(path, start, end) {
 const context = {getCachedAudioBuffer: async name => decode("recordings/"+name)};
 const html = read("index.html");
 const declarations = ["BOL_AUDIO_MAP","BOL_SYLLABLES"].map(name => html.match(new RegExp("const "+name+" = \\{[\\s\\S]*?\\};"))[0]);
-vm.runInNewContext(read("web/js/battery-settings.js")+"\n"+read("web/js/lockett-kit.js")+"\n"+read("web/js/strike-marks.js")+"\n"+declarations.join("\n")+
+vm.runInNewContext(read("web/js/battery-settings.js")+"\n"+read("web/js/hi-lo-kit.js")+"\n"+read("web/js/strike-marks.js")+"\n"+declarations.join("\n")+
     "\nconst limit=2000;\n"+src.slice(src.indexOf("    function detect"),src.indexOf("    form.onchange"))+
     "\nObject.assign(api,{detect,signature,references,follow,BOL_SYLLABLES});",{...context,api:context});
 const theme = JSON.parse(read("template.tabla")).components.mainTheme.bhari;

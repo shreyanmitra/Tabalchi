@@ -2,7 +2,7 @@ const fs=require("node:fs");
 const vm=require("node:vm");
 const {execFileSync}=require("node:child_process");
 const read=path=>fs.readFileSync("web/js/"+path,"utf8");
-const presets=read("battery-settings.js")+"\n"+read("lockett-kit.js");
+const presets=read("battery-settings.js")+"\n"+read("hi-lo-kit.js");
 const {kits,marks,onsets}=vm.runInNewContext(presets+"\n"+read("strike-marks.js")+"\n"+read("midi.js")+
     "({kits:[fixedKitEntries(false),fixedKitEntries(true)],marks:COMPOUND_STRIKES,onsets:STRIKE_MARKS})");
 const decoded=new Map();
@@ -60,4 +60,4 @@ fs.writeFileSync("sampler/"+output+".sf2",chunk("RIFF",join(str("sfbk"),info,sdt
 console.log("Built "+title+" SoundFont with "+entries.length+" mapped samples.");
 }
 build("Tabalchi Studio","tabalchi-studio",kits[0]);
-build("Pete Hi + Lo","pete-hi-lo",kits[1]);
+build("Hi + Lo","hi-lo",kits[1]);

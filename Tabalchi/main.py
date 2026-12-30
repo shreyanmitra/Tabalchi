@@ -319,7 +319,7 @@ class Beat():
                 variant = suffix.rstrip("+")
                 if variant:
                     bol = self.phrases[index][0].ids[0].lower()
-                    root = Path(self.soundFiles[index]).parent / "lockett"
+                    root = Path(self.soundFiles[index]).parent / "hilo"
                     treble = "tin" if bol == "tin" else "na" if bol == "dha" else "tin 2"
                     s = AudioSegment.from_file(root / "tabla comp mus hi samples" / (treble + ".wav"))
                     if bol != "tin":
@@ -944,8 +944,8 @@ class BolParser():
     ('s', 1, 'both', "Silence", None, Sound("S", "S.m4a"), True)]
     from .web_backend import BOL_AUDIO_MAP as _web_audio
     for _id, _file in _web_audio.items():
-        if _file and _file.startswith("lockett/"):
-            vocabInitializer.append((_id, 1, "baiyan" if " lo samples/" in _file else "daiyan", "Pete Lockett kit stroke", [], Sound(_id, _file), True))
+        if _file and _file.startswith("hilo/"):
+            vocabInitializer.append((_id, 1, "baiyan" if " lo samples/" in _file else "daiyan", "Hi + Lo kit stroke", [], Sound(_id, _file), True))
     for element in vocabInitializer:
         Phrase(*element)
 

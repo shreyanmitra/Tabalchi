@@ -55,7 +55,7 @@ function scheduleBolStrikes(clips) {
     for (const [index, clip] of clips.entries()) {
         const {file, bol, start, duration, buffer} = clip;
         if (bol === "s") continue;
-        const singleHand = file.startsWith("lockett/") ? (file.includes(" lo samples/") || bol === "hike" ? "B" : "R") :
+        const singleHand = file.startsWith("hilo/") ? (file.includes(" lo samples/") || bol === "hike" ? "B" : "R") :
             /^(ge|ga|ghet|gat|ghen)$/.test(bol) ? "B" :
             /^(ke|ki|ka|kat)$/.test(bol) ? "b" :
             /^(dha|dhin|gran|dhet|dhe)$/.test(bol) ? "X" :

@@ -16,18 +16,18 @@ const MIDI_MAPS = {
     ...BATTERY_SLOT_MAPS
 };
 
-function fixedKitEntries(pete) {
-    const entries=STUDIO_MIDI_SAMPLES.map((file,i)=>({file,key:(pete?64:36)+i}));
-    if(pete)for(const [key,stroke] of Object.entries(MIDI_STROKES))
+function fixedKitEntries(hiLo) {
+    const entries=STUDIO_MIDI_SAMPLES.map((file,i)=>({file,key:(hiLo?64:36)+i}));
+    if(hiLo)for(const [key,stroke] of Object.entries(MIDI_STROKES))
         entries.push({file:KIT_STROKES[stroke],key:Number(key)});
-    let key=pete?93:65;
+    let key=hiLo?93:65;
     for(const [file,[marks]] of Object.entries(COMPOUND_STRIKES))
         for(const offset of marks)entries.push({file,key:key++,offset:offset/1000});
     return entries;
 }
 
-function fixedKitNotes(hits,pete) {
-    const entries=fixedKitEntries(pete);
+function fixedKitNotes(hits,hiLo) {
+    const entries=fixedKitEntries(hiLo);
     return hits.map(h=>{
         const file=resonanceSample(h.file,h.slot);
         const entry=entries.find(e=>e.file===file &&

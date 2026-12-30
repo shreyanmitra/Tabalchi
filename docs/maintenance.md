@@ -1,6 +1,6 @@
 # Maintenance
 
-Run `python -m tools.playback_audit` from the checkout with the Python dependencies installed. The SoundFont build uses the checked-in Pete playback data; it does not require Battery or its original presets.
+Run `python -m tools.playback_audit` from the checkout with the Python dependencies installed. The SoundFont build uses the checked-in Hi + Lo playback data; it does not require Battery or its original presets.
 
 ## GitHub Pages Deployment
 

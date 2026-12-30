@@ -758,6 +758,96 @@
         @media (min-width:1050px) {
             .workspace { grid-template-columns:minmax(0,1.83fr) minmax(340px,1fr); }
         }
+        #documentView {display:inline-flex;align-items:center;gap:7px}
+        #documentView svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+        #documentView:hover, #notationTools button:hover {
+            color:var(--accent); border-color:var(--accent);
+        }
+        #documentBar:empty { display:none }
+        #documentBar:not(:empty) {display:grid;gap:.55rem;padding:.75rem;background:var(--surface-soft);border:1px solid var(--line);border-radius:6px 6px 0 0}
+        #documentBar .yt-controls {margin:0;padding:0;border:0}
+        #notationTools {display:flex;flex-wrap:wrap;align-items:center;gap:3px;border-top:1px solid var(--line);padding-top:.45rem}
+        #notationTools button {font:600 16px/1.2 monospace;min-width:34px;padding:6px;border-radius:4px}
+        #notationTools button:first-child, #notationTools button:nth-child(3), #notationTools button:nth-child(7) {margin-left:5px;border-left:1px solid var(--line)}
+        #composition.document #editor {background:var(--surface);font:18px/1.9 Georgia,serif;min-height:46vh;padding:clamp(16px,4%,44px);border:1px solid var(--line);border-radius:0 0 6px 6px}
+        #composition.document:not(:has(#entryMode option[value=bols]:checked)) #editor {font:15px/1.6 monospace}
+        #composition .editor-wrap {min-width:0;grid-template-columns:minmax(0,1fr)}
+        #thekaLabel {flex-wrap:wrap;max-width:100%}
+        #thekaSelect {min-width:0;max-width:100%}
+        #documentBar, #documentBar > * {min-width:0;max-width:100%}
+        #documentBar .playback-heading {flex-wrap:wrap}
+        .workspace:has(#composition.document) {grid-template-columns:minmax(0,1fr)}
+        #documentBar .side {display:block;min-width:0;max-height:48vh;overflow:auto}
+        #documentBar [hidden] {display:none}
+        #documentBar .side > .card {border:0;border-radius:0}
+        #documentBar .side > .card > .card-header {padding:10px 14px}
+        #documentBar .side > details.card > summary::after {display:none}
+        #documentBar .side > details.card > summary {cursor:default}
+        #documentBar .panel-tools {display:flex;flex-wrap:wrap;gap:4px;margin-left:auto}
+        #documentBar .panel-tools button {position:relative}
+        #documentBar .suggestion-count {
+            position:absolute;top:-5px;right:-4px;min-width:17px;padding:0 4px;
+            border-radius:10px;background:#b83235;color:white;font:700 11px/17px system-ui;
+            box-shadow:0 0 0 2px var(--surface-soft);pointer-events:none;
+        }
+        #documentBar .panel-tools button, #documentBar .close-tool {
+            display:grid;place-items:center;width:35px;height:35px;padding:0;
+            border:1px solid transparent;background:transparent;color:var(--ink)
+        }
+        #documentBar button:is(:hover,:focus-visible,[aria-expanded=true]) {
+            background:var(--surface);color:var(--accent);border-color:var(--line)
+        }
+        #documentBar svg.tool-icon {width:18px;height:18px;stroke:currentColor;stroke-width:1.8;fill:none;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+        #notationTools {gap:6px}
+        #notationTools > button {height:35px}
+        .score-panes,.score-source {display:contents}
+        .document .score-panes {display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);margin-top:-14px}
+        .document .score-source {display:block;min-width:0}
+        #composition.document #editor {display:block;height:56vh;border-radius:0 0 0 6px}
+        #composition.document #editor[hidden], .document .playback-panel {display:none}
+        .document .score-panes #playbackTrack {max-height:none;height:56vh;padding:18px;border-radius:0 0 6px 0;border-left:0;line-height:2.2;background:var(--surface)}
+        .document #scoreFields:not([hidden]) {max-height:56vh;overflow:auto;padding:12px}
+        #documentBar .transport {display:flex;gap:4px;padding-right:6px;border-right:1px solid var(--line)}
+        #documentBar .transport button {display:flex;align-items:center;gap:6px;font-family:inherit;font-size:13px;line-height:1.3;font-weight:600;padding:7px 10px}
+        #documentBar .transport button[aria-pressed=true] {color:var(--accent);border-color:var(--accent)}
+        #documentBar .transport svg {width:14px;height:14px;fill:currentColor}
+        #documentBar #notationTools {border:0;padding:0}
+        .studio-nav {align-items:center}
+        #composition.document > .card-header,
+        .document .editor-inputs :is(#thekaLabel,#bolTempoLabel) {display:none}
+        .document-files,.document-settings {display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+        .document-files {border-bottom:1px solid var(--line);padding-bottom:9px}
+        .document-files .controls {gap:6px;flex-wrap:wrap}
+        .document-files button {padding:6px 10px;font-size:13px}
+        .document-files output {font-size:13px;color:var(--muted)}
+        .doc-picker {position:relative;display:flex;align-items:center;min-width:0;width:12rem;max-width:100%;
+            background:var(--surface);border:1px solid var(--line);border-radius:4px}
+        .doc-picker:first-child {width:15rem}
+        .doc-picker:focus-within {outline:2px solid var(--accent)}
+        #documentBar .doc-picker input {background:transparent;border:0;outline:none;box-shadow:none;
+            font:inherit;font-size:14px;padding:0 8px;width:100%;height:33px;min-width:0}
+        #documentBar .doc-picker button {height:33px;width:28px;flex:none;padding:0;border:0;border-left:1px solid var(--line);border-radius:0}
+        .doc-picker button::after {content:"";display:inline-block;width:6px;height:6px;border:solid currentColor;
+            border-width:0 1.5px 1.5px 0;transform:translateY(-2px) rotate(45deg)}
+        .doc-tempo {width:7.5rem}
+        .doc-tempo::after, .doc-kit::after {order:1;font-size:11px;color:var(--muted);padding-right:7px}
+        .doc-tempo::after {content:"BPM"}
+        .doc-kit::after {content:"KIT"}
+        .doc-tempo button, .doc-kit button {order:2}
+        .doc-picker [role=listbox] {position:absolute;top:calc(100% + 4px);left:0;right:0;z-index:30;
+            background:var(--surface);border:1px solid var(--line);box-shadow:0 6px 18px #0002;
+            border-radius:5px;max-height:min(240px,35vh);overflow:auto;padding:4px;font-size:14px}
+        .doc-picker [role=option] {padding:7px;cursor:pointer}
+        .doc-picker [role=option]:is(:hover,[aria-selected=true]) {background:var(--surface-soft);color:var(--accent)}
+        @media(max-width:800px){
+            .document .score-panes {grid-template-columns:minmax(0,1fr)}
+            .document .score-panes #playbackTrack {height:auto;max-height:34vh;border-left:1px solid var(--line);border-radius:0 0 6px 6px}
+            #composition.document #editor {height:38vh;min-height:240px}
+        }
+        @media(max-width:650px){
+            #documentBar .panel-tools {margin:0;width:100%;border-top:1px solid var(--line);padding-top:6px}
+            #composition.document > .card-header {flex-wrap:wrap}
+        }
     </style>
 </head>
 <body>
@@ -772,9 +862,23 @@
                 <a href="#midi">MIDI</a>
                 <a href="#converterHeading">Transcription</a>
                 <a href="#reference">Reference</a>
+                <button id="documentView" type="button">Debug view</button>
             </nav>
         </header>
 
+        <!-- Lucide icons, see docs/lucide-license.md -->
+        <svg hidden style="display:none" aria-hidden="true">
+        <symbol id="tool-bug" viewBox="0 0 24 24"><path d="m8 2 1.88 1.88" /><path d="M14.12 3.88 16 2" /><path d="M9 7.13v-1a3.003 3.003 0 1 1 6 0v1" /><path d="M12 20c-3.3 0-6-2.7-6-6v-3a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v3c0 3.3-2.7 6-6 6" /><path d="M12 20v-9" /><path d="M6.53 9C4.6 8.8 3 7.1 3 5" /><path d="M6 13H2" /><path d="M3 21c0-2.1 1.7-3.9 3.8-4" /><path d="M20.97 5c0 2.1-1.6 3.8-3.5 4" /><path d="M22 13h-4" /><path d="M17.2 17c2.1.1 3.8 1.9 3.8 4" /></symbol>
+        <symbol id="tool-file-text" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /><path d="M14 2v4a2 2 0 0 0 2 2h4" /><path d="M10 9H8" /><path d="M16 13H8" /><path d="M16 17H8" /></symbol>
+        <symbol id="tool-lightbulb" viewBox="0 0 24 24"><path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5" /><path d="M9 18h6" /><path d="M10 22h4" /></symbol>
+        <symbol id="tool-piano" viewBox="0 0 24 24"><path d="M18.5 8c-1.4 0-2.6-.8-3.2-2A6.87 6.87 0 0 0 2 9v11a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-8.5C22 9.6 20.4 8 18.5 8" /><path d="M2 14h20" /><path d="M6 14v4" /><path d="M10 14v4" /><path d="M14 14v4" /><path d="M18 14v4" /></symbol>
+        <symbol id="tool-notebook-tabs" viewBox="0 0 24 24"><path d="M2 6h4" /><path d="M2 10h4" /><path d="M2 14h4" /><path d="M2 18h4" /><rect width="16" height="20" x="4" y="2" rx="2" /><path d="M15 2v20" /><path d="M15 7h5" /><path d="M15 12h5" /><path d="M15 17h5" /></symbol>
+        <symbol id="tool-audio-lines" viewBox="0 0 24 24"><path d="M2 10v3" /><path d="M6 6v11" /><path d="M10 3v18" /><path d="M14 8v7" /><path d="M18 5v13" /><path d="M22 10v3" /></symbol>
+        <symbol id="tool-book-open" viewBox="0 0 24 24"><path d="M12 7v14" /><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z" /></symbol>
+        <symbol id="tool-x" viewBox="0 0 24 24"><path d="M18 6 6 18" /><path d="m6 6 12 12" /></symbol>
+        <symbol id="tool-undo-2" viewBox="0 0 24 24"><path d="M9 14 4 9l5-5" /><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" /></symbol>
+        <symbol id="tool-redo-2" viewBox="0 0 24 24"><path d="m15 14 5-5-5-5" /><path d="M20 9H9.5A5.5 5.5 0 0 0 4 14.5A5.5 5.5 0 0 0 9.5 20H13" /></symbol>
+        </svg>
         <section class="workspace fade-in">
             <article class="card" id="composition">
                 <div class="card-header">
@@ -791,10 +895,13 @@
                         <label id="thekaLabel">Load theka <input id="thekaSearch" type="search" aria-label="Search thekas" placeholder="Filter by name" style="width:9em;border:1px solid var(--line);border-radius:4px;padding:.5rem"> <select id="thekaSelect" aria-label="Load theka"><option value="">Choose taal</option></select></label>
                         <datalist id="tempoChoices"><option value="48"><option value="60"><option value="64"><option value="72"><option value="90"><option value="108"><option value="120"><option value="144"></datalist>
                     </div>
+                    <div id="documentBar"></div>
+                    <div class="score-panes"><div class="score-source">
                     <div style="position:relative"><textarea id="editor" spellcheck="false" aria-label="Tabla composition JSON"></textarea>
                         <div id="bolSuggestions" role="listbox" aria-label="Matching bols" hidden></div>
                     </div>
                     <div id="scoreFields" hidden></div>
+                    </div></div>
                     <span class="sr-only" role="status" id="statusLine"></span>
                     <div class="playback-panel">
                         <div class="playback-heading">
@@ -802,7 +909,7 @@
                                 <strong>Playback</strong>
                             </div>
                             <span class="tempo-pill" id="tempoPill">Tempo ready</span>
-                            <label>Tabla kit <select id="tablaKit"><option value="lockett">Pete Lockett · Hi + Lo</option><option value="studio">Tabalchi Studio</option></select></label>
+                            <label>Tabla kit <select id="tablaKit"><option value="hilo">Hi + Lo</option><option value="studio">Tabalchi Studio</option></select></label>
                         </div>
                         <div class="yt-controls">
                             <button class="icon-btn" id="btnPlayPause" aria-label="Play or pause" title="Play or pause">
@@ -852,7 +959,7 @@
                         <div class="controls">
                             <label>Play exported MIDI with <select id="midiMap">
                                 <option value="studio">Tabalchi Studio</option>
-                                <option value="pete">Pete Hi + Lo</option>
+                                <option value="hiLo">Hi + Lo</option>
                             </select></label>
                             <label>Instrument <select id="instrumentMode"><option value="full">Reusable kit</option><option value="score">Match playback (per score)</option></select></label>
                             <button id="btnExportMidi" class="primary" type="button">Export score as MIDI</button>
@@ -903,8 +1010,8 @@
                             </details><details><summary>Accents and recordings</summary>
                             <dl>
                                 <dt>ge+ · geopen++</dt><dd>Put <code>+</code> after a bol to accent it. Each plus adds 1 dB, capped at 6 dB, without changing timing. <code>+</code> does not combine strokes.</dd>
-                                <dt>dha4++ · dhin2 · tin2</dt><dd>Put the variation number before any accent. With Pete Lockett selected, <code>dha1</code> through <code>dha5</code> and <code>dhin1</code> through <code>dhin5</code> select different bass recordings; <code>tin2</code> selects alternate tin. Studio uses its usual stroke instead.</dd>
-                                <dt>ge · geopen</dt><dd>A standard bol follows the selected kit. A named stroke like <code>geopen</code> requests that specific recording. Unmapped standard bols in Pete's kit fall back to Studio.</dd>
+                                <dt>dha4++ · dhin2 · tin2</dt><dd>Put the variation number before any accent. With Hi + Lo selected, <code>dha1</code> through <code>dha5</code> and <code>dhin1</code> through <code>dhin5</code> select different bass recordings; <code>tin2</code> selects alternate tin. Studio uses its usual stroke instead.</dd>
+                                <dt>ge · geopen</dt><dd>A standard bol follows the selected kit. A named stroke like <code>geopen</code> requests that specific recording. Unmapped standard bols in Hi + Lo fall back to Studio.</dd>
                                 <dt>~dha</dt><dd>A leading <code>~</code> marks a stroke for composition checks, not for playback emphasis.</dd>
                             </dl>
                             </details><details><summary>Composition fields</summary>
@@ -958,13 +1065,13 @@
                 </section>
             </aside>
         </section>
-        <footer style="color:var(--muted);font-size:.88rem;padding:0 4px">Pete Lockett's Hi and Lo tabla samples are used with permission. Thank you, Pete.</footer>
+        <footer style="color:var(--muted);font-size:.88rem;padding:0 4px">Pete Lockett's Hi and Lo tabla samples are used with permission. Thank you.</footer>
     </main>
 
     <script src="web/js/notation-taals.js"></script>
     <script src="web/js/strike-marks.js"></script>
     <script src="web/js/battery-settings.js"></script>
-    <script src="web/js/lockett-kit.js"></script>
+    <script src="web/js/hi-lo-kit.js"></script>
     <script src="web/js/stored-thekas.js"></script>
     <script src="web/js/midi.js"></script>
     <script>
@@ -1775,7 +1882,7 @@ print(result)`
                 if (!item.fileName) tokenNode.classList.add("is-missing");
                 if (item.tokenIndex === activeTokenIndex) tokenNode.classList.add("is-active");
                 const overrides = occurrenceOverrides();
-                const variant = tablaKit.value === "lockett" ? overrides.get(item.tokenIndex) : undefined;
+                const variant = tablaKit.value === "hilo" ? overrides.get(item.tokenIndex) : undefined;
                 tokenNode.textContent = typeof variant === "string" ? variant + (item.rawText.match(/\++$/)?.[0] || "") : variant == null ? item.rawText :
                     item.rawText.replace(/\d?(\+*)$/,(match,accent)=>(variant || "")+accent);
                 const bol = item.normalized;
@@ -1818,13 +1925,13 @@ print(result)`
                 group.addEventListener("keydown",e=>{ if (e.key === "Escape") closePicker(); });
                 const select = document.createElement("select");
                 select.setAttribute("aria-label",bol+" variation, stroke "+(item.tokenIndex+1));
-                const pete = tablaKit.value === "lockett";
-                const layers = pete && (parts[bol] || [bol]).flatMap(b=>lockettLayers(b)).join(" + ");
-                const recording = layers || ((pete && !KIT_STROKES[bol] ? "Studio fallback: " : "")+item.fileName.split("/").pop());
+                const hiLo = tablaKit.value === "hilo";
+                const layers = hiLo && (parts[bol] || [bol]).flatMap(b=>hiloLayers(b)).join(" + ");
+                const recording = layers || ((hiLo && !KIT_STROKES[bol] ? "Studio fallback: " : "")+item.fileName.split("/").pop());
                 select.add(new Option("As written · "+recording,""));
-                for (const n of pete ? choices : []) {
+                for (const n of hiLo ? choices : []) {
                     select.add(new Option(typeof n === "string" ? n+" · "+KIT_STROKES[n].split("/").pop() :
-                        bol+(n || "")+" · "+lockettLayers(bol,n).join(" + "),String(n)));
+                        bol+(n || "")+" · "+hiloLayers(bol,n).join(" + "),String(n)));
                 }
                 select.value = variant ?? "";
                 select.onchange = () => {
@@ -2297,7 +2404,7 @@ print(result)`
 
             for (const item of tokensToRender) {
                 const override = overrides.get(item.tokenIndex);
-                const explicit = kit === "lockett" && typeof override === "string" ? override : null;
+                const explicit = kit === "hilo" && typeof override === "string" ? override : null;
                 const file = explicit ? KIT_STROKES[explicit] : item.fileName;
                 const buffer = await getCachedAudioBuffer(resonanceSample(file, item.durationSec));
                 const start = Number.isFinite(item.startSec) ? item.startSec : scheduledEnd;
@@ -2317,7 +2424,7 @@ print(result)`
                 scheduledEnd = Math.max(scheduledEnd, start + duration);
             }
 
-            const hits = kit === "lockett" ? await scheduleLockettKit(renderedClips, getCachedAudioBuffer) : scheduleBolStrikes(renderedClips);
+            const hits = kit === "hilo" ? await scheduleHiLoKit(renderedClips, getCachedAudioBuffer) : scheduleBolStrikes(renderedClips);
             return {hits,renderedClips,scheduledEnd};
         }
 
@@ -2922,6 +3029,7 @@ print(result)`
     </script>
     <script src="web/js/bol-converter.js"></script>
     <script src="web/js/score-editor.js"></script>
+    <script src="web/js/document-view.js"></script>
     <script src="web/js/score-sampler.js"></script>
     <script src="web/js/midi-ui.js"></script>
 </body>

@@ -1,4 +1,4 @@
-// Playback parameters derived from Pete Lockett's original Hi and Lo presets.
+// Playback parameters derived from the original Hi and Lo presets.
 const BATTERY_PRESETS = {
   "hi": [
     {
