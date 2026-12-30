@@ -292,7 +292,32 @@
         for(const picker of [taalPicker,bpmPicker,kitPicker])picker.refresh();
     }
     entryMode.addEventListener("change",refreshRibbon);
+    const shell=workspace.closest(".shell");
+    const brand=document.getElementById("sidebarToggle");
+    const compact=matchMedia("(max-width:850px)");
+    function expandNav(open){
+        brand.setAttribute("aria-expanded",String(open));
+        brand.title=open?"Collapse navigation":"Expand navigation";
+        brand.setAttribute("aria-label",brand.title);
+    }
+    const storageKey="tabalchi.sidebarExpanded";
+    let preference=null;
+    try { preference=localStorage.getItem(storageKey); } catch {}
+    const restoreNav=()=>expandNav(preference===null ? !compact.matches : preference==="true");
+    restoreNav();
+    brand.onclick=()=>{
+        const open=brand.getAttribute("aria-expanded")!=="true";
+        expandNav(open);
+        preference=String(open);
+        try {localStorage.setItem(storageKey,preference);} catch {}
+    };
+    compact.addEventListener("change",restoreNav);
+    document.getElementById("studioNav").addEventListener("click",event=>{
+        if(compact.matches && event.target.closest("a"))expandNav(false);
+    });
     function setView(on){
+        shell.classList.toggle("document-layout",on);
+        brand.disabled=!on;
         toggle.replaceChildren(icon(on?"bug":"file-text"),on?"Debug view":"Document view");
         article.classList.toggle("document",on);
         if(on){
