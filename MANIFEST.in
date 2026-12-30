@@ -2,10 +2,7 @@ include README.md
 include LICENSE
 include template.tabla
 include index.html
-include strike-marks.js notation-taals.js bol-converter.js
-include lockett-kit.js
-include score-editor.js
-include battery-settings.js stored-thekas.js midi.js midi-ui.js
+recursive-include web/js *.js
 recursive-include sampler *.sf2
 recursive-include recordings/lockett *.wav
 recursive-include recordings *-resonant.wav

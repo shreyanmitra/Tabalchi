@@ -2,7 +2,7 @@ const fs = require("node:fs");
 const vm = require("node:vm");
 const {execFileSync} = require("node:child_process");
 const read = path => fs.readFileSync(path, "utf8");
-const src = read("bol-converter.js");
+const src = read("web/js/bol-converter.js");
 const rate = 12000;
 function decode(path, start, end) {
     const data = execFileSync("ffmpeg", ["-v","error", ...(start == null ? [] : ["-ss",String(start),"-t",String(end-start)]),
@@ -12,7 +12,7 @@ function decode(path, start, end) {
 const context = {getCachedAudioBuffer: async name => decode("recordings/"+name)};
 const html = read("index.html");
 const declarations = ["BOL_AUDIO_MAP","BOL_SYLLABLES"].map(name => html.match(new RegExp("const "+name+" = \\{[\\s\\S]*?\\};"))[0]);
-vm.runInNewContext(read("battery-settings.js")+"\n"+read("lockett-kit.js")+"\n"+read("strike-marks.js")+"\n"+declarations.join("\n")+
+vm.runInNewContext(read("web/js/battery-settings.js")+"\n"+read("web/js/lockett-kit.js")+"\n"+read("web/js/strike-marks.js")+"\n"+declarations.join("\n")+
     "\nconst limit=2000;\n"+src.slice(src.indexOf("    function detect"),src.indexOf("    form.onchange"))+
     "\nObject.assign(api,{detect,signature,references,follow,BOL_SYLLABLES});",{...context,api:context});
 const theme = JSON.parse(read("template.tabla")).components.mainTheme.bhari;

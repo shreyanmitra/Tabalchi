@@ -1,7 +1,7 @@
 const fs=require("node:fs");
 const vm=require("node:vm");
 const {execFileSync}=require("node:child_process");
-const read=path=>fs.readFileSync(path,"utf8");
+const read=path=>fs.readFileSync("web/js/"+path,"utf8");
 const presets=read("battery-settings.js")+"\n"+read("lockett-kit.js");
 const kits=vm.runInNewContext(presets+"\n"+read("midi.js")+ `
     [STUDIO_MIDI_SAMPLES.map((file,i)=>[36+i,file]),

@@ -20,4 +20,4 @@ foreach ($side in 'hi', 'lo') {
     })
 }
 $json = ConvertTo-Json -InputObject $sets -Depth 5
-Set-Content -LiteralPath (Join-Path $root 'battery-settings.js') -Encoding utf8 "// Generated from Pete Lockett's local presets by tools/build-battery-settings.ps1.`nconst BATTERY_PRESETS = $json;"
+Set-Content -LiteralPath (Join-Path $root 'web/js/battery-settings.js') -Encoding utf8 "// Generated from Pete Lockett's local presets by tools/build-battery-settings.ps1.`nconst BATTERY_PRESETS = $json;"
