@@ -305,6 +305,8 @@ def parse_beat_phrases(beat_text: Any) -> list[dict[str, Any]]:
             raw_text = raw_item.replace("~", "")
             normalized = re.sub(r"^(dha|dhin)[1-5]$|^(tin)2$", lambda m: m[1] or m[2], raw_text.replace("-", "").lower().rstrip("+"))
             normalized = {"ghe": "ge", "kra": "kre", "dhi": "di"}.get(normalized, normalized)
+            if raw_text == "=":
+                normalized = "s"
             if not normalized or normalized == "infer":
                 continue
 

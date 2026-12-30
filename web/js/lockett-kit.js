@@ -74,7 +74,8 @@ async function scheduleLockettKit(clips, load) {
         const original = [];
         while (cursor < fallback.length && fallback[cursor].start < end - 1e-8) original.push(fallback[cursor++]);
         if (clip.bol === "s") continue;
-        const notes = parts[clip.bol] || [clip.bol];
+        const sequence = parts[clip.bol] || [clip.bol];
+        const notes = clip.strokeOffset == null ? sequence : sequence.slice(clip.strokeOffset,clip.strokeOffset+clip.strokeCount);
         if (!singles[notes[0]] && !["dha","dhin"].includes(clip.bol)) {
             if (BATTERY_SAMPLE_SETTINGS[clip.file]) for (const hit of original) hit.battery=BATTERY_SAMPLE_SETTINGS[clip.file];
             hits.push(...original);

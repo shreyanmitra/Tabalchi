@@ -1,5 +1,14 @@
 # Studio guide
 
+## Timing notation
+
+- Put a hyphen on both sides of a vibhag boundary to split a recognized compound. Each written part counts as one slot: `ga-di- | -gene` uses two slots then one. The compound retains its strokes, even across several bars (`te- | -re-ki- | -te`). Use spaces between independent bols. Unlike `=`, a split compound includes new attacks.
+
+- `ge | =` ties the preceding stroke into the next matra. The score shows the continuation but playback, MIDI export, and score following do not count a second strike. A tie does not extend the recording or override the kit's natural ringing and damping. Write `s` instead for an untied rest.
+- `@0.5 na` makes the whole bar-delimited group half a matra. Unlike `[na s]`, it does not add a half-matra of silence. For example, `ge | @0.5 = | na` strikes `ge`, continues for half a matra after the bar, then strikes `na`.
+
+These symbols are supported in the browser workspace, including its Python-backed playback planner, not the standalone Python parser.
+
 Theka before/after settings are available in the web workspace, not the standalone Python parser.
 
 In the web composition editor, set `"thekaBefore": 1` and `"thekaAfter": 2` to play one cycle of the selected taal's stored theka before the composition and two after it. The same counts are available in Composition fields. Each accepts 0–32; absent or zero means no added cycles. The intro uses the opening tempo and the outro the closing tempo. The composition's own tempo and jati ranges are not shifted.

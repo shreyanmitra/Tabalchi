@@ -62,11 +62,12 @@ function scheduleBolStrikes(clips) {
             /^(tin|thun|na|ta)$/.test(bol) ? "R" : "r";
         const [marks, hands] = COMPOUND_STRIKES[file] ??
             [[file === "Te.m4a" ? 87 : file === "Na.m4a" ? 55 : STRIKE_MARKS[file]?.[0] ?? 0], singleHand];
-        const count = bol === "dhere" ? 2 : marks.length;
+        const first=clip.strokeOffset ?? 0;
+        const count = clip.strokeOffset != null ? clip.strokeCount : bol === "dhere" ? 2 : marks.length;
         for (let i = 0; i < count; i++) {
-            const offset = marks[i] / 1000;
-            const available = (marks[i+1] === undefined ? buffer.duration : marks[i+1] / 1000 - 0.003) - offset;
-            const hand = hands[i];
+            const offset = marks[first+i] / 1000;
+            const available = (marks[first+i+1] === undefined ? buffer.duration : marks[first+i+1] / 1000 - 0.003) - offset;
+            const hand = hands[first+i];
             const length = hand === hand.toLowerCase() ? Math.min(available, 0.16, duration / count + 0.018) : available;
             const slot = duration / count;
             const fast = Math.min(1, Math.max(0, (0.21 - slot) / 0.07));

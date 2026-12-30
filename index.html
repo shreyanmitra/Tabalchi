@@ -672,6 +672,10 @@
         #scoreFields input:not([type=checkbox]), #scoreFields select { min-width:0; width:100%; }
         #scoreFields input:not([type=checkbox]) { padding:.5rem; }
         #scoreFields textarea { min-height:4rem; padding:.55rem; }
+        #scoreFields :is(input:not([type=checkbox]),textarea) {
+            appearance:none; border:1px solid var(--line); border-radius:4px; box-shadow:none;
+        }
+        #scoreFields :is(input,textarea,select):focus-visible { outline:2px solid var(--teal); outline-offset:2px; }
         #scoreFields fieldset { min-width:0; border:0; border-top:1px solid var(--line); margin:.9rem 0; padding:.6rem 0; }
         #scoreFields legend { font-weight:600; }
         .syntax-guide dt { margin-top:.65rem; font-family:var(--mono); }
@@ -784,7 +788,7 @@
                 <div class="editor-wrap">
                     <div class="controls editor-inputs"><label>Input <select id="entryMode"><option value="score">Composition JSON</option><option value="fields">Composition fields</option><option value="bols">Bols</option></select></label>
                         <label id="bolTempoLabel" hidden>BPM <input id="bolTempo" type="number" list="tempoChoices" value="60" min="1" max="400" style="width:6em;padding:.5rem"></label>
-                        <label id="thekaLabel">Load theka <select id="thekaSelect"><option value="">Choose taal</option></select></label>
+                        <label id="thekaLabel">Load theka <input id="thekaSearch" type="search" aria-label="Search thekas" placeholder="Filter by name" style="width:9em;border:1px solid var(--line);border-radius:4px;padding:.5rem"> <select id="thekaSelect" aria-label="Load theka"><option value="">Choose taal</option></select></label>
                         <datalist id="tempoChoices"><option value="48"><option value="60"><option value="64"><option value="72"><option value="90"><option value="108"><option value="120"><option value="144"></datalist>
                     </div>
                     <div style="position:relative"><textarea id="editor" spellcheck="false" aria-label="Tabla composition JSON"></textarea>
@@ -890,6 +894,8 @@
                                 <dt>tere-kite</dt><dd>Hyphens set the slot count for a known compound: two parts here mean two slots. <code>te-re-ki-te</code> gives the same compound four slots. Neither spelling requests separate samples for the hyphenated parts.</dd>
                                 <dt>s</dt><dd>A silent rest that still takes a slot.</dd>
                                 <dt>@0.5 na</dt><dd>A half-matra group. The next beat starts after half a matra, with no added rest.</dd>
+                                <dt><code>ge | =</code></dt><dd><code>=</code> continues the previous stroke without another attack. It occupies a slot but does not change the drum's natural ringing or damping. Use <code>s</code> for an untied rest.</dd>
+                                <dt><code>tere- | -kite</code></dt><dd>Split a recognized compound across a vibhag. Each hyphen-separated part takes one slot, and the remaining strokes play after the bar. You can split a recognized compound across multiple bars, as in <code>te- | -re-ki- | -te</code>. Use spaces between independent bols.</dd>
                             </dl>
                             </details><details><summary>Accents and recordings</summary>
                             <dl>
@@ -1173,16 +1179,27 @@ print(result)`
         const drafts = {score: DEFAULT_TEMPLATE, bols: "dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha dhin na na ta tin na na | dha dhin na na ta tin na na | dha tere-kite [ta ka] ta tere-kite [ta ka] | dha tere-kite [ta ka] ta tere-kite [ta ka] | dha s [ge ge] [na na] | ta s [ke ke ] [na na] | dha s [ge ge] [na na] | ta s [ke ke ] [na na] | tete ka ta ga thun ge ne | tete ka ta ga thun ge ne | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha dhin ti na ta tin ti dha | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha geopen++ na tin na ke dhin na | dha dhin na na ta tin na na | dha s s s dha dhin na na | ta tin na na dha s s s | dha dhin na na ta tin na na | dha"};
         let previousMode = "score";
         const thekaSelect=document.getElementById("thekaSelect");
-        for(const taal of Object.keys(STORED_THEKAS))thekaSelect.add(new Option(taal,taal));
+        let loadedTaal="";
+        const thekaSearch=document.getElementById("thekaSearch");
+        function filterThekas(){
+            const query=thekaSearch.value.toLowerCase().replace(/[^a-z0-9]/g,"");
+            const names=Object.keys(STORED_THEKAS).sort().filter(name=>name.toLowerCase().replace(/[^a-z0-9]/g,"").includes(query));
+            thekaSelect.replaceChildren(new Option(names.length?"Choose taal":"No matching taal",""));
+            for(const taal of names)thekaSelect.add(new Option(taal,taal));
+            if(names.includes(loadedTaal))thekaSelect.value=loadedTaal;
+        }
+        thekaSearch.oninput=filterThekas;
+        filterThekas();
         thekaSelect.onchange=()=>{
             if(!thekaSelect.value)return;
+            loadedTaal=thekaSelect.value;
             editor.value=STORED_THEKAS[thekaSelect.value];
             editor.dispatchEvent(new Event("input"));
             runAnalysis();
         };
         function scoreSource() {
             if (entryMode.value !== "bols") return editor.value;
-            return JSON.stringify({type:"Gat",name:"Bol sketch",taal:thekaSelect.value||"Ektaal",jati:"Infer",
+            return JSON.stringify({type:"Gat",name:"Bol sketch",taal:loadedTaal||"Ektaal",jati:"Infer",
                 speed:bolTempo.valueAsNumber,playingStyle:"Lucknow",display:"Bhatkande",
                 components:{content:editor.value.trim().replace(/^\|\s*|\s*\|$/g,"")}});
         }
@@ -1590,6 +1607,43 @@ print(result)`
             return phrases;
         }
 
+        function acrossBars(text) {
+            const fragments = new Map();
+            const covered = new Set();
+            const joined = text.replace(/\b[a-z]+(?:-[a-z]+)*(?:-\s*\|\s*(?:@0\.5\s+)?-[a-z]+(?:-[a-z]+)*)+\d*\+*/gi, (phrase, start) => {
+                const pieces = phrase.split(/-\s*\|\s*(?:@0\.5\s+)?-/);
+                const bol = baseBol(pieces.join(""));
+                const count = BOL_SYLLABLES[bol];
+                // Every recorded compound has one vowel per attack. Use the spelling
+                // for stroke boundaries, but explicit hyphens for rhythmic slots.
+                const widths = pieces.map(p => (p.match(/[aeiou]/gi) || []).length);
+                const compound = count > 1 && widths.every(Boolean) && widths.reduce((a,b)=>a+b) === count;
+                let offset = 0;
+                let index = 0;
+                return phrase.replace(/[a-z]+(?:-[a-z]+)*\d*\+*/gi, (piece, pos) => {
+                    const i = index++;
+                    const units = [piece];
+                    if (compound) covered.add(start + pos);
+                    const ids = units.map((unit, j) => {
+                        const id = "\uE000" + fragments.size;
+                        const normalized = bol;
+                        fragments.set(id, {
+                            rawText:(i && !j ? "-" : "") + unit + (i < pieces.length-1 && j === units.length-1 ? "-" : ""),
+                            normalized,
+                            naturalSyllables:compound ? widths[i] : BOL_SYLLABLES[normalized] || 1,
+                            slotSyllables:unit.split("-").length,
+                            strokeOffset:compound ? offset : undefined,
+                            expression:compound ? phrase : unit
+                        });
+                        return id;
+                    });
+                    offset += widths[i];
+                    return ids.join(" ");
+                }).replace(/-(\s*\|\s*(?:@0\.5\s+)?)-/g, "$1");
+            });
+            return {joined, fragments, covered};
+        }
+
         function buildPlaybackPlan(source) {
             const parsed = JSON.parse(source);
             if (!parsed.components || typeof parsed.components !== "object") {
@@ -1608,10 +1662,15 @@ print(result)`
 
             let compositionBeat=1;
             for (const {text,frame} of phraseSections) {
-                const beats = text.split("|");
+                const {joined, fragments} = acrossBars(text);
+                const beats = joined.split("|");
                 for (const beatText of beats) {
                     const partial = beatText.match(/^\s*@0\.5\s+/);
                     const phrases = parseBeatPhrases(partial ? beatText.slice(partial[0].length) : beatText);
+                    for(const phrase of phrases){
+                        const split=fragments.get(phrase.rawText);
+                        if(split)Object.assign(phrase,split);
+                    }
                     const beatSpeed = resolveRangedValue(parsed.speed, frame&&compositionBeat>1?compositionBeat-1:compositionBeat, getSpeedBpm, 60);
                     const jatiCount = frame || partial || String(parsed.jati).trim().toLowerCase() === "infer"
                         ? phrases.reduce((sum, phrase) => sum + phrase.slotSyllables, 0) || 4
@@ -1627,8 +1686,10 @@ print(result)`
                             tokenIndex: tokenCounter,
                             rawText: phrase.rawText,
                             normalized: phrase.normalized,
-                            fileName: BOL_AUDIO_MAP[phrase.normalized] || null,
+                            fileName: phrase.expression && phrase.strokeOffset == null ? null : BOL_AUDIO_MAP[phrase.normalized] || null,
                             naturalSyllables: phrase.naturalSyllables,
+                            strokeOffset:phrase.strokeOffset,
+                            expression:phrase.expression,
                             slotSyllables: phrase.slotSyllables,
                             startSec: cursorSeconds,
                             durationSec: slotDuration,
@@ -1898,6 +1959,7 @@ print(result)`
         }
 
         async function buildPlaybackPlanFromPyBackend(source) {
+            if(/-\s*\|\s*-/.test(source))return buildPlaybackPlan(source);
             const score=JSON.parse(source);
             if(score.thekaBefore || score.thekaAfter)return buildPlaybackPlan(source);
             if (!pyBackendReady || !pyodideInstance) {
@@ -2044,7 +2106,8 @@ print(result)`
                 const total = bols.reduce((sum, b) => sum + b.slotSyllables, 0);
                 const signs = [];
                 let group = bols.map(b => {
-                    const label = b.rawText.replaceAll("-", "");
+                    // Cross-bar hyphens carry both the continuation and slot count.
+                    const label = b.expression ? b.rawText : b.rawText.replaceAll("-", "");
                     const v = b.slotSyllables / total;
                     if (pal) {
                         const sign = ({1:"─", 0.5:"○", 0.25:"⌣", 0.125:"⌣⌣"})[v] ?? `(${Number(v.toPrecision(6))} matra)`;
@@ -2053,7 +2116,7 @@ print(result)`
                         signs.push(center(sign));
                         return center(label);
                     }
-                    return label + (b.slotSyllables === b.naturalSyllables ? "" : `(${Number(b.slotSyllables.toPrecision(6))})`);
+                    return label + (b.expression || b.slotSyllables === b.naturalSyllables ? "" : `(${Number(b.slotSyllables.toPrecision(6))})`);
                 }).join(" ");
                 if (!pal && bols.length > 1) group = "(" + group + ")";
                 const prefix = `${String(number).padStart(4)} ${mark.padStart(2)}  `;
@@ -2177,11 +2240,13 @@ print(result)`
                     buffer,
                     file,
                     bol: explicit || item.normalized,
-                    variant: typeof override === "number" ? override : Number(item.rawText.match(/(\d)\+*$/)?.[1] || 0),
-                    accent: (item.rawText.match(/\++$/)?.[0] || "").length,
+                    variant: typeof override === "number" ? override : Number((item.expression || item.rawText).match(/(\d)\+*$/)?.[1] || 0),
+                    accent: ((item.expression || item.rawText).match(/\++$/)?.[0] || "").length,
                     start,
                     duration,
-                    tokenIndex: item.tokenIndex
+                    tokenIndex: item.tokenIndex,
+                    strokeOffset:explicit ? undefined : item.strokeOffset,
+                    strokeCount:item.naturalSyllables
                 });
                 scheduledEnd = Math.max(scheduledEnd, start + duration);
             }
@@ -2543,13 +2608,14 @@ print(result)`
                     });
                 }
 
+                const {covered} = acrossBars(field.text);
                 const wordRegex = /[A-Za-z]+(?:-[A-Za-z]+)*\d*\+*/g;
                 let match;
                 while ((match = wordRegex.exec(field.text)) !== null) {
                     const token = match[0];
                     const normalized = baseBol(token);
 
-                    if (normalized === "infer") continue;
+                    if (normalized === "infer" || covered.has(match.index)) continue;
                     if (KNOWN_BOL_SET.has(normalized)) continue;
 
                     const suggestion = findBestSuggestion(normalized);
@@ -2578,6 +2644,7 @@ print(result)`
         }
 
         function baseBol(raw) {
+            if (raw === "=") return "s";
             const bol=raw.toLowerCase().replaceAll("-", "").replace(/\++$/, "").replace(/^(dha|dhin)[1-5]$|^(tin)2$/, (_,a,b)=>a||b);
             return ({ghe:"ge",kra:"kre",dhi:"di"})[bol] ?? bol;
         }
