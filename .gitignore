@@ -19,3 +19,7 @@ htmlcov/
 
 # Audit artifacts
 recordings/_audit/
+/.transcription-deps/
+/transcription-comparison.txt
+.specstory/
+.vscode/

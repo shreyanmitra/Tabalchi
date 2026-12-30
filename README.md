@@ -1,7 +1,43 @@
 # Tabalchi <img src="https://github.com/user-attachments/assets/0d47f705-74d9-43e4-91b0-a6c8806965ba" width=100/>
 
+## MIDI and SoundFonts
+
+Run the browser workspace from a source checkout with `python -m http.server 8000`, then open [Tabalchi Studio](http://127.0.0.1:8000/index.html). Use the checkout or source distribution for browser assets; the Python wheel is for the Python API. The theka before/after settings are browser-workspace options; the standalone Python parser does not insert those cycles.
+
+From the repository root, run the developer playback audit with `python -m tools.playback_audit` in an environment with Tabalchi's dependencies installed.
+
+In the web composition editor, set `"thekaBefore": 1` and `"thekaAfter": 2` to play one cycle of the selected taal's stored theka before the composition and two after it. The same counts are available in Composition fields. Each accepts 0–32; absent or zero means no added cycles. The intro uses the opening tempo and the outro the closing tempo. The composition's own tempo and jati ranges are not shifted.
+
+Tabalchi exports standard MIDI files. To hear the intended tabla sounds, load the matching `.sf2` SoundFont in a compatible sampler in your DAW. This works in GarageBand on Mac and in other DAWs with built-in or plug-in SoundFont support. MIDI does not contain the recordings.
+
+### GarageBand (Mac)
+
+1. In the web workspace's **MIDI** section, select **Tabalchi Studio** or **Pete Hi + Lo**, download its SoundFont, and export your score as MIDI.
+2. Import the MIDI into GarageBand. On its software instrument track, enable Audio Units if needed and load **Apple AUSampler**. Use the instrument's preset menu to open the exported `.sf2` SoundFont (bank 0, program 0). Keep the sampler on the MIDI track when editing notes.
+3. If you only need the exact rendered Tabalchi mix, use **Export audio** instead.
+
+The Studio SoundFont contains 29 samples mapped to MIDI notes 36–64, including Kat and four resonant takes. MIDI export uses the same take selection as Studio playback. Recorded compound bols play as one sample, and the kit does not reproduce Tabalchi's dynamic damping. The separate **Pete Hi + Lo** SoundFont includes all 29 Studio fallback samples on notes 64–92; export reports strokes it cannot map. Rebuild both kits from the repo root with `node tools/build-studio-kit.cjs` (requires FFmpeg). See [Apple's AUSampler instrument-loading notes](https://developer.apple.com/library/archive/technotes/tn2283/).
+
+Battery is not required or bundled. Tabalchi keeps the derived playback settings, not the original preset files. To regenerate those settings from local copies, run `./tools/build-battery-settings.ps1 -PresetDirectory <local-kit-folder>`, then rebuild the SoundFonts.
+
+Pete playback and the Pete SoundFont use the first matching Battery cell per WAV. Pan is carried over; envelope times are approximate, not a Battery emulation. The browser applies mute groups separately for Hi and Lo. MIDI exports encode scheduled damping as editable note lengths; moving a stroke does not recalculate neighboring note ends. Sampler release, recorded compound strokes, and context-dependent gain curves can still sound different from the WAV render.
+
+## Acknowledgements
+
+Thank you to **Pete Lockett** for permission to use his Hi and Lo tabla samples in Tabalchi's playback and SoundFont kit.
+
 
 A parser for Indian classical music, specifically tabla, that **does not** require any knowledge of MIDI, music sampling, or battery kits.
+
+### Per-stroke expression
+
+In a phrase such as `dha dha4++ dhin3 tin2+`, digits select an articulation and
+trailing plus signs add emphasis (+1 dB each, up to +6 dB). Timing is unchanged.
+For both `dha` and `dhin`, suffixes 1 through 5 select soft open high, soft
+open, staccato, upward bend, and high vhoop bass respectively. `tin2` selects
+the alternate tin. Use the Pete Lockett kit for these sample variants in the
+browser; the Studio kit retains its base samples. Accents work in either kit.
+In inferred khali, bass variants are dropped and accents retained.
 
 <blockquote>
 Note that this is a brand-new library that is not necessarily stable. Feel free to provide feedback to the author
