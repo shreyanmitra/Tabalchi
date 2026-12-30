@@ -1,10 +1,10 @@
 # Tabalchi <img src="https://github.com/user-attachments/assets/0d47f705-74d9-43e4-91b0-a6c8806965ba" width=100/>
 
+[Open Tabalchi Studio](https://shreyanmitra.github.io/Tabalchi/) to compose, play, and export tabla scores in your browser.
+
 ## MIDI and SoundFonts
 
-Run the browser workspace from a source checkout with `python -m http.server 8000`, then open [Tabalchi Studio](http://127.0.0.1:8000/index.html). Use the checkout or source distribution for browser assets; the Python wheel is for the Python API. The theka before/after settings are browser-workspace options; the standalone Python parser does not insert those cycles.
-
-From the repository root, run the developer playback audit with `python -m tools.playback_audit` in an environment with Tabalchi's dependencies installed.
+Theka before/after settings are browser-only; the standalone Python parser does not insert those cycles.
 
 In the web composition editor, set `"thekaBefore": 1` and `"thekaAfter": 2` to play one cycle of the selected taal's stored theka before the composition and two after it. The same counts are available in Composition fields. Each accepts 0–32; absent or zero means no added cycles. The intro uses the opening tempo and the outro the closing tempo. The composition's own tempo and jati ranges are not shifted.
 
@@ -254,7 +254,7 @@ The standard parser uses a set of predefined configurations available through th
 
 This symbol specification is given by ``BolParser``'s ``getSymbols()``, which should be overridden to return appropriate markdown text if your parser uses different/additional symbols.
 
-We now give brief descriptions of the main classes you may find yourself using in addition to BolParser. See the [docs](https://shreyanmitra.github.io/Tabalchi/) for more detailed descriptions.
+Here are the main Python classes available alongside `BolParser`.
 
 1. **BeatRange**: Represents an interval of beats with methods for checking sequences and subsequences.
 2. **CompositionType**: Defines a composition type with a schema, validity check, and registration for future use.
@@ -276,3 +276,7 @@ We now give brief descriptions of the main classes you may find yourself using i
 
 ## About the Author
 Shreyan has been learning the tabla for 12+ years at the [Akhil Bharatiya Gandharva Mahavidyalaya Mandal](https://en.wikipedia.org/wiki/Akhil_Bharatiya_Gandharva_Mahavidyalaya_Mandal). He is currently pursuing a Visharad (equivalent to a Bachelor's) certification.
+
+## Contributors
+
+From a source checkout, run `python -m http.server 8000` and open the [local workspace](http://127.0.0.1:8000/). To audit playback with the Python dependencies installed, run `python -m tools.playback_audit` from the repo root.

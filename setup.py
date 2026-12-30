@@ -50,7 +50,7 @@ setup(
     packages=["Tabalchi"],
     project_urls={
         "Homepage": "https://github.com/shreyanmitra/Tabalchi",
-        "Documentation": "https://shreyanmitra.github.io/Tabalchi/",
+        "Web Workspace": "https://shreyanmitra.github.io/Tabalchi/",
         "Source": "https://github.com/shreyanmitra/Tabalchi",
         "Issues": "https://github.com/shreyanmitra/Tabalchi/issues",
     },
