@@ -18,10 +18,6 @@
     function updateProfile(){
         const mode=profile.value;
         download.textContent=instrumentFiles[mode][1];
-        document.getElementById("midiDescription").textContent={
-            studio:"Load the Studio SoundFont in your sampler to hear the Tabalchi Studio recordings.",
-            pete:"Load the Pete Hi + Lo SoundFont for Pete’s recordings and Studio fallback strokes."
-        }[mode];
     }
     profile.addEventListener("change",updateProfile);
     updateProfile();

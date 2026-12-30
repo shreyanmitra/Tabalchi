@@ -1,4 +1,4 @@
-// Generated from Pete Lockett's local presets by tools/build-battery-settings.ps1.
+// Playback parameters derived from Pete Lockett's original Hi and Lo presets.
 const BATTERY_PRESETS = {
   "hi": [
     {

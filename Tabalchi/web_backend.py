@@ -341,17 +341,18 @@ def build_playback_plan(source_json_payload: Any) -> dict[str, Any]:
     for section in phrase_sections:
         for beat_text in section.split("|"):
             beat_number = sum(1 for item in timeline if item.get("kind") == "divider") + 1
-            phrases = parse_beat_phrases(beat_text)
+            partial = re.match(r"^\s*@0\.5\s+", beat_text)
+            phrases = parse_beat_phrases(beat_text[partial.end():] if partial else beat_text)
             beat_speed = _resolve_ranged_value(parsed.get("speed"), beat_number, _normalize_speed, 60)
             jati_count = (
                 sum(item["slotSyllables"] for item in phrases)
-                if str(parsed.get("jati")).strip().lower() == "infer"
+                if partial or str(parsed.get("jati")).strip().lower() == "infer"
                 else _resolve_ranged_value(parsed.get("jati"), beat_number, _normalize_jati_count, 4)
             )
             if not isinstance(jati_count, (int, float)) or jati_count <= 0:
                 jati_count = 4
 
-            syllable_duration = 60.0 / (float(beat_speed) * float(jati_count))
+            syllable_duration = (0.5 if partial else 1.0) * 60.0 / (float(beat_speed) * float(jati_count))
             tempo_rates.append((float(beat_speed) * float(jati_count)) / 240.0)
 
             for phrase in phrases:

@@ -853,7 +853,6 @@
                             <button id="btnExportMidi" class="primary" type="button">Export score as MIDI</button>
                             <button id="samplerDownload" type="button">Download Studio SoundFont</button>
                         </div>
-                        <output id="midiDescription"></output>
                         <output id="midiStatus" role="status"></output>
                     </div>
                 </details>
@@ -890,6 +889,7 @@
                                 <dt>[ta ka] na</dt><dd>Square brackets divide each enclosed bol's usual slot count by the number of bols in the group. Here <code>ta</code> and <code>ka</code> take half a slot each; <code>na</code> takes one.</dd>
                                 <dt>tere-kite</dt><dd>Hyphens set the slot count for a known compound: two parts here mean two slots. <code>te-re-ki-te</code> gives the same compound four slots. Neither spelling requests separate samples for the hyphenated parts.</dd>
                                 <dt>s</dt><dd>A silent rest that still takes a slot.</dd>
+                                <dt>@0.5 na</dt><dd>A half-matra group. The next beat starts after half a matra, with no added rest.</dd>
                             </dl>
                             </details><details><summary>Accents and recordings</summary>
                             <dl>
@@ -910,6 +910,7 @@
                             <dt>Hi and Lo kit stroke names</dt><dd id="kitNames"></dd>
                         </dl>
                     </details>
+                    <div class="cheatsheet"><a href="https://github.com/shreyanmitra/Tabalchi/tree/main/docs">Documentation</a></div>
                     <details class="reference-row"><summary>Python Snippets</summary>
                     <div class="api-snippets">
                         <div class="snippet-tabs">
@@ -946,6 +947,8 @@
                         </article>
                     </div>
                     </details>
+4:    ["Carnatic Rupaak",[6,[1,3],[]]],
+9:    ["Rupaak",[7,[4,6],[1]]],
                 </section>
             </aside>
         </section>
@@ -1610,13 +1613,14 @@ print(result)`
             for (const {text,frame} of phraseSections) {
                 const beats = text.split("|");
                 for (const beatText of beats) {
-                    const phrases = parseBeatPhrases(beatText);
+                    const partial = beatText.match(/^\s*@0\.5\s+/);
+                    const phrases = parseBeatPhrases(partial ? beatText.slice(partial[0].length) : beatText);
                     const beatSpeed = resolveRangedValue(parsed.speed, frame&&compositionBeat>1?compositionBeat-1:compositionBeat, getSpeedBpm, 60);
-                    const jatiCount = frame || String(parsed.jati).trim().toLowerCase() === "infer"
+                    const jatiCount = frame || partial || String(parsed.jati).trim().toLowerCase() === "infer"
                         ? phrases.reduce((sum, phrase) => sum + phrase.slotSyllables, 0) || 4
                         : resolveRangedValue(parsed.jati, compositionBeat, getJatiSyllableCount, 4);
                     if(!frame)compositionBeat++;
-                    const syllableDuration = 60 / (beatSpeed * jatiCount);
+                    const syllableDuration = (partial ? 0.5 : 1) * 60 / (beatSpeed * jatiCount);
                     tempoRates.push((beatSpeed * jatiCount) / 240);
 
                     for (const phrase of phrases) {

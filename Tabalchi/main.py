@@ -1053,6 +1053,7 @@ class BolParser():
     {'beats':7, 'name':'Tevra', 'taali':[1,4,6], 'khali':[], 'theka':"dha|dhin|ta|tete|ka ta|ga di|ge ne"},
     {'beats':7, 'name':'Antarkrida', 'taali':[1,3,5], 'khali':[]},
     {'beats':7, 'name':'Rupaak', 'taali':[4,6], 'khali':[1], 'theka':"tin|tin|na|dhin|na|dhin|na na"},
+    {'beats':7.5, 'name':'Neel', 'taali':[4,6], 'khali':[1]},
     {'beats':8, 'name':'Keherwa', 'taali':[1], 'khali':[5], 'theka':"dha|ge|na|tin|na|ke|dhin|na"},
     {'beats':8, 'name':'Kawwali', 'taali':[1,5], 'khali':[]},
     {'beats':8, 'name':'Jat1', 'taali':[1,3,7], 'khali':[5]},

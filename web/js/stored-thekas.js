@@ -4,6 +4,7 @@ const STORED_THEKAS = {
   "Pashto": "tin|S|terekite|dhin|S|dha|ge",
   "Tevra": "dha|dhin|ta|tete|ka ta|ga di|ge ne",
   "Rupaak": "tin|tin|na|dhin|na|dhin|na na",
+  "Neel": "tin | tin | na | dhin | na | [dhin na] | [dhin dhin] | @0.5 na",
   "Keherwa": "dha|ge|na|tin|na|ke|dhin|na",
   "Dhumali": "dhin|dhin|dha|tin|terekite|dhin|dha ge|terekite",
   "Basant": "dha|dhin|ta|dhet|ta|tete|ka ta|ga di|ge ne",
