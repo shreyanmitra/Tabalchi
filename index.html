@@ -876,6 +876,22 @@
             .document-layout .hero:has([aria-expanded=false]) {padding:4px}
             .document-layout .hero:has([aria-expanded=true]) {box-shadow:0 8px 30px #0004}
         }
+        #startTour {display:none}
+        .document-layout #startTour {display:block}
+        #studioTour {position:fixed;inset:0;margin:0;padding:0;border:0;width:100%;height:100%;
+            max-width:none;max-height:none;background:transparent;color:var(--ink);overflow:hidden}
+        #studioTour::backdrop {background:transparent}
+        #tourFocus {position:absolute;border:2px solid var(--accent);border-radius:7px;
+            box-shadow:0 0 0 200vmax rgb(0 0 0 / 62%);pointer-events:none}
+        #tourCard {position:absolute;width:min(360px,calc(100% - 24px));padding:18px;
+            background:var(--surface);border:1px solid var(--line);border-radius:8px;
+            box-shadow:0 8px 32px #0005;max-height:calc(100% - 24px);overflow:auto}
+        #tourCard h2 {font-size:1.15rem;margin:10px 0 6px}
+        #tourCard p {margin:0 0 16px;line-height:1.5;font-size:.95rem}
+        #tourCard small {color:var(--accent);font-weight:600}
+        #tourCard .controls {display:flex;gap:6px;flex-wrap:wrap}
+        #tourSkip {margin-right:auto;border-color:transparent;background:transparent}
+        body:has(#studioTour[open]) {overflow:hidden}
     </style>
 </head>
 <body>
@@ -895,6 +911,7 @@
                 <a href="#midi">MIDI</a>
                 <a href="#converterHeading">Transcription</a>
                 <a href="#reference">Reference</a>
+                <button id="startTour" type="button">Take a tour</button>
                 <button id="documentView" type="button">Debug view</button>
             </nav>
         </header>
@@ -926,7 +943,14 @@
                     <div class="controls editor-inputs"><label>Input <select id="entryMode"><option value="score">Composition JSON</option><option value="fields">Composition fields</option><option value="bols">Bols</option></select></label>
                         <label id="bolTempoLabel" hidden>BPM <input id="bolTempo" type="number" list="tempoChoices" value="60" min="1" max="400" style="width:6em;padding:.5rem"></label>
                         <label id="thekaLabel">Load theka <input id="thekaSearch" type="search" aria-label="Search thekas" placeholder="Filter by name" style="width:9em;border:1px solid var(--line);border-radius:4px;padding:.5rem"> <select id="thekaSelect" aria-label="Load theka"><option value="">Choose taal</option></select></label>
-                        <datalist id="tempoChoices"><option value="48"><option value="60"><option value="64"><option value="72"><option value="90"><option value="108"><option value="120"><option value="144"></datalist>
+                        <datalist id="tempoChoices">
+                            <option value="48"><option value="60"><option value="64"><option value="72">
+                            <option value="90"><option value="108"><option value="120"><option value="144">
+                            <option value="160"><option value="180"><option value="192"><option value="200">
+                            <option value="216"><option value="240"><option value="260"><option value="280">
+                            <option value="300"><option value="320"><option value="340"><option value="360">
+                            <option value="380"><option value="400">
+                        </datalist>
                     </div>
                     <div id="documentBar"></div>
                     <div class="score-panes"><div class="score-source">
@@ -3060,10 +3084,26 @@ print(result)`
         entryMode.value="bols";
         entryMode.dispatchEvent(new Event("change"));
     </script>
+    <dialog id="studioTour" aria-labelledby="tourTitle" aria-describedby="tourText">
+        <div id="tourFocus"></div>
+        <section id="tourCard">
+            <div aria-live="polite" aria-atomic="true">
+                <small id="tourProgress"></small>
+                <h2 id="tourTitle"></h2>
+                <p id="tourText"></p>
+            </div>
+            <div class="controls">
+                <button id="tourSkip" type="button">Skip tour</button>
+                <button id="tourBack" type="button">Back</button>
+                <button id="tourNext" type="button" class="primary" autofocus>Next</button>
+            </div>
+        </section>
+    </dialog>
     <script src="web/js/bol-converter.js"></script>
     <script src="web/js/score-editor.js"></script>
     <script src="web/js/document-view.js"></script>
     <script src="web/js/score-sampler.js"></script>
     <script src="web/js/midi-ui.js"></script>
+    <script src="web/js/studio-tour.js"></script>
 </body>
 </html>
