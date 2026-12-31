@@ -8,6 +8,10 @@ on:
     paths:
       - index.html
       - Tabalchi/web_backend.py
+      - Tabalchi/notation.py
+      - web/js/**
+      - sampler/**
+      - docs/lucide-license.md
       - recordings/**
       - .github/workflows/pages.yml
   workflow_dispatch:
@@ -36,7 +40,11 @@ jobs:
           mkdir -p _site
           cp index.html _site/index.html
           mkdir -p _site/Tabalchi
-          cp Tabalchi/web_backend.py _site/Tabalchi/web_backend.py
+          cp Tabalchi/web_backend.py Tabalchi/notation.py _site/Tabalchi/
+          mkdir -p _site/web _site/docs
+          cp -R web/js _site/web/
+          cp -R sampler _site/
+          cp docs/lucide-license.md _site/docs/
           cp -R recordings _site/recordings
           touch _site/.nojekyll
 

@@ -1,10 +1,10 @@
 include README.md
-recursive-include docs *.md
 include LICENSE
 include template.tabla
-include index.html
-recursive-include web/js *.js
-recursive-include sampler *.sf2
+include recordings/*.m4a recordings/*-resonant.wav
 recursive-include recordings/hilo *.wav
-recursive-include recordings *-resonant.wav
-recursive-include recordings *.m4a
+exclude index.html
+prune web
+prune sampler
+prune docs
+prune recordings/_audit

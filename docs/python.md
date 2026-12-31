@@ -56,6 +56,10 @@ To play a given .tabla file, install the package with:
 pip install Tabalchi
 ```
 
+The package includes the template and recordings. No GitHub download is needed
+for playback. A matching file in your working directory's `recordings/` folder
+overrides the bundled take. Install FFmpeg and ffprobe for tempo and articulation changes.
+
 Optional extras:
 
 ```bash
@@ -87,10 +91,10 @@ Use these exact scripts when integrating Tabalchi into Python applications.
 ### 1) Parse once, then play and export notation
 
 ```python
-from Tabalchi import BolParser, Bhatkande, Paluskar
+from Tabalchi import BolParser, Bhatkande, Paluskar, TEMPLATE_PATH
 
 # Replace with your .tabla path
-tabla_path = "template.tabla"
+tabla_path = TEMPLATE_PATH
 
 parser = BolParser()
 bol = parser.parse(tabla_path)
@@ -109,10 +113,9 @@ print("Done: played and exported notation files.")
 
 ```python
 import json
-from pathlib import Path
-from Tabalchi.main import BolParser
+from Tabalchi.main import BolParser, TEMPLATE_PATH
 
-tabla_path = Path("template.tabla")
+tabla_path = TEMPLATE_PATH
 data = json.loads(tabla_path.read_text(encoding="utf-8"))
 
 main_theme = data["components"]["mainTheme"]

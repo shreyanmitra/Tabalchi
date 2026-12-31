@@ -1158,10 +1158,10 @@
 }`;
 
         const PYTHON_SNIPPETS = {
-            parsePlay: `from Tabalchi import BolParser, Bhatkande, Paluskar
+            parsePlay: `from Tabalchi import BolParser, Bhatkande, Paluskar, TEMPLATE_PATH
 
 # Replace with your .tabla path
-tabla_path = "template.tabla"
+tabla_path = TEMPLATE_PATH
 
 parser = BolParser()
 bol = parser.parse(tabla_path)
@@ -1175,10 +1175,9 @@ bol.write("output_paluskar.txt", Paluskar)
 
 print("Done: played and exported notation files.")`,
             khaliPreview: `import json
-from pathlib import Path
-from Tabalchi.main import BolParser
+from Tabalchi.main import BolParser, TEMPLATE_PATH
 
-tabla_path = Path("template.tabla")
+tabla_path = TEMPLATE_PATH
 data = json.loads(tabla_path.read_text(encoding="utf-8"))
 
 main_theme = data["components"]["mainTheme"]

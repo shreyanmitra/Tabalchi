@@ -21,8 +21,19 @@ import random #For generating random speed if only speed class is provided
 import re
 from collections import OrderedDict #For representing an ordered mapping of phrases to actual number of syllables taken for each phrase
 import urllib.request as urlrequest
-import urllib.error as urlerror
-import fsspec #For downloading recordings folder from Github
+
+_PACKAGE = Path(__file__).resolve().parent
+_ASSETS = _PACKAGE if (_PACKAGE / "recordings").is_dir() else _PACKAGE.parent
+TEMPLATE_PATH = _ASSETS / "template.tabla"
+
+
+def _recording_path(name):
+    path = Path(name)
+    if path.is_absolute():
+        return path
+    if path.parts[0] != "recordings":
+        path = Path("recordings") / path
+    return path.resolve() if path.is_file() else _ASSETS / path
 
 try:
     acoustid = importlib.import_module("acoustid") #For fingerprinting audio files
@@ -315,16 +326,17 @@ class Beat():
         for index in range(len(self.soundFiles)):
             if canUsePydubBackend:
                 s = AudioSegment.from_file(self.soundFiles[index])
+                if self.phrases[index][0].ids[0] == "dhere" and Path(self.soundFiles[index]).name == "Dheredhere.m4a":
+                    s = s[:657]  # Stop before the third attack at 660 ms.
                 suffix = self.expressions[index]
                 variant = suffix.rstrip("+")
                 if variant:
                     bol = self.phrases[index][0].ids[0].lower()
-                    root = Path(self.soundFiles[index]).parent / "hilo"
                     treble = "tin" if bol == "tin" else "na" if bol == "dha" else "tin 2"
-                    s = AudioSegment.from_file(root / "tabla comp mus hi samples" / (treble + ".wav"))
+                    s = AudioSegment.from_file(_recording_path(f"hilo/tabla comp mus hi samples/{treble}.wav"))
                     if bol != "tin":
                         bass = ["ge soft open hi","ge soft open","ge stacatto","gu bend up","Hi Vhoop"][int(variant)-1]
-                        low = AudioSegment.from_file(root / "tabla comp mus lo samples" / (bass + ".wav"))
+                        low = AudioSegment.from_file(_recording_path(f"hilo/tabla comp mus lo samples/{bass}.wav"))
                         s = AudioSegment.silent(duration=max(len(s),len(low)), frame_rate=s.frame_rate).overlay(s-3).overlay(low-3)
                 s += min(6, suffix.count("+"))
                 if self.multipliers[index] > 1:
@@ -390,6 +402,7 @@ class Fetcher:
         A method to add an audio file recording to the recordings folder.
             file(str): Path to MIDI file
         '''
+        Path("recordings").mkdir(exist_ok=True)
         os.rename(file, "recordings/" + os.path.basename(file))
 
 class Sound():
@@ -406,12 +419,7 @@ class Sound():
     '''
     def __init__(self, id, recording):
         self.id = id #Store the identifier
-        if os.path.isabs(recording):
-            self.recording = recording
-        elif recording.startswith("recordings/") or recording.startswith("recordings\\"):
-            self.recording = recording
-        else:
-            self.recording = os.path.join("recordings", recording)
+        self.recording = str(_recording_path(recording))
         Sound.sounds.update({id: self}) #We have created a new sound!
 
     def play(self):
@@ -437,6 +445,7 @@ class Sound():
         for i in range(1, len(sounds)):
             mergedSound = mergedSound.overlay(AudioSegment.from_file(sounds[i].recording), position = 0)
             fileName += "+" + sounds[i].id
+        Path("recordings").mkdir(exist_ok=True)
         fileName = "recordings/" + fileName + ".m4a"
         mergedSound.export(fileName, format = "ipod")
         return fileName
@@ -459,6 +468,7 @@ class Sound():
         for i in range(1, len(sounds)):
             mergedSound = mergedSound + AudioSegment.from_file(sounds[i].recording)
             fileName += sounds[i].id
+        Path("recordings").mkdir(exist_ok=True)
         fileName = "recordings/" + fileName + ".m4a"
         mergedSound.export(fileName, format = "ipod")
         return fileName
@@ -917,20 +927,10 @@ class BolParser():
     </table>
     '''
 
-    #Download recordings folder only if local recordings are unavailable
-    destination = Path.cwd() / "recordings"
-    destination.mkdir(exist_ok=True, parents=True)
-    if not any(destination.iterdir()):
-        try:
-            fs = fsspec.filesystem("github", org="shreyanmitra", repo="Tabalchi")
-            fs.get(fs.ls("recordings/"), destination.as_posix(), recursive=True)
-        except Exception:
-            warnings.warn("Could not fetch recordings from GitHub. Ensure recordings/ exists locally.")
-
     #Register bhari-khali mappings, basic vocab, composite phrases, compositions, jatis, sequences, speeds, and taals
     vocabInitializer = [('ge', 1, 'baiyan', 'Use the index and middle fingers to strike the narrow part of the maidan above the shyahi', ['ga', 'ghet', 'gat'], Sound("ge", "Ge.m4a"), True),
     ('ke', 1, 'baiyan', 'With a flat palm, lift the front fingers and lay them down again on the maidan above the shyahi', ['ki', 'ka'], Sound("ke", "Ke.m4a"), True),
-    ('kat', 1, 'baiyan', 'With a flat palm, lift the entire hand  and lay it back down on the drum', None, Sound("kat", "Di.m4a"), True),
+    ('kat', 1, 'baiyan', 'With a flat palm, lift the entire hand  and lay it back down on the drum', None, Sound("kat", "Kat.m4a"), True),
     ('ghen', 1, 'baiyan', 'Use the index and middle fingers to strike the narrow part of the maidan above the shyahi, like in \'ge\'. Immediately lift the hand to allow reverb.', None, Sound("ghen", "Ghen.m4a"), True),
     ('na', 1, 'daiyan', "Use the index finger to strike the kinar while keeping the middle and ring fingers on the border between the shyahi and tha maidan", None, Sound("na", "Na.m4a"), True),
     ('ta', 1, 'daiyan', "Use the ring finger to vertically strike the border between the shyahi and tha maidan. Let your index finger bounce on the kinar to create a ringing effect", None, Sound("ta", "Ta.m4a"), True),
@@ -952,7 +952,7 @@ class BolParser():
     compositeInitializer = [('dha', ['ge', 'na'], None, Sound("dha", "Dha.m4a")),
     ('dhin', ['ge', 'tin'], ['gran'], Sound("dhin", "Dhin.m4a")),
     ('dhet', ['ge', 'tet'], ['dhe'], Sound("dhet", "Dhet.m4a")),
-    ('dhere', ['ge', 'tere'], None, Sound("dhere", "Dhere.m4a")),
+    ('dhere', ['ge', 'tere'], None, Sound("dhere", "Dhere.m4a" if Path("recordings/Dhere.m4a").is_file() else "Dheredhere.m4a")),
     ('dhete', ['ge', 'tete'], None, Sound("dhete", "Dhete.m4a")),
     ('kre', ['kat', 'te'], None, Sound("kre", "Kre.m4a")),
     ('kran', ['ke', 'ta'], None, Sound("kran", "Kran.m4a"))]
