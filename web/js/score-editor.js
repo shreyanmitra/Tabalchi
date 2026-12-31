@@ -170,7 +170,7 @@ function openScoreFields(score) {
                 group.className = "stroke-family";
                 choices.className = "stroke-choices";
                 const hiLo = tablaKit.value === "hilo";
-                const recording = (parts[name] || [name]).map(n=>hiloLayers(n).join(" + ")).join(" then ");
+                const recording = hiloDescription(name);
                 const label = document.createElement("strong");
                 label.style.flexBasis="100%";
                 label.textContent = name==="s" ? "Rest (silent)" : hiLo && recording ?

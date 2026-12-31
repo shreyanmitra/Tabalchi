@@ -1,0 +1,599 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1216 2120" font-family="Arial,sans-serif">
+<rect width="100%" height="100%" fill="#f6f7f4"/>
+<text x="32" y="38" font-size="26" fill="#18362e" text-anchor="start">Reusable SoundFonts    /    MIDI key map</text>
+<text x="32" y="69" font-size="18" fill="#18362e" text-anchor="start">Middle C = 60.  Compound keys play the whole recording or one numbered strike.  (ring) = resonant take.  Blank keys are unused.</text>
+<text x="32" y="110" font-size="22" fill="#18362e" text-anchor="start">Tabalchi Studio    /    recordings and individual strikes</text>
+<rect x="32" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="68" y="219" font-size="16" fill="#146652" text-anchor="middle">36</text>
+<text x="68" y="251" font-size="14" fill="#52645e" text-anchor="middle">C2</text>
+<rect x="104" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="140" y="219" font-size="16" fill="#146652" text-anchor="middle">38</text>
+<rect x="176" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="212" y="219" font-size="16" fill="#146652" text-anchor="middle">40</text>
+<rect x="248" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="284" y="219" font-size="16" fill="#146652" text-anchor="middle">41</text>
+<rect x="320" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="356" y="219" font-size="16" fill="#146652" text-anchor="middle">43</text>
+<rect x="392" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="428" y="219" font-size="16" fill="#146652" text-anchor="middle">45</text>
+<rect x="464" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="500" y="219" font-size="16" fill="#146652" text-anchor="middle">47</text>
+<rect x="536" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="572" y="219" font-size="16" fill="#146652" text-anchor="middle">48</text>
+<text x="572" y="251" font-size="14" fill="#52645e" text-anchor="middle">C3</text>
+<rect x="608" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="644" y="219" font-size="16" fill="#146652" text-anchor="middle">50</text>
+<rect x="680" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="716" y="219" font-size="16" fill="#146652" text-anchor="middle">52</text>
+<rect x="752" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="788" y="219" font-size="16" fill="#146652" text-anchor="middle">53</text>
+<rect x="824" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="860" y="219" font-size="16" fill="#146652" text-anchor="middle">55</text>
+<rect x="896" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="932" y="219" font-size="16" fill="#146652" text-anchor="middle">57</text>
+<rect x="968" y="126" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="1004" y="219" font-size="16" fill="#146652" text-anchor="middle">59</text>
+<rect x="80" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="104" y="179" font-size="16" fill="#fff" text-anchor="middle">37</text>
+<rect x="152" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="176" y="179" font-size="16" fill="#fff" text-anchor="middle">39</text>
+<rect x="296" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="320" y="179" font-size="16" fill="#fff" text-anchor="middle">42</text>
+<rect x="368" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="392" y="179" font-size="16" fill="#fff" text-anchor="middle">44</text>
+<rect x="440" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="464" y="179" font-size="16" fill="#fff" text-anchor="middle">46</text>
+<rect x="584" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="608" y="179" font-size="16" fill="#fff" text-anchor="middle">49</text>
+<rect x="656" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="680" y="179" font-size="16" fill="#fff" text-anchor="middle">51</text>
+<rect x="800" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="824" y="179" font-size="16" fill="#fff" text-anchor="middle">54</text>
+<rect x="872" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="896" y="179" font-size="16" fill="#fff" text-anchor="middle">56</text>
+<rect x="944" y="126" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="968" y="179" font-size="16" fill="#fff" text-anchor="middle">58</text>
+<text x="36" y="279" font-size="16" fill="#11745f" text-anchor="start">36</text>
+<text x="76" y="279" font-size="16" fill="#18362e" text-anchor="start">Dha</text>
+<text x="36" y="301" font-size="16" fill="#11745f" text-anchor="start">37</text>
+<text x="76" y="301" font-size="16" fill="#18362e" text-anchor="start">Dhin</text>
+<text x="36" y="323" font-size="16" fill="#11745f" text-anchor="start">38</text>
+<text x="76" y="323" font-size="16" fill="#18362e" text-anchor="start">Na</text>
+<text x="36" y="345" font-size="16" fill="#11745f" text-anchor="start">39</text>
+<text x="76" y="345" font-size="16" fill="#18362e" text-anchor="start">Ta</text>
+<text x="36" y="367" font-size="16" fill="#11745f" text-anchor="start">40</text>
+<text x="76" y="367" font-size="16" fill="#18362e" text-anchor="start">Tin</text>
+<text x="266" y="279" font-size="16" fill="#11745f" text-anchor="start">41</text>
+<text x="306" y="279" font-size="16" fill="#18362e" text-anchor="start">Ge</text>
+<text x="266" y="301" font-size="16" fill="#11745f" text-anchor="start">42</text>
+<text x="306" y="301" font-size="16" fill="#18362e" text-anchor="start">Ke</text>
+<text x="266" y="323" font-size="16" fill="#11745f" text-anchor="start">43</text>
+<text x="306" y="323" font-size="16" fill="#18362e" text-anchor="start">Te</text>
+<text x="266" y="345" font-size="16" fill="#11745f" text-anchor="start">44</text>
+<text x="306" y="345" font-size="16" fill="#18362e" text-anchor="start">Ne</text>
+<text x="266" y="367" font-size="16" fill="#11745f" text-anchor="start">45</text>
+<text x="306" y="367" font-size="16" fill="#18362e" text-anchor="start">Di</text>
+<text x="496" y="279" font-size="16" fill="#11745f" text-anchor="start">46</text>
+<text x="536" y="279" font-size="16" fill="#18362e" text-anchor="start">Thun</text>
+<text x="496" y="301" font-size="16" fill="#11745f" text-anchor="start">47</text>
+<text x="536" y="301" font-size="16" fill="#18362e" text-anchor="start">Ghen</text>
+<text x="496" y="323" font-size="16" fill="#11745f" text-anchor="start">48</text>
+<text x="536" y="323" font-size="16" fill="#18362e" text-anchor="start">Dhet</text>
+<text x="496" y="345" font-size="16" fill="#11745f" text-anchor="start">49</text>
+<text x="536" y="345" font-size="13" fill="#18362e" text-anchor="start">Dheredhere (whole recording)</text>
+<text x="496" y="367" font-size="16" fill="#11745f" text-anchor="start">50</text>
+<text x="536" y="367" font-size="13" fill="#18362e" text-anchor="start">Dhete (whole recording)</text>
+<text x="726" y="279" font-size="16" fill="#11745f" text-anchor="start">51</text>
+<text x="766" y="279" font-size="16" fill="#18362e" text-anchor="start">Kre</text>
+<text x="726" y="301" font-size="16" fill="#11745f" text-anchor="start">52</text>
+<text x="766" y="301" font-size="16" fill="#18362e" text-anchor="start">Kran</text>
+<text x="726" y="323" font-size="16" fill="#11745f" text-anchor="start">53</text>
+<text x="766" y="323" font-size="16" fill="#18362e" text-anchor="start">Tere (whole recording)</text>
+<text x="726" y="345" font-size="16" fill="#11745f" text-anchor="start">54</text>
+<text x="766" y="345" font-size="16" fill="#18362e" text-anchor="start">Tete (whole recording)</text>
+<text x="726" y="367" font-size="16" fill="#11745f" text-anchor="start">55</text>
+<text x="766" y="367" font-size="13" fill="#18362e" text-anchor="start">Terekite (whole recording)</text>
+<text x="956" y="279" font-size="16" fill="#11745f" text-anchor="start">56</text>
+<text x="996" y="279" font-size="13" fill="#18362e" text-anchor="start">Gadigene (whole recording)</text>
+<text x="956" y="301" font-size="16" fill="#11745f" text-anchor="start">57</text>
+<text x="996" y="301" font-size="13" fill="#18362e" text-anchor="start">Nagetete (whole recording)</text>
+<text x="956" y="323" font-size="16" fill="#11745f" text-anchor="start">58</text>
+<text x="996" y="323" font-size="13" fill="#18362e" text-anchor="start">Kitetaka (whole recording)</text>
+<text x="956" y="345" font-size="16" fill="#11745f" text-anchor="start">59</text>
+<text x="996" y="345" font-size="13" fill="#18362e" text-anchor="start">Teretere (whole recording)</text>
+<rect x="32" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="68" y="483" font-size="16" fill="#146652" text-anchor="middle">60</text>
+<text x="68" y="515" font-size="14" fill="#52645e" text-anchor="middle">C4</text>
+<rect x="104" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="140" y="483" font-size="16" fill="#146652" text-anchor="middle">62</text>
+<rect x="176" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="212" y="483" font-size="16" fill="#146652" text-anchor="middle">64</text>
+<rect x="248" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="284" y="483" font-size="16" fill="#146652" text-anchor="middle">65</text>
+<rect x="320" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="356" y="483" font-size="16" fill="#146652" text-anchor="middle">67</text>
+<rect x="392" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="428" y="483" font-size="16" fill="#146652" text-anchor="middle">69</text>
+<rect x="464" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="500" y="483" font-size="16" fill="#146652" text-anchor="middle">71</text>
+<rect x="536" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="572" y="483" font-size="16" fill="#146652" text-anchor="middle">72</text>
+<text x="572" y="515" font-size="14" fill="#52645e" text-anchor="middle">C5</text>
+<rect x="608" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="644" y="483" font-size="16" fill="#146652" text-anchor="middle">74</text>
+<rect x="680" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="716" y="483" font-size="16" fill="#146652" text-anchor="middle">76</text>
+<rect x="752" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="788" y="483" font-size="16" fill="#146652" text-anchor="middle">77</text>
+<rect x="824" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="860" y="483" font-size="16" fill="#146652" text-anchor="middle">79</text>
+<rect x="896" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="932" y="483" font-size="16" fill="#146652" text-anchor="middle">81</text>
+<rect x="968" y="390" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="1004" y="483" font-size="16" fill="#146652" text-anchor="middle">83</text>
+<rect x="80" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="104" y="443" font-size="16" fill="#fff" text-anchor="middle">61</text>
+<rect x="152" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="176" y="443" font-size="16" fill="#fff" text-anchor="middle">63</text>
+<rect x="296" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="320" y="443" font-size="16" fill="#fff" text-anchor="middle">66</text>
+<rect x="368" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="392" y="443" font-size="16" fill="#fff" text-anchor="middle">68</text>
+<rect x="440" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="464" y="443" font-size="16" fill="#fff" text-anchor="middle">70</text>
+<rect x="584" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="608" y="443" font-size="16" fill="#fff" text-anchor="middle">73</text>
+<rect x="656" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="680" y="443" font-size="16" fill="#fff" text-anchor="middle">75</text>
+<rect x="800" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="824" y="443" font-size="16" fill="#fff" text-anchor="middle">78</text>
+<rect x="872" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="896" y="443" font-size="16" fill="#fff" text-anchor="middle">80</text>
+<rect x="944" y="390" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="968" y="443" font-size="16" fill="#fff" text-anchor="middle">82</text>
+<text x="36" y="543" font-size="16" fill="#11745f" text-anchor="start">60</text>
+<text x="76" y="543" font-size="16" fill="#18362e" text-anchor="start">Kat</text>
+<text x="36" y="565" font-size="16" fill="#11745f" text-anchor="start">61</text>
+<text x="76" y="565" font-size="16" fill="#18362e" text-anchor="start">Dha (ring)</text>
+<text x="36" y="587" font-size="16" fill="#11745f" text-anchor="start">62</text>
+<text x="76" y="587" font-size="16" fill="#18362e" text-anchor="start">Dhin (ring)</text>
+<text x="36" y="609" font-size="16" fill="#11745f" text-anchor="start">63</text>
+<text x="76" y="609" font-size="16" fill="#18362e" text-anchor="start">Ge (ring)</text>
+<text x="36" y="631" font-size="16" fill="#11745f" text-anchor="start">64</text>
+<text x="76" y="631" font-size="16" fill="#18362e" text-anchor="start">Na (ring)</text>
+<text x="266" y="543" font-size="16" fill="#11745f" text-anchor="start">65</text>
+<text x="306" y="543" font-size="16" fill="#18362e" text-anchor="start">Tete (strike 1)</text>
+<text x="266" y="565" font-size="16" fill="#11745f" text-anchor="start">66</text>
+<text x="306" y="565" font-size="16" fill="#18362e" text-anchor="start">Tete (strike 2)</text>
+<text x="266" y="587" font-size="16" fill="#11745f" text-anchor="start">67</text>
+<text x="306" y="587" font-size="16" fill="#18362e" text-anchor="start">Tere (strike 1)</text>
+<text x="266" y="609" font-size="16" fill="#11745f" text-anchor="start">68</text>
+<text x="306" y="609" font-size="16" fill="#18362e" text-anchor="start">Tere (strike 2)</text>
+<text x="266" y="631" font-size="16" fill="#11745f" text-anchor="start">69</text>
+<text x="306" y="631" font-size="16" fill="#18362e" text-anchor="start">Dhete (strike 1)</text>
+<text x="496" y="543" font-size="16" fill="#11745f" text-anchor="start">70</text>
+<text x="536" y="543" font-size="16" fill="#18362e" text-anchor="start">Dhete (strike 2)</text>
+<text x="496" y="565" font-size="16" fill="#11745f" text-anchor="start">71</text>
+<text x="536" y="565" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 1)</text>
+<text x="496" y="587" font-size="16" fill="#11745f" text-anchor="start">72</text>
+<text x="536" y="587" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 2)</text>
+<text x="496" y="609" font-size="16" fill="#11745f" text-anchor="start">73</text>
+<text x="536" y="609" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 3)</text>
+<text x="496" y="631" font-size="16" fill="#11745f" text-anchor="start">74</text>
+<text x="536" y="631" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 4)</text>
+<text x="726" y="543" font-size="16" fill="#11745f" text-anchor="start">75</text>
+<text x="766" y="543" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 1)</text>
+<text x="726" y="565" font-size="16" fill="#11745f" text-anchor="start">76</text>
+<text x="766" y="565" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 2)</text>
+<text x="726" y="587" font-size="16" fill="#11745f" text-anchor="start">77</text>
+<text x="766" y="587" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 3)</text>
+<text x="726" y="609" font-size="16" fill="#11745f" text-anchor="start">78</text>
+<text x="766" y="609" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 4)</text>
+<text x="726" y="631" font-size="16" fill="#11745f" text-anchor="start">79</text>
+<text x="766" y="631" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 1)</text>
+<text x="956" y="543" font-size="16" fill="#11745f" text-anchor="start">80</text>
+<text x="996" y="543" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 2)</text>
+<text x="956" y="565" font-size="16" fill="#11745f" text-anchor="start">81</text>
+<text x="996" y="565" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 3)</text>
+<text x="956" y="587" font-size="16" fill="#11745f" text-anchor="start">82</text>
+<text x="996" y="587" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 4)</text>
+<text x="956" y="609" font-size="16" fill="#11745f" text-anchor="start">83</text>
+<text x="996" y="609" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 1)</text>
+<rect x="32" y="654" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="68" y="747" font-size="16" fill="#146652" text-anchor="middle">84</text>
+<text x="68" y="779" font-size="14" fill="#52645e" text-anchor="middle">C6</text>
+<rect x="104" y="654" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="140" y="747" font-size="16" fill="#146652" text-anchor="middle">86</text>
+<rect x="176" y="654" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="212" y="747" font-size="16" fill="#146652" text-anchor="middle">88</text>
+<rect x="248" y="654" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="284" y="747" font-size="16" fill="#146652" text-anchor="middle">89</text>
+<rect x="320" y="654" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="356" y="747" font-size="16" fill="#146652" text-anchor="middle">91</text>
+<rect x="392" y="654" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="428" y="747" font-size="16" fill="#146652" text-anchor="middle">93</text>
+<rect x="464" y="654" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<rect x="80" y="654" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="104" y="707" font-size="16" fill="#fff" text-anchor="middle">85</text>
+<rect x="152" y="654" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="176" y="707" font-size="16" fill="#fff" text-anchor="middle">87</text>
+<rect x="296" y="654" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="320" y="707" font-size="16" fill="#fff" text-anchor="middle">90</text>
+<rect x="368" y="654" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="392" y="707" font-size="16" fill="#fff" text-anchor="middle">92</text>
+<rect x="440" y="654" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="464" y="707" font-size="16" fill="#fff" text-anchor="middle">94</text>
+<text x="36" y="807" font-size="16" fill="#11745f" text-anchor="start">84</text>
+<text x="76" y="807" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 2)</text>
+<text x="36" y="829" font-size="16" fill="#11745f" text-anchor="start">85</text>
+<text x="76" y="829" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 3)</text>
+<text x="36" y="851" font-size="16" fill="#11745f" text-anchor="start">86</text>
+<text x="76" y="851" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 4)</text>
+<text x="36" y="873" font-size="16" fill="#11745f" text-anchor="start">87</text>
+<text x="76" y="873" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 1)</text>
+<text x="36" y="895" font-size="16" fill="#11745f" text-anchor="start">88</text>
+<text x="76" y="895" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 2)</text>
+<text x="266" y="807" font-size="16" fill="#11745f" text-anchor="start">89</text>
+<text x="306" y="807" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 3)</text>
+<text x="266" y="829" font-size="16" fill="#11745f" text-anchor="start">90</text>
+<text x="306" y="829" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 4)</text>
+<text x="266" y="851" font-size="16" fill="#11745f" text-anchor="start">91</text>
+<text x="306" y="851" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 1)</text>
+<text x="266" y="873" font-size="16" fill="#11745f" text-anchor="start">92</text>
+<text x="306" y="873" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 2)</text>
+<text x="266" y="895" font-size="16" fill="#11745f" text-anchor="start">93</text>
+<text x="306" y="895" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 3)</text>
+<text x="496" y="807" font-size="16" fill="#11745f" text-anchor="start">94</text>
+<text x="536" y="807" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 4)</text>
+<text x="32" y="970" font-size="22" fill="#18362e" text-anchor="start">Hi + Lo    /    kit strokes</text>
+<rect x="32" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="68" y="1079" font-size="16" fill="#146652" text-anchor="middle">21</text>
+<text x="68" y="1111" font-size="14" fill="#52645e" text-anchor="middle">A0</text>
+<rect x="104" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="140" y="1079" font-size="16" fill="#146652" text-anchor="middle">23</text>
+<rect x="176" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="212" y="1079" font-size="16" fill="#146652" text-anchor="middle">24</text>
+<text x="212" y="1111" font-size="14" fill="#52645e" text-anchor="middle">C1</text>
+<rect x="248" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="284" y="1079" font-size="16" fill="#146652" text-anchor="middle">26</text>
+<rect x="320" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="356" y="1079" font-size="16" fill="#146652" text-anchor="middle">28</text>
+<rect x="392" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="428" y="1079" font-size="16" fill="#146652" text-anchor="middle">29</text>
+<rect x="464" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="500" y="1079" font-size="16" fill="#146652" text-anchor="middle">31</text>
+<rect x="536" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="572" y="1079" font-size="16" fill="#146652" text-anchor="middle">33</text>
+<rect x="608" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<rect x="680" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="716" y="1079" font-size="16" fill="#146652" text-anchor="middle">36</text>
+<text x="716" y="1111" font-size="14" fill="#52645e" text-anchor="middle">C2</text>
+<rect x="752" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="788" y="1079" font-size="16" fill="#146652" text-anchor="middle">38</text>
+<rect x="824" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="860" y="1079" font-size="16" fill="#146652" text-anchor="middle">40</text>
+<rect x="896" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="932" y="1079" font-size="16" fill="#146652" text-anchor="middle">41</text>
+<rect x="968" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="1004" y="1079" font-size="16" fill="#146652" text-anchor="middle">43</text>
+<rect x="1040" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="1076" y="1079" font-size="16" fill="#146652" text-anchor="middle">45</text>
+<rect x="1112" y="986" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="1148" y="1079" font-size="16" fill="#146652" text-anchor="middle">47</text>
+<rect x="80" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="104" y="1039" font-size="16" fill="#fff" text-anchor="middle">22</text>
+<rect x="224" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="248" y="1039" font-size="16" fill="#fff" text-anchor="middle">25</text>
+<rect x="296" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="320" y="1039" font-size="16" fill="#fff" text-anchor="middle">27</text>
+<rect x="440" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="464" y="1039" font-size="16" fill="#fff" text-anchor="middle">30</text>
+<rect x="512" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="536" y="1039" font-size="16" fill="#fff" text-anchor="middle">32</text>
+<rect x="584" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<rect x="728" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="752" y="1039" font-size="16" fill="#fff" text-anchor="middle">37</text>
+<rect x="800" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="824" y="1039" font-size="16" fill="#fff" text-anchor="middle">39</text>
+<rect x="944" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="968" y="1039" font-size="16" fill="#fff" text-anchor="middle">42</text>
+<rect x="1016" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="1040" y="1039" font-size="16" fill="#fff" text-anchor="middle">44</text>
+<rect x="1088" y="986" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="1112" y="1039" font-size="16" fill="#fff" text-anchor="middle">46</text>
+<text x="36" y="1139" font-size="16" fill="#11745f" text-anchor="start">21</text>
+<text x="76" y="1139" font-size="16" fill="#18362e" text-anchor="start">vhoop</text>
+<text x="36" y="1161" font-size="16" fill="#11745f" text-anchor="start">22</text>
+<text x="76" y="1161" font-size="16" fill="#18362e" text-anchor="start">loflick</text>
+<text x="36" y="1183" font-size="16" fill="#11745f" text-anchor="start">23</text>
+<text x="76" y="1183" font-size="16" fill="#18362e" text-anchor="start">geattack</text>
+<text x="36" y="1205" font-size="16" fill="#11745f" text-anchor="start">24</text>
+<text x="76" y="1205" font-size="16" fill="#18362e" text-anchor="start">geopen</text>
+<text x="36" y="1227" font-size="16" fill="#11745f" text-anchor="start">25</text>
+<text x="76" y="1227" font-size="16" fill="#18362e" text-anchor="start">gequick</text>
+<text x="266" y="1139" font-size="16" fill="#11745f" text-anchor="start">26</text>
+<text x="306" y="1139" font-size="16" fill="#18362e" text-anchor="start">gesofthigh</text>
+<text x="266" y="1161" font-size="16" fill="#11745f" text-anchor="start">27</text>
+<text x="306" y="1161" font-size="16" fill="#18362e" text-anchor="start">gesoft</text>
+<text x="266" y="1183" font-size="16" fill="#11745f" text-anchor="start">28</text>
+<text x="306" y="1183" font-size="16" fill="#18362e" text-anchor="start">gestaccato</text>
+<text x="266" y="1205" font-size="16" fill="#11745f" text-anchor="start">29</text>
+<text x="306" y="1205" font-size="16" fill="#18362e" text-anchor="start">gubend</text>
+<text x="266" y="1227" font-size="16" fill="#11745f" text-anchor="start">30</text>
+<text x="306" y="1227" font-size="16" fill="#18362e" text-anchor="start">loke</text>
+<text x="496" y="1139" font-size="16" fill="#11745f" text-anchor="start">31</text>
+<text x="536" y="1139" font-size="16" fill="#18362e" text-anchor="start">naopen</text>
+<text x="496" y="1161" font-size="16" fill="#11745f" text-anchor="start">32</text>
+<text x="536" y="1161" font-size="16" fill="#18362e" text-anchor="start">hina</text>
+<text x="496" y="1183" font-size="16" fill="#11745f" text-anchor="start">33</text>
+<text x="536" y="1183" font-size="16" fill="#18362e" text-anchor="start">hine</text>
+<text x="496" y="1205" font-size="16" fill="#11745f" text-anchor="start">36</text>
+<text x="536" y="1205" font-size="16" fill="#18362e" text-anchor="start">tealternate</text>
+<text x="496" y="1227" font-size="16" fill="#11745f" text-anchor="start">37</text>
+<text x="536" y="1227" font-size="16" fill="#18362e" text-anchor="start">hite</text>
+<text x="726" y="1139" font-size="16" fill="#11745f" text-anchor="start">38</text>
+<text x="766" y="1139" font-size="16" fill="#18362e" text-anchor="start">hithun</text>
+<text x="726" y="1161" font-size="16" fill="#11745f" text-anchor="start">39</text>
+<text x="766" y="1161" font-size="16" fill="#18362e" text-anchor="start">tialternate</text>
+<text x="726" y="1183" font-size="16" fill="#11745f" text-anchor="start">40</text>
+<text x="766" y="1183" font-size="16" fill="#18362e" text-anchor="start">hiti</text>
+<text x="726" y="1205" font-size="16" fill="#11745f" text-anchor="start">41</text>
+<text x="766" y="1205" font-size="16" fill="#18362e" text-anchor="start">tinalternate</text>
+<text x="726" y="1227" font-size="16" fill="#11745f" text-anchor="start">42</text>
+<text x="766" y="1227" font-size="16" fill="#18362e" text-anchor="start">hitin</text>
+<text x="956" y="1139" font-size="16" fill="#11745f" text-anchor="start">43</text>
+<text x="996" y="1139" font-size="16" fill="#18362e" text-anchor="start">hiflick</text>
+<text x="956" y="1161" font-size="16" fill="#11745f" text-anchor="start">44</text>
+<text x="996" y="1161" font-size="16" fill="#18362e" text-anchor="start">hike</text>
+<text x="956" y="1183" font-size="16" fill="#11745f" text-anchor="start">45</text>
+<text x="996" y="1183" font-size="16" fill="#18362e" text-anchor="start">naaccent</text>
+<text x="956" y="1205" font-size="16" fill="#11745f" text-anchor="start">46</text>
+<text x="996" y="1205" font-size="16" fill="#18362e" text-anchor="start">naclosed</text>
+<text x="956" y="1227" font-size="16" fill="#11745f" text-anchor="start">47</text>
+<text x="996" y="1227" font-size="16" fill="#18362e" text-anchor="start">byhaopen</text>
+<text x="32" y="1270" font-size="22" fill="#18362e" text-anchor="start">Hi + Lo    /    Studio fallback keys</text>
+<rect x="32" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="68" y="1379" font-size="16" fill="#146652" text-anchor="middle">64</text>
+<rect x="104" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="140" y="1379" font-size="16" fill="#146652" text-anchor="middle">65</text>
+<rect x="176" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="212" y="1379" font-size="16" fill="#146652" text-anchor="middle">67</text>
+<rect x="248" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="284" y="1379" font-size="16" fill="#146652" text-anchor="middle">69</text>
+<rect x="320" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="356" y="1379" font-size="16" fill="#146652" text-anchor="middle">71</text>
+<rect x="392" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="428" y="1379" font-size="16" fill="#146652" text-anchor="middle">72</text>
+<text x="428" y="1411" font-size="14" fill="#52645e" text-anchor="middle">C5</text>
+<rect x="464" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="500" y="1379" font-size="16" fill="#146652" text-anchor="middle">74</text>
+<rect x="536" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="572" y="1379" font-size="16" fill="#146652" text-anchor="middle">76</text>
+<rect x="608" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="644" y="1379" font-size="16" fill="#146652" text-anchor="middle">77</text>
+<rect x="680" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="716" y="1379" font-size="16" fill="#146652" text-anchor="middle">79</text>
+<rect x="752" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="788" y="1379" font-size="16" fill="#146652" text-anchor="middle">81</text>
+<rect x="824" y="1286" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="860" y="1379" font-size="16" fill="#146652" text-anchor="middle">83</text>
+<rect x="152" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="176" y="1339" font-size="16" fill="#fff" text-anchor="middle">66</text>
+<rect x="224" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="248" y="1339" font-size="16" fill="#fff" text-anchor="middle">68</text>
+<rect x="296" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="320" y="1339" font-size="16" fill="#fff" text-anchor="middle">70</text>
+<rect x="440" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="464" y="1339" font-size="16" fill="#fff" text-anchor="middle">73</text>
+<rect x="512" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="536" y="1339" font-size="16" fill="#fff" text-anchor="middle">75</text>
+<rect x="656" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="680" y="1339" font-size="16" fill="#fff" text-anchor="middle">78</text>
+<rect x="728" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="752" y="1339" font-size="16" fill="#fff" text-anchor="middle">80</text>
+<rect x="800" y="1286" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="824" y="1339" font-size="16" fill="#fff" text-anchor="middle">82</text>
+<text x="36" y="1439" font-size="16" fill="#11745f" text-anchor="start">64</text>
+<text x="76" y="1439" font-size="16" fill="#18362e" text-anchor="start">Dha</text>
+<text x="36" y="1461" font-size="16" fill="#11745f" text-anchor="start">65</text>
+<text x="76" y="1461" font-size="16" fill="#18362e" text-anchor="start">Dhin</text>
+<text x="36" y="1483" font-size="16" fill="#11745f" text-anchor="start">66</text>
+<text x="76" y="1483" font-size="16" fill="#18362e" text-anchor="start">Na</text>
+<text x="36" y="1505" font-size="16" fill="#11745f" text-anchor="start">67</text>
+<text x="76" y="1505" font-size="16" fill="#18362e" text-anchor="start">Ta</text>
+<text x="36" y="1527" font-size="16" fill="#11745f" text-anchor="start">68</text>
+<text x="76" y="1527" font-size="16" fill="#18362e" text-anchor="start">Tin</text>
+<text x="266" y="1439" font-size="16" fill="#11745f" text-anchor="start">69</text>
+<text x="306" y="1439" font-size="16" fill="#18362e" text-anchor="start">Ge</text>
+<text x="266" y="1461" font-size="16" fill="#11745f" text-anchor="start">70</text>
+<text x="306" y="1461" font-size="16" fill="#18362e" text-anchor="start">Ke</text>
+<text x="266" y="1483" font-size="16" fill="#11745f" text-anchor="start">71</text>
+<text x="306" y="1483" font-size="16" fill="#18362e" text-anchor="start">Te</text>
+<text x="266" y="1505" font-size="16" fill="#11745f" text-anchor="start">72</text>
+<text x="306" y="1505" font-size="16" fill="#18362e" text-anchor="start">Ne</text>
+<text x="266" y="1527" font-size="16" fill="#11745f" text-anchor="start">73</text>
+<text x="306" y="1527" font-size="16" fill="#18362e" text-anchor="start">Di</text>
+<text x="496" y="1439" font-size="16" fill="#11745f" text-anchor="start">74</text>
+<text x="536" y="1439" font-size="16" fill="#18362e" text-anchor="start">Thun</text>
+<text x="496" y="1461" font-size="16" fill="#11745f" text-anchor="start">75</text>
+<text x="536" y="1461" font-size="16" fill="#18362e" text-anchor="start">Ghen</text>
+<text x="496" y="1483" font-size="16" fill="#11745f" text-anchor="start">76</text>
+<text x="536" y="1483" font-size="16" fill="#18362e" text-anchor="start">Dhet</text>
+<text x="496" y="1505" font-size="16" fill="#11745f" text-anchor="start">77</text>
+<text x="536" y="1505" font-size="13" fill="#18362e" text-anchor="start">Dheredhere (whole recording)</text>
+<text x="496" y="1527" font-size="16" fill="#11745f" text-anchor="start">78</text>
+<text x="536" y="1527" font-size="13" fill="#18362e" text-anchor="start">Dhete (whole recording)</text>
+<text x="726" y="1439" font-size="16" fill="#11745f" text-anchor="start">79</text>
+<text x="766" y="1439" font-size="16" fill="#18362e" text-anchor="start">Kre</text>
+<text x="726" y="1461" font-size="16" fill="#11745f" text-anchor="start">80</text>
+<text x="766" y="1461" font-size="16" fill="#18362e" text-anchor="start">Kran</text>
+<text x="726" y="1483" font-size="16" fill="#11745f" text-anchor="start">81</text>
+<text x="766" y="1483" font-size="16" fill="#18362e" text-anchor="start">Tere (whole recording)</text>
+<text x="726" y="1505" font-size="16" fill="#11745f" text-anchor="start">82</text>
+<text x="766" y="1505" font-size="16" fill="#18362e" text-anchor="start">Tete (whole recording)</text>
+<text x="726" y="1527" font-size="16" fill="#11745f" text-anchor="start">83</text>
+<text x="766" y="1527" font-size="13" fill="#18362e" text-anchor="start">Terekite (whole recording)</text>
+<rect x="32" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="68" y="1643" font-size="16" fill="#146652" text-anchor="middle">84</text>
+<text x="68" y="1675" font-size="14" fill="#52645e" text-anchor="middle">C6</text>
+<rect x="104" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="140" y="1643" font-size="16" fill="#146652" text-anchor="middle">86</text>
+<rect x="176" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="212" y="1643" font-size="16" fill="#146652" text-anchor="middle">88</text>
+<rect x="248" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="284" y="1643" font-size="16" fill="#146652" text-anchor="middle">89</text>
+<rect x="320" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="356" y="1643" font-size="16" fill="#146652" text-anchor="middle">91</text>
+<rect x="392" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="428" y="1643" font-size="16" fill="#146652" text-anchor="middle">93</text>
+<rect x="464" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="500" y="1643" font-size="16" fill="#146652" text-anchor="middle">95</text>
+<rect x="536" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="572" y="1643" font-size="16" fill="#146652" text-anchor="middle">96</text>
+<text x="572" y="1675" font-size="14" fill="#52645e" text-anchor="middle">C7</text>
+<rect x="608" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="644" y="1643" font-size="16" fill="#146652" text-anchor="middle">98</text>
+<rect x="680" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="716" y="1643" font-size="16" fill="#146652" text-anchor="middle">100</text>
+<rect x="752" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="788" y="1643" font-size="16" fill="#146652" text-anchor="middle">101</text>
+<rect x="824" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="860" y="1643" font-size="16" fill="#146652" text-anchor="middle">103</text>
+<rect x="896" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="932" y="1643" font-size="16" fill="#146652" text-anchor="middle">105</text>
+<rect x="968" y="1550" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="1004" y="1643" font-size="16" fill="#146652" text-anchor="middle">107</text>
+<rect x="80" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="104" y="1603" font-size="16" fill="#fff" text-anchor="middle">85</text>
+<rect x="152" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="176" y="1603" font-size="16" fill="#fff" text-anchor="middle">87</text>
+<rect x="296" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="320" y="1603" font-size="16" fill="#fff" text-anchor="middle">90</text>
+<rect x="368" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="392" y="1603" font-size="16" fill="#fff" text-anchor="middle">92</text>
+<rect x="440" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="464" y="1603" font-size="16" fill="#fff" text-anchor="middle">94</text>
+<rect x="584" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="608" y="1603" font-size="16" fill="#fff" text-anchor="middle">97</text>
+<rect x="656" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="680" y="1603" font-size="16" fill="#fff" text-anchor="middle">99</text>
+<rect x="800" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="824" y="1603" font-size="16" fill="#fff" text-anchor="middle">102</text>
+<rect x="872" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="896" y="1603" font-size="16" fill="#fff" text-anchor="middle">104</text>
+<rect x="944" y="1550" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="968" y="1603" font-size="16" fill="#fff" text-anchor="middle">106</text>
+<text x="36" y="1703" font-size="16" fill="#11745f" text-anchor="start">84</text>
+<text x="76" y="1703" font-size="13" fill="#18362e" text-anchor="start">Gadigene (whole recording)</text>
+<text x="36" y="1725" font-size="16" fill="#11745f" text-anchor="start">85</text>
+<text x="76" y="1725" font-size="13" fill="#18362e" text-anchor="start">Nagetete (whole recording)</text>
+<text x="36" y="1747" font-size="16" fill="#11745f" text-anchor="start">86</text>
+<text x="76" y="1747" font-size="13" fill="#18362e" text-anchor="start">Kitetaka (whole recording)</text>
+<text x="36" y="1769" font-size="16" fill="#11745f" text-anchor="start">87</text>
+<text x="76" y="1769" font-size="13" fill="#18362e" text-anchor="start">Teretere (whole recording)</text>
+<text x="36" y="1791" font-size="16" fill="#11745f" text-anchor="start">88</text>
+<text x="76" y="1791" font-size="16" fill="#18362e" text-anchor="start">Kat</text>
+<text x="266" y="1703" font-size="16" fill="#11745f" text-anchor="start">89</text>
+<text x="306" y="1703" font-size="16" fill="#18362e" text-anchor="start">Dha (ring)</text>
+<text x="266" y="1725" font-size="16" fill="#11745f" text-anchor="start">90</text>
+<text x="306" y="1725" font-size="16" fill="#18362e" text-anchor="start">Dhin (ring)</text>
+<text x="266" y="1747" font-size="16" fill="#11745f" text-anchor="start">91</text>
+<text x="306" y="1747" font-size="16" fill="#18362e" text-anchor="start">Ge (ring)</text>
+<text x="266" y="1769" font-size="16" fill="#11745f" text-anchor="start">92</text>
+<text x="306" y="1769" font-size="16" fill="#18362e" text-anchor="start">Na (ring)</text>
+<text x="266" y="1791" font-size="16" fill="#11745f" text-anchor="start">93</text>
+<text x="306" y="1791" font-size="16" fill="#18362e" text-anchor="start">Tete (strike 1)</text>
+<text x="496" y="1703" font-size="16" fill="#11745f" text-anchor="start">94</text>
+<text x="536" y="1703" font-size="16" fill="#18362e" text-anchor="start">Tete (strike 2)</text>
+<text x="496" y="1725" font-size="16" fill="#11745f" text-anchor="start">95</text>
+<text x="536" y="1725" font-size="16" fill="#18362e" text-anchor="start">Tere (strike 1)</text>
+<text x="496" y="1747" font-size="16" fill="#11745f" text-anchor="start">96</text>
+<text x="536" y="1747" font-size="16" fill="#18362e" text-anchor="start">Tere (strike 2)</text>
+<text x="496" y="1769" font-size="16" fill="#11745f" text-anchor="start">97</text>
+<text x="536" y="1769" font-size="16" fill="#18362e" text-anchor="start">Dhete (strike 1)</text>
+<text x="496" y="1791" font-size="16" fill="#11745f" text-anchor="start">98</text>
+<text x="536" y="1791" font-size="16" fill="#18362e" text-anchor="start">Dhete (strike 2)</text>
+<text x="726" y="1703" font-size="16" fill="#11745f" text-anchor="start">99</text>
+<text x="766" y="1703" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 1)</text>
+<text x="726" y="1725" font-size="16" fill="#11745f" text-anchor="start">100</text>
+<text x="766" y="1725" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 2)</text>
+<text x="726" y="1747" font-size="16" fill="#11745f" text-anchor="start">101</text>
+<text x="766" y="1747" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 3)</text>
+<text x="726" y="1769" font-size="16" fill="#11745f" text-anchor="start">102</text>
+<text x="766" y="1769" font-size="16" fill="#18362e" text-anchor="start">Dheredhere (strike 4)</text>
+<text x="726" y="1791" font-size="16" fill="#11745f" text-anchor="start">103</text>
+<text x="766" y="1791" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 1)</text>
+<text x="956" y="1703" font-size="16" fill="#11745f" text-anchor="start">104</text>
+<text x="996" y="1703" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 2)</text>
+<text x="956" y="1725" font-size="16" fill="#11745f" text-anchor="start">105</text>
+<text x="996" y="1725" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 3)</text>
+<text x="956" y="1747" font-size="16" fill="#11745f" text-anchor="start">106</text>
+<text x="996" y="1747" font-size="16" fill="#18362e" text-anchor="start">Gadigene (strike 4)</text>
+<text x="956" y="1769" font-size="16" fill="#11745f" text-anchor="start">107</text>
+<text x="996" y="1769" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 1)</text>
+<text x="32" y="1830" font-size="18" fill="#18362e" text-anchor="start">C8 ends the standard 88-key piano. Use octave shift or the piano roll for higher notes.</text>
+<rect x="32" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="68" y="1941" font-size="16" fill="#146652" text-anchor="middle">108</text>
+<text x="68" y="1973" font-size="14" fill="#52645e" text-anchor="middle">C8</text>
+<rect x="104" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="140" y="1941" font-size="16" fill="#146652" text-anchor="middle">110</text>
+<rect x="176" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="212" y="1941" font-size="16" fill="#146652" text-anchor="middle">112</text>
+<rect x="248" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="284" y="1941" font-size="16" fill="#146652" text-anchor="middle">113</text>
+<rect x="320" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="356" y="1941" font-size="16" fill="#146652" text-anchor="middle">115</text>
+<rect x="392" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="428" y="1941" font-size="16" fill="#146652" text-anchor="middle">117</text>
+<rect x="464" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="500" y="1941" font-size="16" fill="#146652" text-anchor="middle">119</text>
+<rect x="536" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="572" y="1941" font-size="16" fill="#146652" text-anchor="middle">120</text>
+<text x="572" y="1973" font-size="14" fill="#52645e" text-anchor="middle">C9</text>
+<rect x="608" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<text x="644" y="1941" font-size="16" fill="#146652" text-anchor="middle">122</text>
+<rect x="680" y="1848" width="72" height="105" rx="3" fill="#ffffff" stroke="#82918c"/>
+<rect x="80" y="1848" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="104" y="1901" font-size="16" fill="#fff" text-anchor="middle">109</text>
+<rect x="152" y="1848" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="176" y="1901" font-size="16" fill="#fff" text-anchor="middle">111</text>
+<rect x="296" y="1848" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="320" y="1901" font-size="16" fill="#fff" text-anchor="middle">114</text>
+<rect x="368" y="1848" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="392" y="1901" font-size="16" fill="#fff" text-anchor="middle">116</text>
+<rect x="440" y="1848" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="464" y="1901" font-size="16" fill="#fff" text-anchor="middle">118</text>
+<rect x="584" y="1848" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="608" y="1901" font-size="16" fill="#fff" text-anchor="middle">121</text>
+<rect x="656" y="1848" width="48" height="65" rx="3" fill="#172820" stroke="#82918c"/>
+<text x="36" y="2001" font-size="16" fill="#11745f" text-anchor="start">108</text>
+<text x="76" y="2001" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 2)</text>
+<text x="36" y="2023" font-size="16" fill="#11745f" text-anchor="start">109</text>
+<text x="76" y="2023" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 3)</text>
+<text x="36" y="2045" font-size="16" fill="#11745f" text-anchor="start">110</text>
+<text x="76" y="2045" font-size="16" fill="#18362e" text-anchor="start">Nagetete (strike 4)</text>
+<text x="36" y="2067" font-size="16" fill="#11745f" text-anchor="start">111</text>
+<text x="76" y="2067" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 1)</text>
+<text x="36" y="2089" font-size="16" fill="#11745f" text-anchor="start">112</text>
+<text x="76" y="2089" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 2)</text>
+<text x="266" y="2001" font-size="16" fill="#11745f" text-anchor="start">113</text>
+<text x="306" y="2001" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 3)</text>
+<text x="266" y="2023" font-size="16" fill="#11745f" text-anchor="start">114</text>
+<text x="306" y="2023" font-size="16" fill="#18362e" text-anchor="start">Kitetaka (strike 4)</text>
+<text x="266" y="2045" font-size="16" fill="#11745f" text-anchor="start">115</text>
+<text x="306" y="2045" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 1)</text>
+<text x="266" y="2067" font-size="16" fill="#11745f" text-anchor="start">116</text>
+<text x="306" y="2067" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 2)</text>
+<text x="266" y="2089" font-size="16" fill="#11745f" text-anchor="start">117</text>
+<text x="306" y="2089" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 3)</text>
+<text x="496" y="2001" font-size="16" fill="#11745f" text-anchor="start">118</text>
+<text x="536" y="2001" font-size="16" fill="#18362e" text-anchor="start">Terekite (strike 4)</text>
+<text x="496" y="2023" font-size="16" fill="#11745f" text-anchor="start">119</text>
+<text x="536" y="2023" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 1)</text>
+<text x="496" y="2045" font-size="16" fill="#11745f" text-anchor="start">120</text>
+<text x="536" y="2045" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 2)</text>
+<text x="496" y="2067" font-size="16" fill="#11745f" text-anchor="start">121</text>
+<text x="536" y="2067" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 3)</text>
+<text x="496" y="2089" font-size="16" fill="#11745f" text-anchor="start">122</text>
+<text x="536" y="2089" font-size="16" fill="#18362e" text-anchor="start">Teretere (strike 4)</text>
+</svg>

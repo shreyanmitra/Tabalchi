@@ -55,16 +55,38 @@ function applyBatteryChokes(hits) {
 // Unmapped gestures retain the Studio sample.
 const singles = {
         na:"hi/na open", ta:"hi/na", tin:"hi/tin 2", thun:"hi/thun",
-        ti:"hi/ti", te:"hi/te", tet:"hi/te", tit:"hi/ti", ne:"hi/ne",
-        re:"lo/ge soft open", ra:"lo/ge soft open", ge:"lo/ge soft open hi", ga:"lo/ge quick",
+        ti:"hi/ti", te:"hi/te", tet:"hi/te", tit:"hi/ti", ne:"hi/ne", di:"hi/thun",
+    re:"lo/ge soft open", ra:"lo/ge soft open", ge:"lo/ge soft open hi", ga:"lo/ge quick",
+    ghet:"lo/ge soft open hi", gat:"lo/ge soft open hi", kat:"lo/ke 3", ghen:"lo/ge open",
         ke:"lo/ke 3", ki:"lo/ke 3", ka:"lo/ke 3"
     };
-    const parts = {tete:["te","te"], tere:["te","re"], teretere:["te","re","te","re"],
-        terekite:["te","re","ki","te"], nagetete:["na","ge","te","te"]};
+// Each item is a new attack. The second hand of dhere is a treble stroke,
+// not the low soft-open sample used by standalone re.
+const parts = {
+    tete:["te","te"], tere:["te","re"], teretere:["te","re","te","re"],
+    terekite:["te","re","ki","te"], nagetete:["na","ge","te","te"],
+    dhete:["dhet","te"], dhere:["dhet","ti"], dheredhere:["dhet","ti","dhet","ti"],
+    kitetaka:["ki","te","ta","ka"], gadigene:["ge","thun","ge","ne"]
+};
+const pairedHands = {
+    dhet:["te","ge"], dhe:["te","ge"], kre:["te","kat"], kran:["na","ke"]
+};
 function hiloLayers(bol, variant=0) {
+    if (bol==="gran") bol="dhin";
+    if (Object.hasOwn(pairedHands,bol)) return pairedHands[bol].map(hand=>singles[hand]);
     const bass = ["ge quick","ge soft open hi","ge soft open","ge stacatto","gu bend up","Hi Vhoop"][variant];
     if (bol === "dha" || bol === "dhin") return [bol === "dha" ? "hi/na" : "hi/tin 2","lo/"+bass];
     return singles[bol] ? [bol === "tin" && variant === 2 ? "hi/tin" : singles[bol]] : [];
+}
+function hiloSequence(bol, offset, count, variant=0) {
+    const sequence=parts[bol] || [bol];
+    const notes=offset==null ? sequence : sequence.slice(offset,offset+count);
+    const layers=notes.map(note=>hiloLayers(note,variant));
+    return layers.every(pair=>pair.length) ? layers : [];
+}
+function hiloDescription(bol,offset,count,variant) {
+    if (bol==="ghen") return "geopen+++";
+    return hiloSequence(bol,offset,count,variant).map(pair=>pair.join(" + ")).join(" then ");
 }
 async function scheduleHiLoKit(clips, load) {
     const hits = [], fallback = scheduleBolStrikes(clips);
@@ -74,22 +96,21 @@ async function scheduleHiLoKit(clips, load) {
         const original = [];
         while (cursor < fallback.length && fallback[cursor].start < end - 1e-8) original.push(fallback[cursor++]);
         if (clip.bol === "s") continue;
-        const sequence = parts[clip.bol] || [clip.bol];
-        const notes = clip.strokeOffset == null ? sequence : sequence.slice(clip.strokeOffset,clip.strokeOffset+clip.strokeCount);
-        if (!singles[notes[0]] && !["dha","dhin"].includes(clip.bol)) {
+        const notes=hiloSequence(clip.bol,clip.strokeOffset,clip.strokeCount,clip.variant);
+        if (!notes.length) {
             if (BATTERY_SAMPLE_SETTINGS[clip.file]) for (const hit of original) hit.battery=BATTERY_SAMPLE_SETTINGS[clip.file];
             hits.push(...original);
             continue;
         }
         const slot = clip.duration / notes.length;
-        for (const [j, bol] of notes.entries()) {
-            const layers = hiloLayers(bol,clip.variant || 0);
+        for (const [j, layers] of notes.entries()) {
             for (const layer of layers) {
                 const [side, name] = layer.split("/");
                 const file = `hilo/tabla comp mus ${side} samples/${name}.wav`;
                 const buffer = await load(file);
                 hits.push({buffer, file, offset:0, start:clip.start + j*slot, length:buffer.duration,
-                    hand:side === "lo" ? "B" : "R", slot, releaseDb:0, accent:clip.accent, level:layers.length > 1 ? .7 : 1,
+                    hand:side === "lo" ? "B" : "R", slot, releaseDb:0,
+                    accent:Math.min(6,(clip.accent || 0)+(clip.bol==="ghen" ? 3 : 0)), level:layers.length > 1 ? .7 : 1,
                     battery:BATTERY_SAMPLE_SETTINGS[file]});
             }
         }

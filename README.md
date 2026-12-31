@@ -12,6 +12,12 @@
 - [Studio guide](docs/studio.md) — theka cycles, MIDI, and SoundFonts
 - [Python guide](docs/python.md) — installation, parsing, notation, and the Python API
 
+## Reusable SoundFont key maps
+
+[![Piano keys and MIDI numbers for Tabalchi Studio and Hi + Lo](docs/keyboard-map.svg)](docs/keyboard-map.svg)
+
+Open the image to zoom. Hi + Lo can play both hands together: for example, `dha` uses keys 32 and 25. **Match playback (per score)** assigns its own keys, so this chart applies only to **Reusable kit**.
+
 ## Acknowledgements
 
 Thank you to **Pete Lockett** for permission to use his Hi and Lo tabla samples.

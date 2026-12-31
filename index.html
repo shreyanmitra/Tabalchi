@@ -1982,7 +1982,8 @@ print(result)`
                 const select = document.createElement("select");
                 select.setAttribute("aria-label",bol+" variation, stroke "+(item.tokenIndex+1));
                 const hiLo = tablaKit.value === "hilo";
-                const layers = hiLo && (parts[bol] || [bol]).flatMap(b=>hiloLayers(b)).join(" + ");
+                const layers = hiLo && hiloDescription(bol,item.strokeOffset,item.naturalSyllables,
+                    Number(item.rawText.match(/(\d)\+*$/)?.[1] || 0));
                 const recording = layers || ((hiLo && !KIT_STROKES[bol] ? "Studio fallback: " : "")+item.fileName.split("/").pop());
                 select.add(new Option("As written · "+recording,""));
                 for (const n of hiLo ? choices : []) {

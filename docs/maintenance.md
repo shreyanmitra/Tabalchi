@@ -31,3 +31,5 @@ python -m pip install --upgrade build twine
 python -m build
 python -m twine check dist/*
 ```
+Regenerate the README key diagram with `node tools/keyboard-map.cjs` after changing reusable kit mappings.
+
